@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../core/bootstrap.php';
 require_login();
 require_role(['user', 'client', 'pro']);
@@ -8,9 +8,9 @@ $userId = (int)($_SESSION['user_id'] ?? 0);
 $role   = (string)($_SESSION['role'] ?? '');
 
 // ===============================
-// Redirect pós-upload
+// Redirect pÃ³s-upload
 // ===============================
-$redirectUrl = '/dashboards/client_profile_edit.php';
+$redirectUrl = '/dashboards/user/client_profile_edit.php';
 
 if ($role === 'pro') {
     $specialty = $_SESSION['specialty'] ?? null;
@@ -22,13 +22,13 @@ if ($role === 'pro') {
     }
 
     $redirectUrl = match ($specialty) {
-        'personal_trainer' => '/dashboards/personal_profile_edit.php',
+        'personal_trainer' => '/dashboards/pro/personal_profile_edit.php',
         'nutritionist'     => '/dashboards/nutritionist_profile_edit.php',
-        default            => '/dashboards/dashboard_pro.php',
+        default            => '/dashboards/pro/dashboard_pro.php',
     };
 }
 
-// Se não for POST, volta
+// Se nÃ£o for POST, volta
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     redirect($redirectUrl);
     exit;
@@ -36,8 +36,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // ===============================
 // CSRF (recomendado)
-// - Se você já gera token no form, valide aqui.
-// - Se ainda não usa, pode comentar o bloco.
+// - Se vocÃª jÃ¡ gera token no form, valide aqui.
+// - Se ainda nÃ£o usa, pode comentar o bloco.
 // ===============================
 if (isset($_POST['csrf_token'])) {
     $sent = (string)$_POST['csrf_token'];
@@ -51,7 +51,7 @@ if (isset($_POST['csrf_token'])) {
 }
 
 // ===============================
-// Validação do arquivo
+// ValidaÃ§Ã£o do arquivo
 // ===============================
 if (!isset($_FILES['avatar']) || ($_FILES['avatar']['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
     $_SESSION['avatar_upload_error'] = 'No file selected.';
@@ -92,7 +92,7 @@ $allowedMime = [
     'image/webp' => 'webp',
 ];
 
-// (GIF removido por segurança, como você já queria)
+// (GIF removido por seguranÃ§a, como vocÃª jÃ¡ queria)
 if (!isset($allowedMime[$mime])) {
     $_SESSION['avatar_upload_error'] = 'Invalid file type. Allowed: JPG, PNG, WEBP.';
     redirect($redirectUrl);
@@ -101,7 +101,7 @@ if (!isset($allowedMime[$mime])) {
 
 $ext = $allowedMime[$mime];
 
-// Checa se é realmente uma imagem (dimensões)
+// Checa se Ã© realmente uma imagem (dimensÃµes)
 $imageInfo = @getimagesize($file['tmp_name']);
 if ($imageInfo === false) {
     $_SESSION['avatar_upload_error'] = 'File is not a valid image.';
@@ -109,7 +109,7 @@ if ($imageInfo === false) {
     exit;
 }
 
-// (Opcional) limitar dimensões absurdas (anti-bomba de memória)
+// (Opcional) limitar dimensÃµes absurdas (anti-bomba de memÃ³ria)
 $maxW = 4000;
 $maxH = 4000;
 $w = (int)($imageInfo[0] ?? 0);
@@ -141,7 +141,7 @@ if (!is_writable($uploadDir)) {
     exit;
 }
 
-// Nome seguro (não depende do nome original)
+// Nome seguro (nÃ£o depende do nome original)
 $newFileName = sprintf(
     'user-%d-%d-%s.%s',
     $userId,
@@ -152,7 +152,7 @@ $newFileName = sprintf(
 
 $destPath     = $uploadDir . '/' . $newFileName;
 
-// Caminho público que vai pro banco (funciona em qualquer página)
+// Caminho pÃºblico que vai pro banco (funciona em qualquer pÃ¡gina)
 $relativePath = '/assets/uploads/avatars/' . $newFileName;
 
 // ===============================
@@ -165,7 +165,7 @@ try {
         case 'image/jpeg':
             $img = @imagecreatefromjpeg($file['tmp_name']);
             if ($img) {
-                // qualidade 85 (bom equilíbrio)
+                // qualidade 85 (bom equilÃ­brio)
                 $ok = imagejpeg($img, $destPath, 85);
                 imagedestroy($img);
             }
@@ -174,10 +174,10 @@ try {
         case 'image/png':
             $img = @imagecreatefrompng($file['tmp_name']);
             if ($img) {
-                // preserva transparência
+                // preserva transparÃªncia
                 imagealphablending($img, false);
                 imagesavealpha($img, true);
-                // compressão 6 (0-9)
+                // compressÃ£o 6 (0-9)
                 $ok = imagepng($img, $destPath, 6);
                 imagedestroy($img);
             }
@@ -192,7 +192,7 @@ try {
                     imagedestroy($img);
                 }
             } else {
-                // fallback: se servidor não suporta webp no GD, usa move_uploaded_file
+                // fallback: se servidor nÃ£o suporta webp no GD, usa move_uploaded_file
                 $ok = move_uploaded_file($file['tmp_name'], $destPath);
             }
             break;
@@ -210,7 +210,7 @@ if (!$ok) {
     }
 }
 
-// Permissão do arquivo (hardening)
+// PermissÃ£o do arquivo (hardening)
 @chmod($destPath, 0644);
 
 // ===============================
@@ -232,7 +232,7 @@ try {
     );
 
     if ($oldIsInAvatars) {
-        // normaliza para caminho físico dentro do public_html
+        // normaliza para caminho fÃ­sico dentro do public_html
         $oldAvatarNorm = ltrim($oldAvatar, '/');
 
         // Se vier "uploads/avatars/..." antigo, mapeia para assets/uploads/avatars/...
@@ -250,7 +250,7 @@ try {
         }
     }
 } catch (Throwable $e) {
-    // não crítico
+    // nÃ£o crÃ­tico
 }
 
 // ===============================
@@ -265,3 +265,4 @@ $stmt->execute([
 $_SESSION['avatar_upload_success'] = 'Profile photo updated successfully.';
 redirect($redirectUrl);
 exit;
+

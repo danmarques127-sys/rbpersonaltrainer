@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 session_start();
@@ -27,7 +27,7 @@ if (empty($_SESSION['csrf_token'])) {
 $csrf_token = (string)$_SESSION['csrf_token'];
 
 // ===============================
-// EXCLUIR FOTO (GET) - mantém como estava (com checagem de dono)
+// EXCLUIR FOTO (GET) - mantÃ©m como estava (com checagem de dono)
 // ===============================
 if (isset($_GET['delete_photo'])) {
     $photoId = (int)$_GET['delete_photo'];
@@ -46,7 +46,7 @@ if (isset($_GET['delete_photo'])) {
 }
 
 // ===============================
-// CARREGAR DADOS DO USUÁRIO
+// CARREGAR DADOS DO USUÃRIO
 // ===============================
 $stmt = $pdo->prepare("
     SELECT *
@@ -57,7 +57,7 @@ $stmt = $pdo->prepare("
 $stmt->execute(['id' => $userId]);
 $userRow = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
-// Confere specialty para garantir que é personal trainer
+// Confere specialty para garantir que Ã© personal trainer
 $specialty = $userRow['specialty'] ?? null;
 if ($specialty !== 'personal_trainer') {
     header('Location: dashboard_pro.php');
@@ -65,7 +65,7 @@ if ($specialty !== 'personal_trainer') {
 }
 
 // ===============================
-// VARIÁVEIS INICIAIS
+// VARIÃVEIS INICIAIS
 // ===============================
 $name      = $userRow['name']       ?? (string)($_SESSION['user_name'] ?? 'Coach');
 $email     = $userRow['email']      ?? '';
@@ -206,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             // ===============================
-            // UPLOAD DE FOTO DE PORTFÓLIO (OPCIONAL)
+            // UPLOAD DE FOTO DE PORTFÃ“LIO (OPCIONAL)
             // ===============================
             if (!empty($_FILES['portfolio_photo']['name']) && ($_FILES['portfolio_photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
                 $uploadDir = __DIR__ . '/uploads/coach_photos/';
@@ -218,7 +218,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $origName = (string)($_FILES['portfolio_photo']['name'] ?? '');
                 $ext      = strtolower((string)pathinfo($origName, PATHINFO_EXTENSION));
 
-                // Extensões permitidas
+                // ExtensÃµes permitidas
                 $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
                 if (in_array($ext, $allowedExt, true)) {
                     $newFilename = 'coach_' . $userId . '_' . uniqid('', true) . '.' . $ext;
@@ -263,7 +263,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // ===============================
-// CARREGAR FOTOS DO PORTFÓLIO
+// CARREGAR FOTOS DO PORTFÃ“LIO
 // ===============================
 $stmtPhotos = $pdo->prepare("
     SELECT id, photo_url, caption
@@ -313,7 +313,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
         <li><a href="messages.php">Messages</a></li>
         <li><a href="trainer_clients.php">Clients</a></li>
 
-        <!-- Logout só no mobile -->
+        <!-- Logout sÃ³ no mobile -->
         <li class="mobile-only">
           <a href="../login.php" class="rb-mobile-logout">Logout</a>
         </li>
@@ -325,7 +325,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
     </div>
 
     <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-      ☰
+      â˜°
     </button>
   </div>
 </header>
@@ -363,12 +363,12 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
       </div>
     <?php endif; ?>
 
-    <!-- FORM SÓ PARA UPLOAD DA FOTO DE PERFIL DO COACH -->
+    <!-- FORM SÃ“ PARA UPLOAD DA FOTO DE PERFIL DO COACH -->
     <form id="coach-avatar-form"
           action="client_avatar_upload.php"
           method="post"
           enctype="multipart/form-data">
-      <!-- vazio de propósito: os inputs ficam dentro do card usando form="coach-avatar-form" -->
+      <!-- vazio de propÃ³sito: os inputs ficam dentro do card usando form="coach-avatar-form" -->
     </form>
 
     <!-- FORM PRINCIPAL DO PERFIL -->
@@ -411,7 +411,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
                 >
                 <p class="client-panel-text" style="margin-top:0.35rem; font-size:0.8rem; opacity:0.85;">
                   JPG, JPEG, PNG or WEBP. Max 2MB.
-                  When you click “Update photo”, only the picture is updated.
+                  When you click â€œUpdate photoâ€, only the picture is updated.
                 </p>
 
                 <button type="submit"
@@ -431,7 +431,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
                 id="professional_title"
                 name="professional_title"
                 class="form-input"
-                placeholder="e.g. Certified Personal Trainer – NASM"
+                placeholder="e.g. Certified Personal Trainer â€“ NASM"
                 value="<?= esc($professionalTitle); ?>">
             </div>
 
@@ -504,7 +504,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
         </div>
       </article>
 
-      <!-- CARD 2: EXPERIÊNCIA & ESPECIALIDADES -->
+      <!-- CARD 2: EXPERIÃŠNCIA & ESPECIALIDADES -->
       <article class="client-panel client-panel--training">
         <header class="client-panel-header">
           <p class="client-panel-eyebrow">Experience & specialties</p>
@@ -530,7 +530,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
               <select id="training_experience" name="training_experience" class="form-select">
                 <option value="">Select...</option>
                 <option value="beginner"     <?= $trainingExperience === 'beginner' ? 'selected' : ''; ?>>Up to 1 year</option>
-                <option value="intermediate" <?= $trainingExperience === 'intermediate' ? 'selected' : ''; ?>>2–4 years</option>
+                <option value="intermediate" <?= $trainingExperience === 'intermediate' ? 'selected' : ''; ?>>2â€“4 years</option>
                 <option value="advanced"     <?= $trainingExperience === 'advanced' ? 'selected' : ''; ?>>5+ years</option>
               </select>
             </div>
@@ -539,9 +539,9 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
               <label class="form-label" for="training_frequency">Typical weekly coaching load</label>
               <select id="training_frequency" name="training_frequency" class="form-select">
                 <option value="">Select...</option>
-                <option value="1-2" <?= $trainingFrequency === '1-2' ? 'selected' : ''; ?>>1–2 client sessions/day</option>
+                <option value="1-2" <?= $trainingFrequency === '1-2' ? 'selected' : ''; ?>>1â€“2 client sessions/day</option>
                 <option value="3"   <?= $trainingFrequency === '3'   ? 'selected' : ''; ?>>3 client sessions/day</option>
-                <option value="4-5" <?= $trainingFrequency === '4-5' ? 'selected' : ''; ?>>4–5 client sessions/day</option>
+                <option value="4-5" <?= $trainingFrequency === '4-5' ? 'selected' : ''; ?>>4â€“5 client sessions/day</option>
                 <option value="6+"  <?= $trainingFrequency === '6+'  ? 'selected' : ''; ?>>6+ client sessions/day</option>
               </select>
             </div>
@@ -560,7 +560,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
         </div>
       </article>
 
-      <!-- CARD 3: CREDENCIAIS & PORTFÓLIO -->
+      <!-- CARD 3: CREDENCIAIS & PORTFÃ“LIO -->
       <article class="client-panel client-panel--body">
         <header class="client-panel-header">
           <p class="client-panel-eyebrow">Credentials & portfolio</p>
@@ -679,7 +679,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
                 name="availability"
                 class="form-textarea"
                 rows="2"
-                placeholder="e.g. Mon–Fri mornings & evenings (US Eastern)"><?= esc($availability); ?></textarea>
+                placeholder="e.g. Monâ€“Fri mornings & evenings (US Eastern)"><?= esc($availability); ?></textarea>
             </div>
 
             <div class="form-row">
@@ -726,9 +726,9 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
     <div class="footer-cta-inner">
       <p class="footer-cta-eyebrow">Online Personal Training</p>
       <h2 class="footer-cta-title">
-        Progress is built in small, consistent moments—show up for yourself today.
+        Progress is built in small, consistent momentsâ€”show up for yourself today.
       </h2>
-      <a href="/dashboards/reset_password.php" class="footer-cta-button">
+      <a href="/dashboards/shared/reset_password.php" class="footer-cta-button">
         Reset Password
       </a>
     </div>
@@ -749,7 +749,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
       </p>
     </div>
 
-    <!-- COLUNA NAV (VERSÃO COACH) -->
+    <!-- COLUNA NAV (VERSÃƒO COACH) -->
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
@@ -778,7 +778,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -791,7 +791,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -815,7 +815,7 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
   <!-- BARRA INFERIOR -->
   <div class="footer-bottom">
     <p class="footer-bottom-text">
-      © 2025 RB Personal Trainer. All rights reserved.
+      Â© 2025 RB Personal Trainer. All rights reserved.
     </p>
   </div>
 </footer>
@@ -839,3 +839,4 @@ $coachPhotos = $stmtPhotos->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
 </body>
 </html>
+

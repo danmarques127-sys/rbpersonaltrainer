@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../core/bootstrap.php';
 require_login();
 require_role(['user','client']);
@@ -7,7 +7,7 @@ $userId = (int)$_SESSION['user_id'];
 $pdo    = getPDO();
 
 // ===============================
-// CARREGA DADOS DO USUÁRIO
+// CARREGA DADOS DO USUÃRIO
 // (evita SELECT *)
 // ===============================
 $stmt = $pdo->prepare("
@@ -40,7 +40,7 @@ $stmt = $pdo->prepare("
 $stmt->execute(['id' => $userId]);
 $userRow = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
-// Dados básicos
+// Dados bÃ¡sicos
 $name      = $userRow['name']  ?? ($_SESSION['user_name'] ?? 'Client');
 $email     = $userRow['email'] ?? '';
 $avatarUrl = !empty($userRow['avatar_url'])
@@ -103,8 +103,8 @@ function formatSleepLabel($code): string
 {
     $labels = [
         'less_than_5' => 'Less than 5h',
-        '5-6'         => '5–6 hours',
-        '7-8'         => '7–8 hours',
+        '5-6'         => '5â€“6 hours',
+        '7-8'         => '7â€“8 hours',
         'more_than_8' => 'More than 8h',
     ];
 
@@ -192,12 +192,12 @@ function genderLabel($gender): string
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <!-- Logout mobile (mantido) -->
@@ -211,7 +211,7 @@ function genderLabel($gender): string
       <a href="/login.php" class="rbf1-login">Logout</a>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">â˜°</button>
   </div>
 </header>
 
@@ -231,7 +231,7 @@ function genderLabel($gender): string
           <h1 class="client-title">Hi, <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?>.</h1>
           <p class="client-subtitle">
             Here you can see your personal information, body stats and lifestyle.
-            Click “Edit profile” if you want to change anything.
+            Click â€œEdit profileâ€ if you want to change anything.
           </p>
         </div>
       </div>
@@ -290,7 +290,7 @@ function genderLabel($gender): string
         </div>
 
         <footer class="client-panel-footer">
-          <a href="/dashboards/client_profile_edit.php" class="client-panel-link subtle">Edit basic info</a>
+          <a href="/dashboards/user/client_profile_edit.php" class="client-panel-link subtle">Edit basic info</a>
         </footer>
       </article>
 
@@ -340,7 +340,7 @@ function genderLabel($gender): string
         </div>
 
         <footer class="client-panel-footer">
-          <a href="/dashboards/client_profile_edit.php" class="client-panel-link subtle">Edit body stats</a>
+          <a href="/dashboards/user/client_profile_edit.php" class="client-panel-link subtle">Edit body stats</a>
         </footer>
       </article>
 
@@ -378,9 +378,9 @@ function genderLabel($gender): string
                   if ($trainingFrequency === '' || $trainingFrequency === null) echo 'Not provided';
                   else {
                     echo htmlspecialchars(match ($trainingFrequency) {
-                      '1-2' => '1–2 times/week',
+                      '1-2' => '1â€“2 times/week',
                       '3'   => '3 times/week',
-                      '4-5' => '4–5 times/week',
+                      '4-5' => '4â€“5 times/week',
                       '6+'  => '6+ times/week',
                       default => (string)$trainingFrequency,
                     }, ENT_QUOTES, 'UTF-8');
@@ -398,7 +398,7 @@ function genderLabel($gender): string
         </div>
 
         <footer class="client-panel-footer">
-          <a href="/dashboards/client_profile_edit.php" class="client-panel-link subtle">Edit training profile</a>
+          <a href="/dashboards/user/client_profile_edit.php" class="client-panel-link subtle">Edit training profile</a>
         </footer>
       </article>
 
@@ -441,7 +441,7 @@ function genderLabel($gender): string
         </div>
 
         <footer class="client-panel-footer">
-          <a href="/dashboards/client_profile_edit.php" class="client-panel-link subtle">Edit health & nutrition</a>
+          <a href="/dashboards/user/client_profile_edit.php" class="client-panel-link subtle">Edit health & nutrition</a>
         </footer>
       </article>
 
@@ -455,9 +455,9 @@ function genderLabel($gender): string
     <div class="footer-cta-inner">
       <p class="footer-cta-eyebrow">Online Personal Training</p>
       <h2 class="footer-cta-title">
-        Progress is built in small, consistent moments—show up for yourself today.
+        Progress is built in small, consistent momentsâ€”show up for yourself today.
       </h2>
-      <a href="/dashboards/reset_password.php" class="footer-cta-button">Reset Password</a>
+      <a href="/dashboards/shared/reset_password.php" class="footer-cta-button">Reset Password</a>
     </div>
   </div>
 
@@ -477,12 +477,12 @@ function genderLabel($gender): string
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -499,7 +499,7 @@ function genderLabel($gender): string
       <h3 class="footer-heading">Contact</h3>
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -512,7 +512,7 @@ function genderLabel($gender): string
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -534,7 +534,7 @@ function genderLabel($gender): string
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -554,3 +554,4 @@ function genderLabel($gender): string
 
 </body>
 </html>
+

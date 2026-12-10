@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // workout_photo_upload.php
 declare(strict_types=1);
 
@@ -20,7 +20,7 @@ if (empty($_SESSION['csrf_token'])) {
 $csrf_token = (string)$_SESSION['csrf_token'];
 
 /**
- * Carrega usuário logado (para cabeçalho)
+ * Carrega usuÃ¡rio logado (para cabeÃ§alho)
  */
 $stmt = $pdo->prepare("
     SELECT id, name, role, avatar_url
@@ -44,20 +44,20 @@ $maxVideoSize = 200 * 1024 * 1024;  // 200 MB
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
     /**
-     * CSRF validação
+     * CSRF validaÃ§Ã£o
      */
     $posted_token = (string)($_POST['csrf_token'] ?? '');
     if ($posted_token === '' || !hash_equals($csrf_token, $posted_token)) {
         $errors[] = 'Invalid request (CSRF). Please try again.';
     }
 
-    // Campos comuns a fotos e vídeos
+    // Campos comuns a fotos e vÃ­deos
     $taken_at  = !empty($_POST['taken_at']) ? (string)$_POST['taken_at'] : null;
     $weight_kg = (isset($_POST['weight_kg']) && $_POST['weight_kg'] !== '') ? (float)$_POST['weight_kg'] : null;
     $pose      = !empty($_POST['pose']) ? (string)$_POST['pose'] : 'other';
     $notes     = isset($_POST['notes']) ? trim((string)$_POST['notes']) : null;
 
-    // Diretórios de upload (dentro de /dashboards/uploads/...)
+    // DiretÃ³rios de upload (dentro de /dashboards/uploads/...)
     $photoDir = __DIR__ . '/uploads/progress_photos/';
     $videoDir = __DIR__ . '/uploads/progress_videos/';
 
@@ -72,7 +72,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
     $hasAnyFile = false;
 
-    // Upload de FOTOS (múltiplas)
+    // Upload de FOTOS (mÃºltiplas)
     if (empty($errors) && isset($_FILES['photos']) && is_array($_FILES['photos']['name'])) {
         $photoNames = $_FILES['photos']['name'];
         $photoTmp   = $_FILES['photos']['tmp_name'];
@@ -155,7 +155,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
     }
 
-    // Upload de VÍDEOS (múltiplos)
+    // Upload de VÃDEOS (mÃºltiplos)
     if (empty($errors) && isset($_FILES['videos']) && is_array($_FILES['videos']['name'])) {
         $videoNames = $_FILES['videos']['name'];
         $videoTmp   = $_FILES['videos']['tmp_name'];
@@ -278,12 +278,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <!-- Logout mobile (mantido) -->
@@ -297,13 +297,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
       <a href="/login.php" class="rbf1-login">Logout</a>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">â˜°</button>
   </div>
 </header>
 
 <div class="wk-container">
 
-    <!-- Cabeçalho usuário -->
+    <!-- CabeÃ§alho usuÃ¡rio -->
     <div class="wk-user-header">
         <?php
           $nameSafe = htmlspecialchars((string)($current_user['name'] ?? ''), ENT_QUOTES, 'UTF-8');
@@ -322,7 +322,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         </div>
     </div>
 
-    <!-- Cabeçalho da página -->
+    <!-- CabeÃ§alho da pÃ¡gina -->
     <div class="wk-session-header">
         <div>
             <div class="wk-plan-detail-title">Progress photos &amp; videos</div>
@@ -449,7 +449,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -462,7 +462,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -486,7 +486,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   <!-- BARRA INFERIOR -->
   <div class="footer-bottom">
     <p class="footer-bottom-text">
-      © 2025 RB Personal Trainer. All rights reserved.
+      Â© 2025 RB Personal Trainer. All rights reserved.
     </p>
   </div>
 </footer>
@@ -508,3 +508,4 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 </body>
 </html>
+

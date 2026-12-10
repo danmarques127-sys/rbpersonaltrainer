@@ -26,3 +26,14 @@ yarn-error.log*
 .cache/
 dist/
 build/
+
+# Segredos e dados locais (nunca publicar)
+.env
+**/.env
+error_log
+**/error_log
+uploads/
+**/uploads/
+_audit/
+tools/
+create_admin.php

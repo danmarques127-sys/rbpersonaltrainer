@@ -1,3 +1,85 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * LOGIN RB PERSONAL TRAINER
+ * public_html/login.php
+ */
+
+require_once __DIR__ . '/core/bootstrap.php';
+
+// sessão já iniciada no bootstrap (se não estiver, bootstrap deve iniciar)
+$pdo = getPDO();
+
+$login  = '';
+$errors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $login    = trim((string)($_POST['login'] ?? ''));
+    $password = (string)($_POST['password'] ?? '');
+
+    if ($login === '' || $password === '') {
+        $errors[] = 'Please enter your email or username and password.';
+    } else {
+
+        // ✅ PLACEHOLDERS DIFERENTES (evita HY093)
+        $sql = "
+            SELECT 
+                id,
+                name,
+                username,
+                email,
+                password_hash,
+                role,
+                status
+            FROM users
+            WHERE email = :email OR username = :username
+            LIMIT 1
+        ";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            'email'    => $login,
+            'username' => $login
+        ]);
+
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$user) {
+            $errors[] = 'Invalid credentials.';
+        } elseif (($user['status'] ?? '') !== 'active') {
+            $errors[] = 'This account is inactive. Please contact support.';
+        } elseif (!password_verify($password, (string)($user['password_hash'] ?? ''))) {
+            $errors[] = 'Invalid credentials.';
+        } else {
+
+            session_regenerate_id(true);
+
+            $_SESSION['user_id']   = (int)$user['id'];
+            $_SESSION['user_name'] = (string)($user['name'] ?? '');
+            $_SESSION['role']      = (string)($user['role'] ?? 'user');
+
+            // ✅ Redirects para a nova estrutura
+            switch ($_SESSION['role']) {
+                case 'admin':
+                    header('Location: /dashboards/dashboard_admin.php');
+                    break;
+
+                case 'pro':
+                case 'trainer':
+                    header('Location: /dashboards/dashboard_pro.php');
+                    break;
+
+                default:
+                    header('Location: /dashboards/dashboard_client.php');
+                    break;
+            }
+            exit();
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -154,7 +236,7 @@
   </script>
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/services-main.css" />
+  <link rel="stylesheet" href="/assets/css/login.css" />
   <link rel="stylesheet" href="/assets/css/global.css" />
   <link rel="stylesheet" href="/assets/css/header.css" />
   <link rel="stylesheet" href="/assets/css/footer.css" />
@@ -192,436 +274,70 @@
   </div>
 </header>
 
-  <!-- =========================
-       MAIN
-  ========================== -->
-  <main class="services-main" id="top">
-
-    <!-- HERO -->
-    <section class="svc-hero">
-      <div class="svc-container">
-        <p class="svc-eyebrow">Online Personal Training</p>
-        <h1>Online Coaching Plans & Pricing</h1>
-        <p class="svc-lead">
-          Choose the support level that fits your schedule. Subscribe, pick <strong>one coach</strong>,
-          and get a structured plan built for fat loss, muscle gain, strength, and consistency.
-        </p>
-
-        <div class="svc-actions">
-          <a class="svc-btn svc-btn-primary" href="#plans">Choose Your Plan</a>
-          <a class="svc-btn svc-btn-ghost" href="#coaches">Meet the Coaches</a>
-        </div>
-
-        <ul class="svc-bullets" aria-label="Key benefits">
-          <li>Personalized training (no templates)</li>
-          <li>Check-ins + adjustments based on your plan</li>
-          <li>Built for busy schedules across the USA</li>
-        </ul>
+<main class="login-main">
+  <section class="login-section">
+    <div class="login-container">
+      <div class="login-logo">
+        <img src="/assets/images/logo.svg" alt="RB Coaching Logo">
       </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-<section class="svc-section" id="how-it-works">
-  <div class="svc-container">
-    <h2>How It Works</h2>
-    <p class="svc-subhead">
-      Simple, structured coaching — so you always know what to do next (and why).
-    </p>
-
-    <div class="svc-steps" role="list" aria-label="How It Works steps">
-      <article class="svc-card svc-step" role="listitem">
-        <div class="svc-step-num">1</div>
-        <h3>Choose a Plan</h3>
-        <p>Select Essential, Plus, or Premium based on how often you want check-ins and adjustments.</p>
-      </article>
-
-      <article class="svc-card svc-step" role="listitem">
-        <div class="svc-step-num">2</div>
-        <h3>Create Your Account + Subscription</h3>
-        <p>Secure monthly subscription. You can manage or cancel anytime depending on your policy.</p>
-      </article>
-
-      <article class="svc-card svc-step" role="listitem">
-        <div class="svc-step-num">3</div>
-        <h3>Pick Your Coach (Only 1)</h3>
-        <p>Inside your dashboard, browse coaches, specialties, and results — then select one coach to work with.</p>
-      </article>
-
-      <article class="svc-card svc-step" role="listitem">
-        <div class="svc-step-num">4</div>
-        <h3>Assessment + Goal Setup</h3>
-        <p>We map your goals, schedule, training history, limitations, and equipment so your plan fits real life.</p>
-      </article>
-
-      <article class="svc-card svc-step" role="listitem">
-        <div class="svc-step-num">5</div>
-        <h3>Your Plan Is Delivered</h3>
-        <p>You receive a structured program (and guidance) aligned to your plan level.</p>
-      </article>
-
-      <article class="svc-card svc-step" role="listitem">
-        <div class="svc-step-num">6</div>
-        <h3>Check-ins + Adjustments</h3>
-        <p>We review progress and update your plan at the frequency included in your subscription.</p>
-      </article>
-    </div>
-
-    <!-- ✅ Dots do carousel (mobile) -->
-    <div class="carousel-dots" aria-label="How It Works carousel pagination"></div>
-
-    <div class="svc-inline-links">
-      <a href="about.html">Learn about our coaching philosophy →</a>
-      <a href="testimonials.html">See real client results →</a>
-    </div>
-  </div>
-</section>
-
-    <!-- CHOOSE YOUR COACHING (PLATFORM FLOW) -->
-    <section class="svc-section svc-section-alt" id="choose">
-      <div class="svc-container">
-        <h2>Choose Your Coaching (and Your Coach)</h2>
-        <p class="svc-subhead">
-          After subscribing, you’ll enter your dashboard and choose the coach who matches your goals.
-        </p>
-
-        <div class="svc-two-col">
-          <div class="svc-card svc-panel">
-            <h3>What happens after you subscribe</h3>
-            <ul class="svc-list">
-              <li>You get access to the <strong>coach directory</strong> inside your account.</li>
-              <li>Each coach profile shows <strong>specialties</strong>, <strong>style</strong>, and <strong>results</strong>.</li>
-              <li>You select <strong>one coach only</strong> to work with on your subscription.</li>
-              <li>Your coach delivers your plan and runs your check-ins based on your package level.</li>
-            </ul>
-            <p class="svc-note">
-              Prefer help choosing? Use the <a href="contact.html">Contact</a> page and we’ll point you to the best fit.
-            </p>
-          </div>
-
-          <div class="svc-card svc-panel">
-            <h3>Why “one coach” works</h3>
-            <ul class="svc-list">
-              <li>One clear strategy and progression path.</li>
-              <li>Consistent feedback from someone who knows your history.</li>
-              <li>Better accountability and measurable progress.</li>
-            </ul>
-            
-<p class="svc-note">
-  Coach switching rules can be defined in your platform (example: by request or monthly).
-  If you want more than one personal trainer, <a href="contact.html">Contact</a> us and we’ll help you find the best setup.
-</p>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLANS -->
-    <section class="svc-section" id="plans">
-      <div class="svc-container">
-        <h2>Coaching Plans (Monthly)</h2>
-        <p class="svc-subhead">
-          Choose the plan that matches your routine — from simple direction to full weekly coaching.
-        </p>
-
-        <div class="svc-plans">
-
-          <!-- ESSENTIAL -->
-          <article class="svc-card svc-plan svc-plan-essential">
-            <header class="svc-plan-head">
-              <p class="svc-plan-tag">ESSENTIAL</p>
-              <h3>$69<span class="svc-plan-mo">/month</span></h3>
-              <p class="svc-plan-desc">Personalized training with basic support.</p>
-            </header>
-
-            <ul class="svc-checklist">
-              <li>Fully personalized training</li>
-              <li>Monthly training plan (4 weeks)</li>
-              <li>Workout update <strong>1× per month</strong></li>
-              <li>Simple monthly check-in</li>
-              <li>Questions answered <strong>only during the check-in</strong></li>
-            </ul>
-
-            <div class="svc-fit">
-              <p class="svc-fit-title">Best for</p>
-              <p>Beginners, simple routines, want safe direction without frequent adjustments.</p>
-            </div>
-
-            <a class="svc-btn svc-btn-primary svc-btn-full"
-   href="https://mail.google.com/mail/?view=cm&fs=1&to=contactus@rbpersonaltrainer.com"
-   target="_blank" rel="noopener">
-   Start Plus
-</a>
-
-          </article>
-
-          <!-- PLUS -->
-          <article class="svc-card svc-plan svc-plan-plus">
-            <header class="svc-plan-head">
-              <p class="svc-plan-tag">PLUS</p>
-              <h3>$99<span class="svc-plan-mo">/month</span></h3>
-              <p class="svc-plan-desc">Best value for continuous progress.</p>
-            </header>
-
-            <ul class="svc-checklist">
-              <li><strong>Everything in Essential</strong></li>
-              <li>Workout adjustments every <strong>15 days</strong></li>
-              <li>Bi-weekly check-ins</li>
-              <li>Form corrections + pain/discomfort analysis</li>
-              <li>Questions answered <strong>bi-weekly</strong></li>
-            </ul>
-
-            <div class="svc-fit">
-              <p class="svc-fit-title">Best for</p>
-              <p>Intermediate clients who want faster progress and more frequent oversight.</p>
-            </div>
-
-            <a class="svc-btn svc-btn-primary svc-btn-full"
-   href="https://mail.google.com/mail/?view=cm&fs=1&to=contactus@rbpersonaltrainer.com"
-   target="_blank" rel="noopener">
-   Start Plus
-</a>
-
-          </article>
-
-          <!-- PREMIUM -->
-          <article class="svc-card svc-plan svc-plan-premium">
-            <header class="svc-plan-head">
-              <p class="svc-plan-tag">PREMIUM</p>
-              <h3>$149<span class="svc-plan-mo">/month</span></h3>
-              <p class="svc-plan-desc">Full weekly coaching + priority support.</p>
-            </header>
-
-            <ul class="svc-checklist">
-              <li><strong>Everything in Plus</strong></li>
-              <li>Workout adjustments <strong>every week</strong></li>
-              <li>Weekly detailed check-ins</li>
-              <li>Immediate changes based on pain, progress, and limitations</li>
-              <li><strong>Nutrition coaching included — FREE promotional bonus</strong></li>
-              <li>Priority support</li>
-              <li>Custom strategies for specific goals</li>
-            </ul>
-
-            <div class="svc-promo">
-              <p>
-                <strong>Nutrition coaching included as a promotional bonus — limited-time offer.</strong>
-              </p>
-            </div>
-
-            <div class="svc-fit">
-              <p class="svc-fit-title">Best for</p>
-              <p>Clients who want faster results, full guidance, and weekly adjustments.</p>
-            </div>
-
-<a class="svc-btn svc-btn-primary svc-btn-full"
-   href="https://mail.google.com/mail/?view=cm&fs=1&to=contactus@rbpersonaltrainer.com"
-   target="_blank" rel="noopener">
-   Start Plus
-</a>
-
-          </article>
-
-        </div>
-        
-<!-- ✅ Dots do carousel (mobile) -->
-<div class="carousel-dots" aria-label="Coaching Plans carousel pagination"></div>
-
-        <p class="svc-disclaimer" role="note">
-          “Nutrition coaching included as a promotional bonus — limited-time offer.”
-        </p>
-      </div>
-    </section>
-
-    <!-- COMPARE -->
-    <section class="svc-section svc-section-alt" id="compare">
-      <div class="svc-container">
-        <h2>Compare Plans</h2>
-        <p class="svc-subhead">Quick view of what changes between Essential, Plus, and Premium.</p>
-
-        <div class="svc-compare svc-card">
-          <div class="svc-compare-row svc-compare-head">
-            <div class="svc-compare-cell svc-compare-label">Feature</div>
-            <div class="svc-compare-cell">Essential</div>
-            <div class="svc-compare-cell">Plus</div>
-            <div class="svc-compare-cell">Premium</div>
-          </div>
-
-          <div class="svc-compare-row">
-            <div class="svc-compare-cell svc-compare-label">Check-ins</div>
-            <div class="svc-compare-cell">Monthly</div>
-            <div class="svc-compare-cell">Bi-weekly</div>
-            <div class="svc-compare-cell">Weekly</div>
-          </div>
-
-          <div class="svc-compare-row">
-            <div class="svc-compare-cell svc-compare-label">Workout adjustments</div>
-            <div class="svc-compare-cell">1× / month</div>
-            <div class="svc-compare-cell">Every 15 days</div>
-            <div class="svc-compare-cell">Every week</div>
-          </div>
-
-          <div class="svc-compare-row">
-            <div class="svc-compare-cell svc-compare-label">Form + pain analysis</div>
-            <div class="svc-compare-cell">—</div>
-            <div class="svc-compare-cell">Yes</div>
-            <div class="svc-compare-cell">Yes (priority)</div>
-          </div>
-
-          <div class="svc-compare-row">
-            <div class="svc-compare-cell svc-compare-label">Questions answered</div>
-            <div class="svc-compare-cell">At check-in</div>
-            <div class="svc-compare-cell">Bi-weekly</div>
-            <div class="svc-compare-cell">Priority</div>
-          </div>
-
-          <div class="svc-compare-row">
-            <div class="svc-compare-cell svc-compare-label">Nutrition coaching</div>
-            <div class="svc-compare-cell">—</div>
-            <div class="svc-compare-cell">—</div>
-            <div class="svc-compare-cell">Promo bonus*</div>
-          </div>
-        </div>
-
-        <p class="svc-note">
-          *Nutrition coaching is included as a promotional bonus for Premium — limited-time offer.
-        </p>
-      </div>
-    </section>
-
-    <!-- COACHES -->
-    <section class="svc-section" id="coaches">
-      <div class="svc-container">
-        <h2>Meet the Coaches</h2>
-        <p class="svc-subhead">
-          After subscribing, you’ll browse coach profiles inside your dashboard and choose the best fit (one coach per subscription).
-        </p>
-
-        <div class="svc-coaches">
-
-          <!-- Coach Card (repeat as needed) -->
-<article class="svc-card svc-coach">
-  <div class="svc-coach-top">
-    <div class="svc-avatar" aria-hidden="true"></div>
-    <div>
-      <h3 class="svc-coach-name">Rafaella Breder</h3>
-      <p class="svc-coach-meta">
-        Certified Personal Trainer • NASM-CPT • CPR/AED
+      <p class="login-subtitle">
+        Use your username or email to access your dashboard.
       </p>
+
+      <?php if (!empty($errors)): ?>
+        <div class="login-errors">
+          <ul>
+            <?php foreach ($errors as $err): ?>
+              <li><?php echo htmlspecialchars($err, ENT_QUOTES, 'UTF-8'); ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endif; ?>
+
+      <form method="post" action="/login.php" class="login-form" novalidate>
+
+        <div class="form-group">
+          <label for="login">Username or email</label>
+          <input
+            type="text"
+            id="login"
+            name="login"
+            value="<?php echo htmlspecialchars($login, ENT_QUOTES, 'UTF-8'); ?>"
+            placeholder="Enter your username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="login-button">
+          Login
+        </button>
+
+        <p class="login-help">
+          New client? Please contact RB Team to receive your access.
+        </p>
+
+        <div class="forgot-password-wrapper">
+          <a href="/forgot_password.php" class="forgot-password-link">
+            Forgot your password?
+          </a>
+        </div>
+      </form>
     </div>
-  </div>
+  </section>
+</main>
 
-  <p class="svc-coach-desc">
-    Rafaella works with clients who want structured, safe, and consistent progress.
-    Her coaching approach focuses on proper execution, gradual progression, and
-    long-term sustainability — especially for women in different life stages.
-  </p>
-
-  <ul class="svc-mini">
-    <li>Certification: NASM – Certified Personal Trainer</li>
-    <li>CPR/AED certified</li>
-    <li>Pre & Postnatal training</li>
-    <li>Structured programming and accountability</li>
-  </ul>
-
-  <a class="svc-btn svc-btn-ghost svc-btn-full" href="testimonials.html">
-    View Results
-  </a>
-</article>
-
-
-          <article class="svc-card svc-coach">
-            <div class="svc-coach-top">
-              <div class="svc-avatar" aria-hidden="true"></div>
-              <div>
-                <h3 class="svc-coach-name">Coach Name</h3>
-                <p class="svc-coach-meta">Specialties: Mobility • Pain-aware training • Return to fitness</p>
-              </div>
-            </div>
-            <p class="svc-coach-desc">
-              Short bio: focus on smart progression, technique, and sustainable habits.
-            </p>
-            <ul class="svc-mini">
-              <li>Results: better movement, fewer pain flare-ups</li>
-              <li>Style: technical, supportive, consistent</li>
-            </ul>
-            <a class="svc-btn svc-btn-ghost svc-btn-full" href="testimonials.html">View Results</a>
-          </article>
-
-          <article class="svc-card svc-coach">
-            <div class="svc-coach-top">
-              <div class="svc-avatar" aria-hidden="true"></div>
-              <div>
-                <h3 class="svc-coach-name">Coach Name</h3>
-                <p class="svc-coach-meta">Specialties: Performance • Running prep • Conditioning</p>
-              </div>
-            </div>
-            <p class="svc-coach-desc">
-              Short bio: strength + conditioning strategy for resilient performance.
-            </p>
-            <ul class="svc-mini">
-              <li>Results: endurance, pace, durability</li>
-              <li>Style: performance-driven, metrics-based</li>
-            </ul>
-            <a class="svc-btn svc-btn-ghost svc-btn-full" href="testimonials.html">View Results</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="svc-section svc-section-alt" id="faq">
-      <div class="svc-container">
-        <h2>FAQ</h2>
-        <p class="svc-subhead">Quick answers about plans, check-ins, and choosing a coach.</p>
-
-        <div class="svc-faq">
-          <details class="svc-card" open>
-            <summary>How do I start?</summary>
-            <div class="svc-faq-body">
-              Choose a plan, subscribe, then enter your dashboard to pick one coach. After that, you’ll complete an assessment and receive your plan.
-            </div>
-          </details>
-
-          <details class="svc-card">
-            <summary>Do I choose my coach?</summary>
-            <div class="svc-faq-body">
-              Yes. After subscribing, you’ll see coach profiles inside your account (specialties, experience, and results) and you’ll select <strong>one coach</strong> to work with.
-            </div>
-          </details>
-
-          <details class="svc-card">
-            <summary>How often are check-ins and adjustments?</summary>
-            <div class="svc-faq-body">
-              Essential: monthly. Plus: every 15 days. Premium: weekly. Each plan clearly defines check-ins and how often your program is updated.
-            </div>
-          </details>
-
-          <details class="svc-card">
-            <summary>Is nutrition included?</summary>
-            <div class="svc-faq-body">
-              Premium includes nutrition coaching as a promotional bonus.
-              <strong>Nutrition coaching included as a promotional bonus — limited-time offer.</strong>
-            </div>
-          </details>
-
-          <details class="svc-card">
-            <summary>Can you help with fat loss and muscle gain?</summary>
-            <div class="svc-faq-body">
-              Yes. Many clients aim for body recomposition (lose fat while building lean muscle) through structured strength training, progression, and consistent check-ins.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- =========================
-       FOOTER (same pattern as about.html)
-       Replace with your existing footer if you already have it
-  ========================== -->
-
-  <footer class="site-footer">
+<footer class="site-footer">
   <div class="footer-cta">
     <div class="footer-cta-inner">
       <p class="footer-cta-eyebrow">Online Personal Training</p>
@@ -725,248 +441,17 @@
 
 <!-- JS só para o menu mobile desse header novo -->
 <script>
-(function () {
-  const toggle = document.getElementById('rbf1-toggle');
-  const nav = document.getElementById('rbf1-nav');
+  (function () {
+    const toggle = document.getElementById('rbf1-toggle');
+    const nav = document.getElementById('rbf1-nav');
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      nav.classList.toggle('rbf1-open');
-    });
-  }
-})();
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        nav.classList.toggle('rbf1-open');
+      });
+    }
+  })();
 </script>
-<script>
-(function () {
-  function initCarCarousel(opts) {
-    const section = document.querySelector(opts.sectionSelector);
-    if (!section) return;
-
-    const track = section.querySelector(opts.trackSelector);
-    const dotsWrap = section.querySelector(opts.dotsSelector);
-    const cards = Array.from(section.querySelectorAll(opts.itemSelector));
-
-    if (!track || !dotsWrap || cards.length < 2) {
-      cards.forEach(c => {
-        c.style.opacity = '';
-        c.style.transform = '';
-        c.style.pointerEvents = '';
-        c.style.position = '';
-      });
-      return;
-    }
-
-    let index = 0;
-    let timer = null;
-
-    const isMobile = () => window.matchMedia(opts.mobileQuery || '(max-width: 900px)').matches;
-
-    let arrows = section.querySelector('.carousel-arrows');
-    let prevBtn = null;
-    let nextBtn = null;
-
-    function ensureArrows() {
-      const existing = section.querySelectorAll('.carousel-arrows');
-      if (existing.length > 1) existing.forEach((el, i) => { if (i > 0) el.remove(); });
-
-      arrows = section.querySelector('.carousel-arrows');
-      if (!arrows) {
-        arrows = document.createElement('div');
-        arrows.className = 'carousel-arrows';
-        arrows.innerHTML = `
-          <button class="carousel-arrow" type="button" aria-label="Previous card">‹</button>
-          <button class="carousel-arrow" type="button" aria-label="Next card">›</button>
-        `;
-        dotsWrap.insertAdjacentElement('afterend', arrows);
-      }
-
-      prevBtn = arrows.querySelector('.carousel-arrow:nth-child(1)');
-      nextBtn = arrows.querySelector('.carousel-arrow:nth-child(2)');
-
-      prevBtn.onclick = () => { prev(); restartAuto(); };
-      nextBtn.onclick = () => { next(); restartAuto(); };
-    }
-
-    function buildDots() {
-      dotsWrap.innerHTML = '';
-      cards.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'carousel-dot';
-        dot.setAttribute('aria-label', 'Go to item ' + (i + 1));
-        dot.addEventListener('click', () => {
-          index = i;
-          render();
-          restartAuto();
-        });
-        dotsWrap.appendChild(dot);
-      });
-    }
-
-    function setActiveDot() {
-      const dots = dotsWrap.querySelectorAll('.carousel-dot');
-      dots.forEach((d, i) => {
-        const active = i === index;
-        d.classList.toggle('is-active', active);
-        d.setAttribute('aria-current', active ? 'true' : 'false');
-      });
-    }
-
-    function render() {
-      const prevIdx = (index - 1 + cards.length) % cards.length;
-      const nextIdx = (index + 1) % cards.length;
-
-      cards.forEach((card, i) => {
-        card.classList.remove('is-active', 'is-prev', 'is-next');
-        if (i === index) card.classList.add('is-active');
-        else if (i === prevIdx) card.classList.add('is-prev');
-        else if (i === nextIdx) card.classList.add('is-next');
-      });
-
-      setActiveDot();
-    }
-
-    function next() {
-      index = (index + 1) % cards.length;
-      render();
-    }
-
-    function prev() {
-      index = (index - 1 + cards.length) % cards.length;
-      render();
-    }
-
-    function stopAuto() {
-      if (timer) clearInterval(timer);
-      timer = null;
-    }
-
-    function startAuto() {
-      stopAuto();
-      timer = setInterval(() => {
-        if (!isMobile()) return;
-        next();
-      }, opts.autoplayMs || 4500);
-    }
-
-    function restartAuto() {
-      stopAuto();
-      startAuto();
-    }
-
-    let startX = 0;
-    let startY = 0;
-    let isDown = false;
-
-    function onTouchStart(e) {
-      if (!isMobile()) return;
-      const t = e.touches && e.touches[0];
-      if (!t) return;
-      isDown = true;
-      startX = t.clientX;
-      startY = t.clientY;
-      stopAuto();
-    }
-
-    function onTouchEnd(e) {
-      if (!isMobile()) return;
-      if (!isDown) return;
-      isDown = false;
-
-      const t = e.changedTouches && e.changedTouches[0];
-      if (!t) { startAuto(); return; }
-
-      const dx = t.clientX - startX;
-      const dy = t.clientY - startY;
-
-      if (Math.abs(dy) > Math.abs(dx)) {
-        startAuto();
-        return;
-      }
-
-      if (Math.abs(dx) > 40) {
-        if (dx < 0) next();
-        else prev();
-      }
-
-      startAuto();
-    }
-
-    function resetDesktop() {
-      stopAuto();
-      dotsWrap.style.display = 'none';
-      if (arrows) arrows.style.display = 'none';
-
-      cards.forEach(card => {
-        card.classList.remove('is-active', 'is-prev', 'is-next');
-        card.style.opacity = '1';
-        card.style.pointerEvents = 'auto';
-        card.style.transform = 'none';
-        card.style.position = 'static';
-      });
-
-      track.style.position = 'static';
-      track.style.height = 'auto';
-    }
-
-    function enableMobile() {
-      cards.forEach(card => {
-        card.style.opacity = '';
-        card.style.pointerEvents = '';
-        card.style.transform = '';
-        card.style.position = '';
-      });
-      track.style.position = '';
-      track.style.height = '';
-
-      dotsWrap.style.display = '';
-      ensureArrows();
-      arrows.style.display = '';
-      buildDots();
-
-      if (index < 0 || index >= cards.length) index = 0;
-
-      render();
-      startAuto();
-    }
-
-    function sync() {
-      if (isMobile()) enableMobile();
-      else resetDesktop();
-    }
-
-    track.addEventListener('touchstart', onTouchStart, { passive: true });
-    track.addEventListener('touchend', onTouchEnd, { passive: true });
-    window.addEventListener('resize', sync);
-
-    sync();
-  }
-
-  // How It Works (Services)
-  initCarCarousel({
-    sectionSelector: '#how-it-works',
-    trackSelector: '.svc-steps',
-    itemSelector: '.svc-steps .svc-step',
-    dotsSelector: '.carousel-dots',
-    mobileQuery: '(max-width: 900px)',
-    autoplayMs: 4500
-  });
-  
-  // Plans (Services)
-initCarCarousel({
-  sectionSelector: '#plans',
-  trackSelector: '.svc-plans',
-  itemSelector: '.svc-plans .svc-plan',
-  dotsSelector: '.carousel-dots',
-  mobileQuery: '(max-width: 900px)',
-  autoplayMs: 4500
-});
-
-})();
-
-
-</script>
-
 
 </body>
 </html>

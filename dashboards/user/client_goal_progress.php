@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 // ===============================
@@ -49,7 +49,7 @@ try {
 // ===============================
 $goalId = isset($_GET['goal_id']) ? (int)$_GET['goal_id'] : 0;
 if ($goalId <= 0) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Invalid goal.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Invalid goal.'));
 }
 
 // ===============================
@@ -76,12 +76,12 @@ $stmtGoal->execute([':goal_id' => $goalId]);
 $goal = $stmtGoal->fetch(PDO::FETCH_ASSOC);
 
 if (!$goal) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Goal not found.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Goal not found.'));
 }
 
-// Ownership (user/client só pode ver o seu)
+// Ownership (user/client sÃ³ pode ver o seu)
 if (in_array($role, ['user', 'client'], true) && (int)$goal['client_id'] !== $userId) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('You cannot access this goal.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('You cannot access this goal.'));
 }
 
 $targetValue  = $goal['target_value'] !== null ? (float)$goal['target_value'] : null;
@@ -176,12 +176,12 @@ if (!empty($goal['created_at'])) {
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php" class="rbf1-link rbf1-link-active">Goals</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php" class="rbf1-link rbf1-link-active">Goals</a></li>
 
         <li>
-          <a href="/dashboards/messages.php">
+          <a href="/dashboards/shared/messages.php">
             Messages
             <?php if ($unread_inbox_count > 0): ?>
               <span class="msg-nav-badge"><?= (int)$unread_inbox_count ?></span>
@@ -189,8 +189,8 @@ if (!empty($goal['created_at'])) {
           </a>
         </li>
 
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <li class="mobile-only">
@@ -204,7 +204,7 @@ if (!empty($goal['created_at'])) {
     </div>
 
     <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-      ☰
+      â˜°
     </button>
   </div>
 </header>
@@ -219,8 +219,8 @@ if (!empty($goal['created_at'])) {
           <div class="page-subtitle">Track your progress, log updates, and manage this goal.</div>
         </div>
 
-        <a href="/dashboards/client_goals.php" class="back-link">
-          <span>←</span>
+        <a href="/dashboards/user/client_goals.php" class="back-link">
+          <span>â†</span>
           <span>Back to goals</span>
         </a>
       </div>
@@ -281,7 +281,7 @@ if (!empty($goal['created_at'])) {
                 <input type="hidden" name="csrf_token" value="<?= h($csrf_token) ?>">
                 <input type="hidden" name="goal_id" value="<?= (int)$goal['id'] ?>">
                 <button type="submit" class="btn btn-accent">
-                  <span class="btn-icon">✅</span>
+                  <span class="btn-icon">âœ…</span>
                   <span>Complete goal</span>
                 </button>
               </form>
@@ -292,7 +292,7 @@ if (!empty($goal['created_at'])) {
               <input type="hidden" name="csrf_token" value="<?= h($csrf_token) ?>">
               <input type="hidden" name="goal_id" value="<?= (int)$goal['id'] ?>">
               <button type="submit" class="btn btn-danger">
-                <span class="btn-icon">🗑️</span>
+                <span class="btn-icon">ðŸ—‘ï¸</span>
                 <span>Delete goal</span>
               </button>
             </form>
@@ -306,7 +306,7 @@ if (!empty($goal['created_at'])) {
               <div class="edit-goal-subtitle">Adjust the goal name, description, units, target and dates.</div>
             </div>
 
-            <form action="/dashboards/client_goal_update.php" method="post" class="edit-goal-form">
+            <form action="/dashboards/user/client_goal_update.php" method="post" class="edit-goal-form">
               <input type="hidden" name="csrf_token" value="<?= h($csrf_token) ?>">
               <input type="hidden" name="goal_id" value="<?= (int)$goal['id'] ?>">
 
@@ -383,7 +383,7 @@ if (!empty($goal['created_at'])) {
 
               <div class="form-footer edit-goal-footer">
                 <button type="submit" class="btn btn-accent">
-                  <span class="btn-icon">💾</span>
+                  <span class="btn-icon">ðŸ’¾</span>
                   <span>Save changes</span>
                 </button>
 
@@ -401,7 +401,7 @@ if (!empty($goal['created_at'])) {
 
           <div class="section-title">Add progress</div>
 
-          <form action="/dashboards/client_goal_progress_add.php" method="post">
+          <form action="/dashboards/user/client_goal_progress_add.php" method="post">
             <input type="hidden" name="csrf_token" value="<?= h($csrf_token) ?>">
             <input type="hidden" name="goal_id" value="<?= (int)$goal['id'] ?>">
 
@@ -435,7 +435,7 @@ if (!empty($goal['created_at'])) {
 
             <div class="form-footer">
               <button type="submit" class="btn btn-accent">
-                <span class="btn-icon">➕</span>
+                <span class="btn-icon">âž•</span>
                 <span>Record progress</span>
               </button>
             </div>
@@ -498,12 +498,12 @@ if (!empty($goal['created_at'])) {
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -520,7 +520,7 @@ if (!empty($goal['created_at'])) {
       <h3 class="footer-heading">Contact</h3>
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -533,7 +533,7 @@ if (!empty($goal['created_at'])) {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -555,7 +555,7 @@ if (!empty($goal['created_at'])) {
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -583,3 +583,4 @@ if (!empty($goal['created_at'])) {
 
 </body>
 </html>
+

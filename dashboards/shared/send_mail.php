@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // /dashboards/send_mail.php
 declare(strict_types=1);
 
@@ -22,7 +22,7 @@ function redirect_to(string $url): void
  * 1) Somente POST
  */
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    redirect_to('/dashboards/messages.php');
+    redirect_to('/dashboards/shared/messages.php');
 }
 
 /**
@@ -31,7 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 if (!empty($_SESSION['csrf_token']) && isset($_POST['csrf_token'])) {
     if (!hash_equals((string)$_SESSION['csrf_token'], (string)$_POST['csrf_token'])) {
         $_SESSION['flash_error'] = 'Invalid CSRF token.';
-        redirect_to('/dashboards/messages.php');
+        redirect_to('/dashboards/shared/messages.php');
     }
 }
 
@@ -55,10 +55,10 @@ if (!empty($errors)) {
 
     // se veio do chat, volta pro chat (thread root)
     if (!empty($thread_id) && $thread_id > 0) {
-        redirect_to('/dashboards/view_message.php?id=' . (int)$thread_id);
+        redirect_to('/dashboards/shared/view_message.php?id=' . (int)$thread_id);
     }
 
-    redirect_to('/dashboards/messages.php');
+    redirect_to('/dashboards/shared/messages.php');
 }
 
 /**
@@ -70,7 +70,7 @@ try {
     $pdo->beginTransaction();
 
     /**
-     * 4) Validar destinatário existe
+     * 4) Validar destinatÃ¡rio existe
      */
     $check = $pdo->prepare("SELECT id FROM users WHERE id = ? LIMIT 1");
     $check->execute([$receiver_id]);
@@ -100,7 +100,7 @@ try {
 
     $message_id = (int)$pdo->lastInsertId();
 
-    // Nova thread → thread_id = message_id
+    // Nova thread â†’ thread_id = message_id
     if ($thread_id === null) {
         $thread_id = $message_id;
         $upd = $pdo->prepare("UPDATE mail_messages SET thread_id = :t WHERE id = :id");
@@ -115,7 +115,7 @@ try {
         VALUES (:m, :u, :f, :r)
     ");
 
-    // destinatário → inbox não lida
+    // destinatÃ¡rio â†’ inbox nÃ£o lida
     $stmtR->execute([
         'm' => $message_id,
         'u' => $receiver_id,
@@ -123,7 +123,7 @@ try {
         'r' => 0
     ]);
 
-    // remetente → sent lida
+    // remetente â†’ sent lida
     $stmtR->execute([
         'm' => $message_id,
         'u' => $sender_id,
@@ -164,11 +164,11 @@ try {
             throw new RuntimeException("Invalid file type. JPEG or PNG only.");
         }
 
-        // Extensão (só para nome do arquivo)
+        // ExtensÃ£o (sÃ³ para nome do arquivo)
         $ext = strtolower((string)pathinfo((string)$_FILES['attachment']['name'], PATHINFO_EXTENSION));
         if ($ext === 'jpeg') $ext = 'jpg';
 
-        // Se a extensão não bater com o MIME, força pela real
+        // Se a extensÃ£o nÃ£o bater com o MIME, forÃ§a pela real
         if ($mime === 'image/png') {
             $ext = 'png';
         } elseif ($mime === 'image/jpeg') {
@@ -183,7 +183,7 @@ try {
         $rand = bin2hex(random_bytes(16));
         $safeName = 'att_' . date('Ymd_His') . '_' . $rand . '.' . $ext;
 
-        // ✅ CORRIGIDO: salvar em pasta pública /assets/uploads/messages
+        // âœ… CORRIGIDO: salvar em pasta pÃºblica /assets/uploads/messages
         // (fica fora de /dashboards)
         $uploadDir = __DIR__ . '/../assets/uploads/messages';
         if (!is_dir($uploadDir)) {
@@ -198,7 +198,7 @@ try {
             throw new RuntimeException("Upload failed.");
         }
 
-        // ✅ Caminho no padrão do asset_src(): uploads/... => /assets/uploads/...
+        // âœ… Caminho no padrÃ£o do asset_src(): uploads/... => /assets/uploads/...
         $attachmentSavedRelPath = "uploads/messages/" . $safeName;
 
         $stmtA = $pdo->prepare("
@@ -216,11 +216,11 @@ try {
      */
     $pdo->commit();
 
-    // ✅ Flash + redirect de volta pro CHAT (thread root)
+    // âœ… Flash + redirect de volta pro CHAT (thread root)
     $_SESSION['flash_success'] = 'Message sent!';
 
-    // IMPORTANTE: voltar pro THREAD, não pra message_id
-    redirect_to('/dashboards/view_message.php?id=' . (int)$thread_id . '&sent=1#bottom');
+    // IMPORTANTE: voltar pro THREAD, nÃ£o pra message_id
+    redirect_to('/dashboards/shared/view_message.php?id=' . (int)$thread_id . '&sent=1#bottom');
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
@@ -228,8 +228,9 @@ try {
     $_SESSION['flash_error'] = 'Error sending message: ' . $e->getMessage();
 
     if (!empty($thread_id) && (int)$thread_id > 0) {
-        redirect_to('/dashboards/view_message.php?id=' . (int)$thread_id);
+        redirect_to('/dashboards/shared/view_message.php?id=' . (int)$thread_id);
     }
 
-    redirect_to('/dashboards/messages.php');
+    redirect_to('/dashboards/shared/messages.php');
 }
+

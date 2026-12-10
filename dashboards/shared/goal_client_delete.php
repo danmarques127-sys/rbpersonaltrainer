@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // goal_client_delete.php
 declare(strict_types=1);
 
@@ -8,7 +8,7 @@ require_login();
 require_role(['user', 'client']);
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    redirect('/dashboards/client_goals.php');
+    redirect('/dashboards/user/client_goals.php');
 }
 
 /* ======================================================
@@ -16,7 +16,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
    ====================================================== */
 $csrf = (string)($_POST['csrf_token'] ?? '');
 if ($csrf === '' || !hash_equals((string)($_SESSION['csrf_token'] ?? ''), $csrf)) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Invalid request.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Invalid request.'));
 }
 
 $userId = (int)($_SESSION['user_id'] ?? 0);
@@ -24,7 +24,7 @@ $role   = (string)($_SESSION['role'] ?? '');
 
 $goalId = (int)($_POST['goal_id'] ?? 0);
 if ($goalId <= 0) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Invalid goal.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Invalid goal.'));
 }
 
 $pdo = getPDO();
@@ -44,13 +44,13 @@ try {
 
     if (!$goal) {
         $pdo->rollBack();
-        redirect('/dashboards/client_goals.php?error=' . urlencode('Goal not found.'));
+        redirect('/dashboards/user/client_goals.php?error=' . urlencode('Goal not found.'));
     }
 
     // Ownership check (user/client only delete their own goal)
     if (in_array($role, ['user', 'client'], true) && (int)$goal['client_id'] !== $userId) {
         $pdo->rollBack();
-        redirect('/dashboards/client_goals.php?error=' . urlencode('Unauthorized action.'));
+        redirect('/dashboards/user/client_goals.php?error=' . urlencode('Unauthorized action.'));
     }
 
     // Delete progress history first (FK safe)
@@ -63,11 +63,12 @@ try {
 
     $pdo->commit();
 
-    redirect('/dashboards/client_goals.php?deleted=1');
+    redirect('/dashboards/user/client_goals.php?deleted=1');
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Failed to delete goal.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Failed to delete goal.'));
 }
+

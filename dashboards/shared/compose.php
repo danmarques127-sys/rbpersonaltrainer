@@ -1,14 +1,14 @@
-<?php
+﻿<?php
 // compose.php
 declare(strict_types=1);
 
 // ======================================
 // BOOTSTRAP CENTRAL (session + auth + PDO)
 // ======================================
-// compose.php está em /dashboards, então sobe 1 nível para /core
+// compose.php estÃ¡ em /dashboards, entÃ£o sobe 1 nÃ­vel para /core
 require_once __DIR__ . '/../core/bootstrap.php';
 
-require_login(); // qualquer usuário logado pode compor
+require_login(); // qualquer usuÃ¡rio logado pode compor
 
 $pdo = getPDO();
 
@@ -16,7 +16,7 @@ $current_user_id = (int)($_SESSION['user_id'] ?? 0);
 $role            = (string)($_SESSION['role'] ?? '');
 
 /**
- * ✅ CSRF token (para enviar junto no send_mail.php)
+ * âœ… CSRF token (para enviar junto no send_mail.php)
  */
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -31,7 +31,7 @@ $isPro    = ($role === 'pro');
 $isAdmin  = ($role === 'admin');
 
 /**
- * 3) Carrega dados do usuário logado
+ * 3) Carrega dados do usuÃ¡rio logado
  */
 $stmt = $pdo->prepare("
     SELECT id, name, role, avatar_url, specialty
@@ -50,7 +50,7 @@ if (!$current_user) {
 
 /**
  * 3.1) Detecta specialty do PRO (personal vs nutritionist)
- * - mantém compatível com o seu padrão atual (role = pro)
+ * - mantÃ©m compatÃ­vel com o seu padrÃ£o atual (role = pro)
  */
 $specialty = '';
 if ($isPro) {
@@ -68,13 +68,13 @@ $isPersonal     = ($isPro && $specialty === 'personal_trainer');
 $isNutritionist = ($isPro && $specialty === 'nutritionist');
 
 /**
- * 4) Busca lista de destinatários, dependendo do papel
+ * 4) Busca lista de destinatÃ¡rios, dependendo do papel
  */
 $destinatarios = [];
 
 if ($isClient) {
 
-    // Cliente → coach(es) conectados via coach_clients
+    // Cliente â†’ coach(es) conectados via coach_clients
     $sql = "
         SELECT
             u.id,
@@ -92,7 +92,7 @@ if ($isClient) {
 
 } elseif ($isPro) {
 
-    // Pro → clientes conectados (coach_clients) OU com plano criado por ele
+    // Pro â†’ clientes conectados (coach_clients) OU com plano criado por ele
     $sql = "
         SELECT DISTINCT
             base.id,
@@ -111,7 +111,7 @@ if ($isClient) {
 
             UNION
 
-            -- clientes que têm plano criado por este coach
+            -- clientes que tÃªm plano criado por este coach
             SELECT
                 u2.id,
                 u2.name,
@@ -131,7 +131,7 @@ if ($isClient) {
 
 } else {
 
-    // Admin / outros → todos usuários, exceto ele
+    // Admin / outros â†’ todos usuÃ¡rios, exceto ele
     $sql = "
         SELECT
             id,
@@ -148,8 +148,8 @@ if ($isClient) {
 }
 
 /**
- * 5) Pré-selecionar destinatário (se vier ?to=ID na URL)
- * - Segurança: só aceita se o ID estiver dentro da lista de destinatários carregada
+ * 5) PrÃ©-selecionar destinatÃ¡rio (se vier ?to=ID na URL)
+ * - SeguranÃ§a: sÃ³ aceita se o ID estiver dentro da lista de destinatÃ¡rios carregada
  */
 $pre_to = isset($_GET['to']) ? (int)$_GET['to'] : null;
 if ($pre_to) {
@@ -186,7 +186,7 @@ if ($pre_to) {
     body { padding-top: 96px !important; }
   </style>
 
-  <!-- CSS extra só para a barra de busca do destinatário -->
+  <!-- CSS extra sÃ³ para a barra de busca do destinatÃ¡rio -->
   <style>
     .msg-recipient-search {
       margin-bottom: 4px;
@@ -212,7 +212,7 @@ if ($pre_to) {
       border-radius: 8px;
       max-height: 220px;
       overflow-y: auto;
-      display: none; /* começa escondido */
+      display: none; /* comeÃ§a escondido */
     }
     .msg-recipient-suggestions-item {
       padding: 8px 12px;
@@ -224,7 +224,7 @@ if ($pre_to) {
       background: #141b2d;
     }
 
-    /* ✅ Upload field styling (simples, alinhado ao tema) */
+    /* âœ… Upload field styling (simples, alinhado ao tema) */
     .msg-file-input {
       width: 100%;
       padding: 10px 12px;
@@ -253,12 +253,12 @@ if ($pre_to) {
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
         <?php if ($isClient): ?>
-          <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-          <li><a href="/dashboards/client_profile.php">Profile</a></li>
-          <li><a href="/dashboards/client_goals.php">Goals</a></li>
-          <li><a href="/dashboards/messages.php" class="rbf1-link rbf1-link-active">Messages</a></li>
-          <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-          <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+          <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+          <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+          <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+          <li><a href="/dashboards/shared/messages.php" class="rbf1-link rbf1-link-active">Messages</a></li>
+          <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+          <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
           <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <?php elseif ($isPro): ?>
@@ -280,14 +280,14 @@ if ($pre_to) {
             </a>
           </li>
 
-          <li><a href="/dashboards/trainer_workouts.php">Workouts</a></li>
-          <li><a href="/dashboards/trainer_checkins.php">Check-ins</a></li>
-          <li><a href="/dashboards/messages.php" class="rbf1-link rbf1-link-active">Messages</a></li>
-          <li><a href="/dashboards/trainer_clients.php">Clients</a></li>
+          <li><a href="/dashboards/pro/trainer_workouts.php">Workouts</a></li>
+          <li><a href="/dashboards/pro/trainer_checkins.php">Check-ins</a></li>
+          <li><a href="/dashboards/shared/messages.php" class="rbf1-link rbf1-link-active">Messages</a></li>
+          <li><a href="/dashboards/pro/trainer_clients.php">Clients</a></li>
 
         <?php elseif ($isAdmin): ?>
-          <li><a href="/dashboards/dashboard_admin.php">Dashboard</a></li>
-          <li><a href="/dashboards/messages.php" class="rbf1-link rbf1-link-active">Messages</a></li>
+          <li><a href="/dashboards/admin/dashboard_admin.php">Dashboard</a></li>
+          <li><a href="/dashboards/shared/messages.php" class="rbf1-link rbf1-link-active">Messages</a></li>
         <?php endif; ?>
 
         <li class="mobile-only">
@@ -301,14 +301,14 @@ if ($pre_to) {
     </div>
 
     <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-      ☰
+      â˜°
     </button>
   </div>
 </header>
 
 <div class="msg-container">
 
-    <!-- Cabeçalho do usuário -->
+    <!-- CabeÃ§alho do usuÃ¡rio -->
     <div class="msg-user-header">
         <?php if (!empty($current_user['avatar_url'])): ?>
             <img src="<?php echo htmlspecialchars((string)$current_user['avatar_url'], ENT_QUOTES, 'UTF-8'); ?>" alt="Client profile photo">
@@ -348,16 +348,16 @@ if ($pre_to) {
                 </p>
             </div>
 
-            <a href="/dashboards/messages.php" class="msg-btn-secondary">Back to inbox</a>
+            <a href="/dashboards/shared/messages.php" class="msg-btn-secondary">Back to inbox</a>
         </div>
 
-        <!-- ✅ enctype + csrf + attachment -->
-        <form action="/dashboards/send_mail.php" method="post" class="msg-form" enctype="multipart/form-data">
+        <!-- âœ… enctype + csrf + attachment -->
+        <form action="/dashboards/shared/send_mail.php" method="post" class="msg-form" enctype="multipart/form-data">
 
             <!-- CSRF -->
             <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
 
-            <!-- Destinatário -->
+            <!-- DestinatÃ¡rio -->
             <div class="msg-field">
                 <label for="receiver_id" class="msg-label">To</label>
 
@@ -371,7 +371,7 @@ if ($pre_to) {
                           placeholder="<?php echo $isPro ? 'Search clients by name...' : 'Search recipients by name...'; ?>"
                         >
                     </div>
-                    <!-- Sugestões -->
+                    <!-- SugestÃµes -->
                     <div id="recipient_suggestions" class="msg-recipient-suggestions"></div>
                 <?php endif; ?>
 
@@ -385,11 +385,11 @@ if ($pre_to) {
                             $relationType = (string)($dst['relation_type'] ?? '');
 
                             if ($relationType === 'coach') {
-                                $label .= ' · Coach';
+                                $label .= ' Â· Coach';
                             } elseif ($relationType === 'client') {
-                                $label .= ' · Client';
+                                $label .= ' Â· Client';
                             } elseif ($relationType !== '' && $relationType !== 'other') {
-                                $label .= ' · ' . ucfirst($relationType);
+                                $label .= ' Â· ' . ucfirst($relationType);
                             }
                         ?>
                         <option
@@ -440,7 +440,7 @@ if ($pre_to) {
                     required></textarea>
             </div>
 
-            <!-- ✅ Attachment (send_mail.php já suporta JPG/PNG até 5MB) -->
+            <!-- âœ… Attachment (send_mail.php jÃ¡ suporta JPG/PNG atÃ© 5MB) -->
             <div class="msg-field">
                 <label for="attachment" class="msg-label">Attachment (optional)</label>
                 <input
@@ -450,14 +450,14 @@ if ($pre_to) {
                   class="msg-file-input"
                   accept="image/png,image/jpeg"
                 >
-                <div class="msg-help-text-small">Allowed: JPG/PNG • Max: 5MB</div>
+                <div class="msg-help-text-small">Allowed: JPG/PNG â€¢ Max: 5MB</div>
             </div>
 
             <!-- Nova thread (sem thread_id) -->
             <input type="hidden" name="thread_id" value="">
 
             <div class="msg-form-actions">
-                <a href="/dashboards/messages.php" class="msg-btn-secondary">Cancel</a>
+                <a href="/dashboards/shared/messages.php" class="msg-btn-secondary">Cancel</a>
                 <button type="submit" class="msg-btn-primary" id="sendBtn">Send message</button>
             </div>
 
@@ -487,12 +487,12 @@ if ($pre_to) {
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
         <?php if ($isClient): ?>
-          <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-          <li><a href="/dashboards/client_profile.php">Profile</a></li>
-          <li><a href="/dashboards/client_goals.php">Goals</a></li>
-          <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-          <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
+          <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+          <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+          <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+          <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+          <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
 
         <?php elseif ($isPro): ?>
           <li>
@@ -507,14 +507,14 @@ if ($pre_to) {
             </a>
           </li>
 
-          <li><a href="/dashboards/trainer_workouts.php">Workouts</a></li>
-          <li><a href="/dashboards/trainer_checkins.php">Check-ins</a></li>
-          <li><a href="/dashboards/trainer_clients.php">Clients</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
+          <li><a href="/dashboards/pro/trainer_workouts.php">Workouts</a></li>
+          <li><a href="/dashboards/pro/trainer_checkins.php">Check-ins</a></li>
+          <li><a href="/dashboards/pro/trainer_clients.php">Clients</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
 
         <?php elseif ($isAdmin): ?>
-          <li><a href="/dashboards/dashboard_admin.php">Dashboard</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
+          <li><a href="/dashboards/admin/dashboard_admin.php">Dashboard</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
         <?php endif; ?>
       </ul>
     </div>
@@ -533,7 +533,7 @@ if ($pre_to) {
 
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -546,7 +546,7 @@ if ($pre_to) {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -569,7 +569,7 @@ if ($pre_to) {
 
   <div class="footer-bottom">
     <p class="footer-bottom-text">
-      © 2025 RB Personal Trainer. All rights reserved.
+      Â© 2025 RB Personal Trainer. All rights reserved.
     </p>
   </div>
 </footer>
@@ -587,7 +587,7 @@ if ($pre_to) {
       });
     }
 
-    // --- Autocomplete de destinatários ---
+    // --- Autocomplete de destinatÃ¡rios ---
     const searchInput    = document.getElementById('recipient_search');
     const suggestionsBox = document.getElementById('recipient_suggestions');
     const selectEl       = document.getElementById('receiver_id');
@@ -644,7 +644,7 @@ if ($pre_to) {
         setTimeout(clearSuggestions, 200);
       });
 
-      // se veio com ?to=ID, já preenche o input com o label desse contato
+      // se veio com ?to=ID, jÃ¡ preenche o input com o label desse contato
       if (selectEl.value) {
         const opt = selectEl.selectedOptions[0];
         if (opt) {
@@ -653,7 +653,7 @@ if ($pre_to) {
         }
       }
 
-      // ✅ Proteção: se digitou e não selecionou, bloqueia submit
+      // âœ… ProteÃ§Ã£o: se digitou e nÃ£o selecionou, bloqueia submit
       const form = document.querySelector('form.msg-form');
       if (form && sendBtn) {
         form.addEventListener('submit', function (e) {
@@ -672,3 +672,4 @@ if ($pre_to) {
 
 </body>
 </html>
+

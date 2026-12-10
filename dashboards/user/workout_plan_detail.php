@@ -1,17 +1,17 @@
-<?php
+﻿<?php
 // workout_plan_detail.php
 declare(strict_types=1);
 
 require_once __DIR__ . '/../core/bootstrap.php';
 
 require_login();
-require_role(['user', 'pro', 'admin']); // ajuste se quiser restringir só "user"
+require_role(['user', 'pro', 'admin']); // ajuste se quiser restringir sÃ³ "user"
 $pdo = getPDO();
 
 $current_user_id = (int)($_SESSION['user_id'] ?? 0);
 $role            = (string)($_SESSION['role'] ?? '');
 
-// 1) Carrega usuário atual
+// 1) Carrega usuÃ¡rio atual
 $stmt = $pdo->prepare("
     SELECT id, name, role, avatar_url
     FROM users
@@ -62,7 +62,7 @@ if (!$plan) {
     exit;
 }
 
-// 4) Carrega as sessões do plano
+// 4) Carrega as sessÃµes do plano
 $sql = "
     SELECT
         id,
@@ -79,7 +79,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$plan_id]);
 $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
-// 4.1) Carrega os exercícios de todas as sessões de uma vez
+// 4.1) Carrega os exercÃ­cios de todas as sessÃµes de uma vez
 $sessionExercises = [];
 
 if (!empty($sessions)) {
@@ -114,7 +114,7 @@ if (!empty($sessions)) {
     }
 }
 
-// 5) Para cada sessão, pega o último log (se existir)
+// 5) Para cada sessÃ£o, pega o Ãºltimo log (se existir)
 $session_logs = [];
 if (!empty($sessions)) {
     $stmtLog = $pdo->prepare("
@@ -134,8 +134,8 @@ if (!empty($sessions)) {
     }
 }
 
-// 6) Presets de exercícios (para descrição + vídeo no modal)
-// include seguro: se não existir, continua com array vazio
+// 6) Presets de exercÃ­cios (para descriÃ§Ã£o + vÃ­deo no modal)
+// include seguro: se nÃ£o existir, continua com array vazio
 $exercisePresets = [];
 $presetsFile = __DIR__ . '/exercise_presets.php';
 
@@ -215,12 +215,12 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <!-- Logout mobile (mantido) -->
@@ -234,13 +234,13 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
       <a href="/login.php" class="rbf1-login">Logout</a>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">â˜°</button>
   </div>
 </header>
 
 <div class="wk-container">
 
-    <!-- Cabeçalho do usuário -->
+    <!-- CabeÃ§alho do usuÃ¡rio -->
     <div class="wk-user-header">
         <img src="<?php echo e($avatar_src); ?>" alt="<?php echo e($avatar_alt); ?>">
         <div class="wk-user-info">
@@ -249,7 +249,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         </div>
     </div>
 
-    <!-- Cabeçalho do plano -->
+    <!-- CabeÃ§alho do plano -->
     <div class="wk-plan-detail-header">
         <div>
             <div class="wk-plan-detail-title">
@@ -270,7 +270,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
         <div class="wk-plan-detail-actions">
             <a href="client_workouts.php?tab=programs" class="wk-btn-secondary">
-                ← Back to programs
+                â† Back to programs
             </a>
         </div>
     </div>
@@ -281,10 +281,10 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         </div>
     <?php endif; ?>
 
-    <!-- Lista de sessões + exercícios -->
+    <!-- Lista de sessÃµes + exercÃ­cios -->
     <div class="wk-session-list">
         <?php if (empty($sessions)): ?>
-            <p class="wk-empty">Your coach hasn’t added sessions to this plan yet.</p>
+            <p class="wk-empty">Your coach hasnâ€™t added sessions to this plan yet.</p>
         <?php else: ?>
             <?php foreach ($sessions as $s): ?>
                 <?php
@@ -308,13 +308,13 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
                         if ($status === 'completed') {
                             $status_class = 'wk-session-status-completed';
-                            $last_label   = ($date !== '' ? "Last: {$date} · Completed" : "Last: Completed");
+                            $last_label   = ($date !== '' ? "Last: {$date} Â· Completed" : "Last: Completed");
                         } elseif ($status === 'missed') {
                             $status_class = 'wk-session-status-missed';
-                            $last_label   = ($date !== '' ? "Last: {$date} · Missed" : "Last: Missed");
+                            $last_label   = ($date !== '' ? "Last: {$date} Â· Missed" : "Last: Missed");
                         } elseif ($status === 'partial') {
                             $status_class = 'wk-session-status-partial';
-                            $last_label   = ($date !== '' ? "Last: {$date} · Partial" : "Last: Partial");
+                            $last_label   = ($date !== '' ? "Last: {$date} Â· Partial" : "Last: Partial");
                         }
                     }
 
@@ -355,7 +355,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
                             </div>
                         <?php endif; ?>
 
-                        <!-- Lista de exercícios da sessão -->
+                        <!-- Lista de exercÃ­cios da sessÃ£o -->
                         <?php if (!empty($exList)): ?>
                             <ul class="wk-exercise-list">
                                 <?php foreach ($exList as $ex): ?>
@@ -383,7 +383,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
                                             $parts[] = 'Rest ' . (int)$ex['rest_seconds'] . 's';
                                         }
 
-                                        $metaText = implode(' · ', $parts);
+                                        $metaText = implode(' Â· ', $parts);
                                     ?>
                                     <li class="wk-exercise-item">
                                         <button type="button"
@@ -419,12 +419,12 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
 </div>
 
-<!-- MODAL DE DETALHES DO EXERCÍCIO -->
+<!-- MODAL DE DETALHES DO EXERCÃCIO -->
 <div class="wk-ex-modal-backdrop" id="ex-modal-backdrop">
     <div class="wk-ex-modal" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
         <div class="wk-ex-modal-header">
             <div class="wk-ex-modal-title" id="ex-modal-title">Exercise details</div>
-            <button type="button" class="wk-ex-modal-close" id="ex-modal-close" aria-label="Close">✕</button>
+            <button type="button" class="wk-ex-modal-close" id="ex-modal-close" aria-label="Close">âœ•</button>
         </div>
         <div class="wk-ex-modal-body">
             <div class="wk-ex-tagline" id="ex-modal-tagline"></div>
@@ -437,7 +437,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 </div>
 
 <script>
-  // Mobile menu toggle (mantém IDs exigidos: rbf1-toggle, rbf1-nav)
+  // Mobile menu toggle (mantÃ©m IDs exigidos: rbf1-toggle, rbf1-nav)
   (function () {
     const btn = document.getElementById('rbf1-toggle');
     const nav = document.getElementById('rbf1-nav');
@@ -495,8 +495,8 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         if (iframe) iframe.src = '';
       } else {
         const bodyPart = preset.body_part || 'Body part: N/A';
-        const category = preset.category ? ' • ' + preset.category : '';
-        const muscles  = preset.primary_muscles ? ' • Muscles: ' + preset.primary_muscles : '';
+        const category = preset.category ? ' â€¢ ' + preset.category : '';
+        const muscles  = preset.primary_muscles ? ' â€¢ Muscles: ' + preset.primary_muscles : '';
         tagline.textContent = bodyPart + category + muscles;
 
         descEl.textContent  = preset.description || 'Basic preset entry with default description.';
@@ -533,7 +533,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
       });
     }
 
-    // Delegação: qualquer elemento com .js-ex-info abre o modal
+    // DelegaÃ§Ã£o: qualquer elemento com .js-ex-info abre o modal
     document.addEventListener('click', function (e) {
       const btn = e.target.closest('.js-ex-info');
       if (!btn) return;
@@ -563,12 +563,12 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -585,7 +585,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
       <h3 class="footer-heading">Contact</h3>
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -598,7 +598,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -620,7 +620,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -640,3 +640,4 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
 </body>
 </html>
+

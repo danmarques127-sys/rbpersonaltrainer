@@ -1,185 +1,7 @@
 <?php
-// /register_client.php
 declare(strict_types=1);
 
 require_once __DIR__ . '/core/bootstrap.php';
-
-$pdo = getPDO();
-
-/**
- * CSRF
- */
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-$csrf_token = (string)$_SESSION['csrf_token'];
-
-$token   = (string)($_GET['token'] ?? '');
-$error   = '';
-$success = '';
-$invite  = null;
-
-// Se for POST, também pega o token do hidden
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $token = (string)($_POST['token'] ?? $token);
-}
-
-function e(string $v): string {
-    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
-}
-
-/**
- * 1) Carrega o convite, se tiver token
- */
-if ($token !== '') {
-    $stmt = $pdo->prepare("
-        SELECT id, email, role, coach_id, token, expires_at, used_at
-        FROM invites
-        WHERE token = :token
-          AND role = 'client'
-        LIMIT 1
-    ");
-    $stmt->execute([':token' => $token]);
-    $invite = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$invite) {
-        $error = "This invite link is invalid or does not exist.";
-    } else {
-        $now = date('Y-m-d H:i:s');
-
-        if (!empty($invite['expires_at']) && (string)$invite['expires_at'] < $now) {
-            $error = "This invite link has expired. Please ask your coach for a new link.";
-        } elseif (!empty($invite['used_at'])) {
-            $error = "This invite link has already been used. Please login or ask your coach for a new invite.";
-        }
-    }
-}
-
-/**
- * 2) Processa o cadastro
- */
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // CSRF validate
-    $posted_csrf = (string)($_POST['csrf_token'] ?? '');
-    if ($posted_csrf === '' || !hash_equals($csrf_token, $posted_csrf)) {
-        $error = "Security validation failed. Please refresh the page and try again.";
-    }
-
-    $name         = trim((string)($_POST['name'] ?? ''));
-    $username     = trim((string)($_POST['username'] ?? ''));
-    $email        = trim((string)($_POST['email'] ?? ''));
-    $phone        = trim((string)($_POST['phone'] ?? ''));
-    $birthday_raw = trim((string)($_POST['birthday'] ?? ''));
-    $password     = (string)($_POST['password'] ?? '');
-    $confirm      = (string)($_POST['password_confirm'] ?? '');
-
-    // Se veio de convite, força o email ser o do convite
-    if ($invite && !empty($invite['email'])) {
-        $email = (string)$invite['email'];
-    }
-
-    // normalizar birthday (input type="date" => YYYY-MM-DD)
-    $birthday = null;
-    if ($error === '' && $birthday_raw !== '') {
-        $dt = DateTime::createFromFormat('Y-m-d', $birthday_raw);
-        if ($dt && $dt->format('Y-m-d') === $birthday_raw) {
-            $birthday = $dt->format('Y-m-d');
-        } else {
-            $error = "Please enter a valid birth date.";
-        }
-    }
-
-    // Se o link de convite é inválido/expirado, bloqueia o cadastro por esse link
-    if ($error === '' && $token !== '' && !$invite) {
-        $error = "This invite link is not valid.";
-    }
-
-    // validações básicas
-    if ($error === '') {
-        if ($name === '' || $username === '' || $email === '' || $password === '' || $confirm === '') {
-            $error = "Please fill in all required fields.";
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $error = "Please enter a valid email address.";
-        } elseif (mb_strlen($username) < 3) {
-            $error = "Username must have at least 3 characters.";
-        } elseif ($password !== $confirm) {
-            $error = "Passwords do not match.";
-        }
-    }
-
-    if ($error === '') {
-        try {
-            // Verificar se já existe email ou username
-            $check = $pdo->prepare("
-                SELECT id
-                FROM users
-                WHERE email = ? OR username = ?
-                LIMIT 1
-            ");
-            $check->execute([$email, $username]);
-
-            if ($check->fetch()) {
-                $error = "An account with this email or username already exists. Please login.";
-            } else {
-                // Hash da senha
-                $hash = password_hash($password, PASSWORD_DEFAULT);
-
-                // Inserir na tabela users como 'user' (cliente)
-                $insert = $pdo->prepare("
-                    INSERT INTO users
-                        (name, username, email, password_hash, role, status, phone, birthday, created_at, email_verified, phone_verified)
-                    VALUES
-                        (?,    ?,        ?,     ?,            'user', 'active', ?,    ?,        NOW(),       0,             0)
-                ");
-                $insert->execute([
-                    $name,
-                    $username,
-                    $email,
-                    $hash,
-                    $phone,
-                    $birthday
-                ]);
-
-                $userId = (int)$pdo->lastInsertId();
-
-                // Se veio de convite com coach_id, cria o vínculo coach ↔ client e marca convite como usado
-                if ($invite && !empty($invite['coach_id'])) {
-                    $coachId = (int)$invite['coach_id'];
-
-                    $linkStmt = $pdo->prepare("
-                        INSERT IGNORE INTO coach_clients (coach_id, client_id)
-                        VALUES (:coach_id, :client_id)
-                    ");
-                    $linkStmt->execute([
-                        ':coach_id'  => $coachId,
-                        ':client_id' => $userId,
-                    ]);
-
-                    $usedStmt = $pdo->prepare("
-                        UPDATE invites
-                        SET used_at = NOW()
-                        WHERE id = :id
-                    ");
-                    $usedStmt->execute([':id' => (int)$invite['id']]);
-                }
-
-                // Login automático após registro
-                session_regenerate_id(true);
-                $_SESSION['user_id']   = $userId;
-                $_SESSION['user_name'] = $name;
-                $_SESSION['role']      = 'user';
-
-                // Rotação CSRF após ação sensível
-                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-
-                header("Location: /dashboards/dashboard_client.php?welcome=1");
-                exit();
-            }
-        } catch (Throwable $e) {
-            $error = "Error creating account. Please try again.";
-        }
-    }
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -189,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- SEO BASICS -->
-  <meta name="description" content="Online personal training and coaching with RB Team (RB Personal Trainer), a Boston-based personal trainer helping clients all over the United States transform their body, health and lifestyle with customized workout and nutrition guidance." />
-  <meta name="author" content="RB Team" />
+  <meta name="description" content="Online personal training and coaching with RB Personal Trainer, a Boston-based personal trainer helping clients all over the United States transform their body, health and lifestyle with customized workout and nutrition guidance." />
+  <meta name="author" content="RB Personal Trainer" />
   <meta name="theme-color" content="#FF7A00" />
 
   <!-- CANONICAL -->
@@ -208,122 +30,558 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <!-- OPEN GRAPH / FACEBOOK -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="RB Personal Trainer | Online Coaching with RB Team" />
+  <meta property="og:title" content="RB Personal Trainer | Online Coaching" />
   <meta property="og:description" content="Transform your body and your lifestyle with RB Personal Trainer. Online coaching, custom workout plans and ongoing support, based in the Boston area and serving clients across the United States." />
   <meta property="og:url" content="https://www.rbpersonaltrainer.com/" />
   <meta property="og:site_name" content="RB Personal Trainer" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:image" content="https://www.rbpersonaltrainer.com/images/og-rb-personal-trainer.jpg" />
+  <meta property="og:image" content="https://www.rbpersonaltrainer.com/assets/images/og-rb-personal-trainer.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <!-- TWITTER CARDS -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RB Personal Trainer | Online Personal Training with RB Team" />
+  <meta name="twitter:title" content="RB Personal Trainer | Online Personal Training" />
   <meta name="twitter:description" content="Online coaching, customized training plans and ongoing support with RB Personal Trainer. Boston-based, serving high-end clients online across the United States." />
-  <meta name="twitter:image" content="https://www.rbpersonaltrainer.com/images/og-rb-personal-trainer.jpg" />
+  <meta name="twitter:image" content="https://www.rbpersonaltrainer.com/assets/images/og-rb-personal-trainer.jpg" />
   <meta name="twitter:creator" content="@rbpersonaltrainer" />
 
   <!-- GEO / LOCAL -->
   <meta name="geo.region" content="US-MA" />
   <meta name="geo.placename" content="Boston" />
 
+  <!-- JSON-LD: ORGANIZATION (RB PERSONAL TRAINER) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.rbpersonaltrainer.com/#organization",
+    "name": "RB Personal Trainer",
+    "alternateName": [],
+    "url": "https://www.rbpersonaltrainer.com/",
+    "logo": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "image": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "description": "Premium online personal training and coaching brand, helping clients across the United States with customized coaching for fat loss, muscle gain, recovery and performance.",
+    "sameAs": [
+      "https://www.instagram.com/rbpersonaltrainer",
+      "https://www.facebook.com/rbpersonaltrainer"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Boston",
+      "addressRegion": "MA",
+      "addressCountry": "US"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "knowsAbout": [
+      "online personal training",
+      "hypertrophy training",
+      "weight loss and fat loss",
+      "functional training",
+      "injury recovery exercises",
+      "pre and postnatal training",
+      "cardio and running preparation",
+      "lifestyle and mindset coaching"
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD: LOCAL BUSINESS (ONLINE COACHING BRAND + LOCAL SEO AREAS) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://www.rbpersonaltrainer.com/#localbusiness",
+    "name": "RB Personal Trainer",
+    "alternateName": "RB Personal Trainer",
+    "url": "https://www.rbpersonaltrainer.com/",
+    "image": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "logo": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "description": "Premium online personal training and coaching for professionals and high-income clients in the Boston area and across Massachusetts, with customized programs for fat loss, muscle gain and performance.",
+    "priceRange": "$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Boston",
+      "addressRegion": "MA",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Boston" },
+      { "@type": "City", "name": "Cambridge" },
+      { "@type": "City", "name": "Brookline" },
+      { "@type": "City", "name": "Newton" },
+      { "@type": "City", "name": "Wellesley" },
+      { "@type": "City", "name": "Weston" },
+      { "@type": "City", "name": "Dover" },
+      { "@type": "City", "name": "Lexington" },
+      { "@type": "City", "name": "Concord" },
+      { "@type": "City", "name": "Needham" },
+      { "@type": "City", "name": "Winchester" },
+      { "@type": "City", "name": "Belmont" },
+      { "@type": "City", "name": "Wayland" },
+      { "@type": "City", "name": "Sudbury" },
+      { "@type": "City", "name": "Lincoln" },
+      { "@type": "City", "name": "Carlisle" },
+      { "@type": "City", "name": "Sherborn" },
+      { "@type": "City", "name": "Medfield" },
+      { "@type": "City", "name": "Westwood" },
+      { "@type": "City", "name": "Hingham" },
+      { "@type": "City", "name": "Cohasset" },
+      { "@type": "City", "name": "Duxbury" },
+      { "@type": "City", "name": "Marblehead" },
+      { "@type": "City", "name": "Manchester-by-the-Sea" },
+      { "@type": "City", "name": "Andover" },
+      { "@type": "City", "name": "North Andover" },
+      { "@type": "City", "name": "Arlington" },
+      { "@type": "City", "name": "Milton" },
+      { "@type": "City", "name": "Somerville" },
+      { "@type": "City", "name": "Beverly" },
+      { "@type": "City", "name": "Winthrop" },
+      { "@type": "City", "name": "Watertown" },
+      { "@type": "City", "name": "Woburn" },
+      { "@type": "City", "name": "Burlington" },
+      { "@type": "City", "name": "Reading" },
+      { "@type": "City", "name": "North Reading" },
+      { "@type": "City", "name": "Stoneham" },
+      { "@type": "City", "name": "Melrose" },
+      { "@type": "City", "name": "Sharon" },
+      { "@type": "City", "name": "Needham Heights" },
+      { "@type": "City", "name": "Chestnut Hill" }
+    ],
+    "parentOrganization": {
+      "@id": "https://www.rbpersonaltrainer.com/#organization"
+    }
+  }
+  </script>
+
   <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/home.css" />
   <link rel="stylesheet" href="/assets/css/global.css" />
-  <link rel="stylesheet" href="/assets/css/register.css" />
-  <link rel="stylesheet" href="/assets/css/footer.css" />
-  <link rel="stylesheet" href="/assets/css/header.css" />
 </head>
 <body>
-<header id="rb-static-header" class="rbf1-header">
-  <div class="rbf1-topbar">
-    <a href="/" class="rbf1-logo">
-      <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
-    </a>
 
-    <nav class="rbf1-nav" id="rbf1-nav">
-      <ul>
-        <li><a href="/index.php" class="rbf1-link rbf1-link-active">Home</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/services.html">Services</a></li>
-        <li><a href="/blog.html">Blog</a></li>
-        <li><a href="/testimonials.html">Testimonials</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li class="mobile-only">
-          <a href="login.php" class="rb-mobile-logout">Login</a>
-        </li>
-      </ul>
-    </nav>
+<header id="hero-header">
+  <!-- BACKGROUND VIDEO -->
+  <video class="hero-video" id="bg-video" autoplay muted playsinline>
+    <source id="bg-source" src="/assets/images/1.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
 
-    <div class="rbf1-right">
-      <a href="login.php" class="rbf1-login">Login</a>
+  <div class="hero-overlay">
+    <div class="hero-topbar">
+      <a href="/" class="hero-logo">
+        <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+      </a>
+
+      <nav id="nav-menu" class="hero-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/testimonials.html">Testimonials</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+
+          <li class="mobile-only">
+            <a href="/login.php" class="rb-mobile-login">Login</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="/login.php" class="hero-login">Login</a>
+
+      <button id="mobile-toggle" aria-label="Toggle navigation">☰</button>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-      ☰
-    </button>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Online Personal Training</p>
+
+      <h1 class="hero-title" id="hero-title">
+        Transform Your Body,<br>
+        Transform Your Life.
+      </h1>
+
+      <p class="hero-subtitle" id="hero-subtitle">
+        Premium online coaching with RB Personal Trainer, based in the Boston area and training clients all across the United States.
+      </p>
+
+      <p class="hero-quote" id="hero-quote">
+        Strength starts in your mind before it appears in your body.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="/contact.html" class="hero-cta hero-cta-desktop">
+          CONTACT US
+          <span class="hero-cta-circle"><span class="hero-cta-arrow">➜</span></span>
+        </a>
+
+        <a href="sms:+18578913746" class="hero-cta hero-cta-mobile">
+          TEXT US
+          <span class="hero-cta-circle"><span class="hero-cta-arrow">➜</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-indicators">
+      <button class="hero-dot hero-dot-active" data-index="0" aria-label="Video 1"></button>
+      <button class="hero-dot" data-index="1" aria-label="Video 2"></button>
+      <button class="hero-dot" data-index="2" aria-label="Video 3"></button>
+      <button class="hero-dot" data-index="3" aria-label="Video 4"></button>
+      <button class="hero-dot" data-index="4" aria-label="Video 5"></button>
+    </div>
   </div>
 </header>
 
-<main class="register-main">
-  <div class="register-wrapper">
-    <div class="register-card">
-      <p class="register-eyebrow">Client Registration</p>
-      <h1 class="register-title">Create your client account</h1>
-      <p class="register-subtitle">
-        This page is only for clients who received an invite link from their coach.
-      </p>
-
-      <?php if ($error !== ''): ?>
-        <div class="register-message" style="display:block; color:#ff6b6b; margin-bottom:10px;">
-          <?php echo e($error); ?>
-        </div>
-      <?php endif; ?>
-
-      <form method="post" action="register_client.php<?php echo $token !== '' ? ('?token=' . rawurlencode($token)) : ''; ?>">
-        <input type="hidden" name="csrf_token" value="<?php echo e($csrf_token); ?>">
-        <input type="hidden" name="token" value="<?php echo e($token); ?>">
-
-        <label class="register-label" for="name">Full name</label>
-        <input class="register-input" type="text" id="name" name="name" required>
-
-        <label class="register-label" for="username">Username</label>
-        <input class="register-input" type="text" id="username" name="username" required>
-
-        <label class="register-label" for="email">Email</label>
-        <input
-          class="register-input"
-          type="email"
-          id="email"
-          name="email"
-          required
-          value="<?php echo e((string)($invite['email'] ?? '')); ?>"
-          <?php echo ($invite && !empty($invite['email'])) ? 'readonly' : ''; ?>
-        >
-
-        <label class="register-label" for="phone">Phone number</label>
-        <input class="register-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
-
-        <label class="register-label" for="birthday">Date of birth</label>
-        <input class="register-input" type="date" id="birthday" name="birthday">
-
-        <label class="register-label" for="password">Password</label>
-        <input class="register-input" type="password" id="password" name="password" required>
-
-        <label class="register-label" for="password_confirm">Confirm password</label>
-        <input class="register-input" type="password" id="password_confirm" name="password_confirm" required>
-
-        <button class="register-button" type="submit">
-          Create account
-        </button>
-
-        <p class="register-login-hint">
-          Already have an account?
-          <a href="login.php">Login</a>
-        </p>
-      </form>
-    </div>
+<div id="intro">
+  <div class="runner-container">
+    <img src="/assets/images/corredor.svg" alt="RB runner logo">
   </div>
+</div>
+
+<div class="section-divider" role="separator" aria-hidden="true"></div>
+
+<main>
+  <section id="testimonial-highlight" class="section-testimonial">
+    <div class="testimonial-inner">
+      <div class="testimonial-video">
+        <div class="video-frame">
+          <video
+            class="testimonial-video-player"
+            src="/assets/images/textimonial.mp4"
+            poster="/assets/images/textimonialfoto.png"
+            controls
+            playsinline
+          ></video>
+
+          <button class="video-play-overlay" aria-label="Play client testimonial">
+            <span class="video-play-circle"><span class="video-play-icon">▶</span></span>
+          </button>
+        </div>
+
+        <p class="video-caption">
+          Real online coaching results with RB Personal Trainer – filmed with an actual client.
+        </p>
+      </div>
+
+      <div class="testimonial-copy">
+        <p class="section-eyebrow">Client Story · Online Personal Training</p>
+
+        <h2 class="testimonial-heading">
+          “I went from constant back pain to feeling strong, lean and confident again.”
+        </h2>
+
+        <p class="testimonial-text">
+          Before starting with <strong>RB Personal Trainer</strong>, Zoe felt that her routine as a
+          <strong>nurse</strong> was taking a toll on her body. Long shifts on her feet,
+          physical demands and little time for herself left her feeling constantly tired,
+          with limited mobility and low energy for everyday activities.
+        </p>
+
+        <p class="testimonial-text">
+          From the beginning, Zoe’s goal was not just aesthetics, but to <strong>be more
+          active</strong>, improve her <strong>mobility</strong> and move through daily life
+          with confidence and less fatigue. With a fully customized <strong>online coaching
+          program</strong>, weekly check-ins and practical guidance, she began training with
+          structure that fit her real schedule, focusing on movements that translate
+          directly to real life.
+        </p>
+
+        <p class="testimonial-text">
+          Over the months, her progress became clear: Zoe <strong>progressed her loads</strong>,
+          developed strength and control in <strong>more complex movement patterns</strong>,
+          and now feels strong, capable and in control of her body. The result has been more
+          energy at work, greater confidence in movement and a much healthier relationship
+          with training. <strong>Watch the video</strong> to hear her story in her own words.
+        </p>
+
+        <p class="testimonial-meta">
+          ZOE L. · ONLINE CLIENT · 23 · NURSE PROFESSIONAL · BOSTON → 100% ONLINE COACHING
+        </p>
+
+        <div class="testimonial-cta-row">
+          <a href="/contact.html" class="testimonial-cta-link">
+            Start your own transformation →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-short" class="section-about-short">
+    <div class="about-short-inner">
+      <div class="about-photo-wrap">
+        <div class="about-photo-frame">
+          <img
+            src="/assets/images/rafa-about.png"
+            alt="RB Personal Trainer, online personal trainer specializing in online coaching for busy professionals."
+            class="about-photo"
+          >
+        </div>
+      </div>
+
+      <div class="about-text-wrap">
+        <div class="about-text-frame">
+          <p class="section-eyebrow">About RB Personal Trainer · Online Personal Trainer</p>
+
+          <h2 class="about-heading">
+            High-touch online coaching for real people with real lives.
+          </h2>
+
+          <p class="about-text">
+            <strong>RB Personal Trainer</strong> is a group of <strong>certified personal trainers</strong> who work one-on-one
+            with clients across the entire country. The focus is simple: smart training,
+            realistic nutrition, and clear structure that fits into a busy professional life.
+          </p>
+
+          <p class="about-text">
+            Every program is customized – from <strong>fat loss and muscle gain</strong>
+            to injury-friendly training, pre and postnatal coaching, and performance
+            goals. No templates, no guesswork, just a clear plan and weekly
+            accountability.
+          </p>
+
+          <p class="about-text">
+            If you want coaches who understand deadlines, long workdays, and real life
+            outside of the gym, <strong>RB Personal Trainer</strong> builds a process that you can actually follow –
+            and sustain.
+          </p>
+
+          <a href="/about.html" class="about-short-link">
+            Read our full story →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-train">
+    <div class="container">
+      <p class="section-eyebrow">Why Train With</p>
+      <h2 class="section-title">RB Personal Trainer</h2>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Customized Coaching</h3>
+          <p>Every workout is fully adapted to your goals, lifestyle, and available
+            equipment — so you can train at home, in the gym, or on the go with maximum efficiency, guided by RB Personal Trainer.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <h3>Certified Personal Trainers</h3>
+          <p>Professional guidance combined with science-based methods to guarantee
+            progress without wasting time or risking injury.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <h3>Proven Results</h3>
+          <p>Track your evolution with weekly check-ins, strategy adjustments, and visible
+            results in fat loss, muscle gain, performance and mindset.
+          </p>
+        </div>
+
+        <div class="why-card">
+          <h3>Support & Accountability</h3>
+          <p>You’re not alone. You have guidance, motivation and coaching every step
+            of the way to make sure you stay consistent and win.
+          </p>
+        </div>
+      </div>
+
+      <div class="why-dots">
+        <button class="why-dot is-active" aria-label="Benefit 1"></button>
+        <button class="why-dot" aria-label="Benefit 2"></button>
+        <button class="why-dot" aria-label="Benefit 3"></button>
+        <button class="why-dot" aria-label="Benefit 4"></button>
+      </div>
+    </div>
+
+    <div class="divider-line"></div>
+  </section>
+
+  <section class="services-preview">
+    <div class="container">
+      <p class="section-eyebrow">Services Preview</p>
+      <h2 class="section-title">Online Coaching Programs</h2>
+
+      <div class="services-grid">
+        <a href="/services.html#hypertrophy" class="service-tile service-tile--large">
+          <div class="service-tile-media">
+            <img src="/assets/images/service-hypertrophy.jpg" alt="Muscle gain coaching">
+          </div>
+          <div class="service-tile-overlay"></div>
+          <div class="service-tile-content">
+            <span class="service-tag">Hypertrophy</span>
+            <h3>Muscle Gain</h3>
+            <p>
+              Structured strength training to build size, strength and aesthetics with
+              progressive overload and precise planning.
+            </p>
+          </div>
+        </a>
+
+        <a href="/services.html#fat-loss" class="service-tile">
+          <div class="service-tile-media">
+            <img src="/assets/images/service-fatloss.jpg" alt="Fat loss coaching">
+          </div>
+          <div class="service-tile-overlay"></div>
+          <div class="service-tile-content">
+            <span class="service-tag">Fat Loss</span>
+            <h3>Body Recomposition</h3>
+            <p>
+              Sustainable fat loss with smart training, habit coaching and realistic
+              nutrition strategies.
+            </p>
+          </div>
+        </a>
+
+        <a href="/services.html#injury" class="service-tile">
+          <div class="service-tile-media">
+            <img src="/assets/images/service-injury.png" alt="Injury-safe training">
+          </div>
+          <div class="service-tile-overlay"></div>
+          <div class="service-tile-content">
+            <span class="service-tag">Injury Safe</span>
+            <h3>Recovery &amp; Rebuild</h3>
+            <p>
+              Training adapted around injuries and limitations so you can progress
+              safely without stopping.
+            </p>
+          </div>
+        </a>
+
+        <a href="/services.html#pre-post-natal" class="service-tile">
+          <div class="service-tile-media">
+            <img src="/assets/images/service-prenatal.jpg" alt="Pre and post natal training">
+          </div>
+          <div class="service-tile-overlay"></div>
+          <div class="service-tile-content">
+            <span class="service-tag">Pre &amp; Post Natal</span>
+            <h3>Strong Pregnancy</h3>
+            <p>
+              Safe strength and mobility training tailored for every phase before
+              and after pregnancy.
+            </p>
+          </div>
+        </a>
+
+        <a href="/services.html#running" class="service-tile">
+          <div class="service-tile-media">
+            <img src="/assets/images/service-running.jpg" alt="Running performance coaching">
+          </div>
+          <div class="service-tile-overlay"></div>
+          <div class="service-tile-content">
+            <span class="service-tag">Running Prep</span>
+            <h3>Race &amp; Performance</h3>
+            <p>
+              Strength, conditioning and race-specific prep so you can run faster,
+              safer and with more confidence.
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <div class="services-cta">
+        <a href="/services.html" class="btn-outline">
+          See All Services
+        </a>
+      </div>
+    </div>
+
+    <div class="divider-line"></div>
+  </section>
+
+  <section class="blog-preview" id="blog-preview">
+    <div class="container">
+      <p class="section-eyebrow">Blog Preview</p>
+      <h2 class="section-title">Featured Training Tip</h2>
+
+      <article class="blog-feature-card">
+        <a href="blog.html" class="blog-feature-media">
+          <img
+            src="/assets/images/blog-feature.jpg"
+            alt="How to stay consistent with your training"
+          >
+        </a>
+
+        <div class="blog-feature-content">
+          <span class="blog-feature-tag">Training Tip</span>
+
+          <h3 class="blog-feature-title">
+            <a href="/blog/example-article">
+              How to stay consistent when life gets busy
+            </a>
+          </h3>
+
+          <p class="blog-feature-excerpt">
+            Learn how to build a realistic training routine that survives long workdays,
+            travel, and family life — without losing your progress or motivation.
+          </p>
+
+          <div class="blog-feature-meta">
+            <span class="blog-feature-date">Nov 30, 2025</span>
+            <a href="/blog/example-article" class="blog-feature-read">
+              Read article →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="blog-preview-cta">
+        <a href="blog.html" class="btn-outline">
+          See all tips on the Blog
+        </a>
+      </div>
+    </div>
+    <div class="divider-line"></div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <p class="section-eyebrow">FAQ</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">How does online coaching work?</button>
+          <div class="faq-answer">
+            All training is done remotely through personalized strategies, weekly check-ins
+            and clear workout videos. Everything is tailored to your goals, lifestyle and
+            available equipment — at home, at the gym or while traveling.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How often will I train per week?</button>
+          <div class="faq-answer">
+            It depends on your goal and schedule. Most clients train between 3 and 5 sessions
+            per week. Each plan is fully adapted to your routine — no generic templates.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How does the payment work?</button>
+          <div class="faq-answer">
+            Payments are processed via monthly subscription using credit or debit card.
+            It’s secure, automatic and hassle-free — no hidden fees or long-term contracts.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Can I cancel or pause my subscription?</button>
+          <div class="faq-answer">
+            Yes. You can cancel at any time. If you need to travel or take a break, you can
+            request a pause instead of canceling, so your progress and coaching continuity
+            are not lost.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -333,9 +591,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <h2 class="footer-cta-title">
         Ready to go full throttle in your transformation?
       </h2>
-      <a href="/contact.html" class="footer-cta-button">
-        Contact Us
-      </a>
+      <a href="/contact.html" class="footer-cta-button">Contact Us</a>
     </div>
   </div>
 
@@ -417,23 +673,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       © 2025 RB Personal Trainer. All rights reserved.
     </p>
   </div>
+
+  <span id="siteseal">
+    <script async type="text/javascript"
+      src="https://seal.godaddy.com/getSealBasic?sealID=ZkPWwjuRTRjVQFUFgc0Rbq0tXvQPJH1VMc1qZxPprN1MXevnuGgMbIBtJIAE">
+    </script>
+  </span>
 </footer>
 
-<!-- JS EXTERNO GERAL DO SITE -->
-<script src="script.js"></script>
+<!-- JS -->
+<script src="/assets/js/script.js"></script>
 
-<!-- JS do menu mobile -->
-<script>
-  (function () {
-    const toggle = document.getElementById('rbf1-toggle');
-    const nav = document.getElementById('rbf1-nav');
-
-    if (toggle && nav) {
-      toggle.addEventListener('click', function () {
-        nav.classList.toggle('rbf1-open');
-      });
-    }
-  })();
-</script>
 </body>
 </html>

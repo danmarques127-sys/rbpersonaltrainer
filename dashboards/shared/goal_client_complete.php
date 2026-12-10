@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // goal_client_complete.php
 declare(strict_types=1);
 
@@ -8,15 +8,15 @@ require_login();
 require_role(['user', 'client']);
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    redirect('/dashboards/client_goals.php');
+    redirect('/dashboards/user/client_goals.php');
 }
 
 // ======================================================
-// CSRF VALIDATION (obrigatório)
+// CSRF VALIDATION (obrigatÃ³rio)
 // ======================================================
 $csrf = (string)($_POST['csrf_token'] ?? '');
 if ($csrf === '' || !hash_equals((string)($_SESSION['csrf_token'] ?? ''), $csrf)) {
-    redirect('/dashboards/client_goals.php?error=csrf');
+    redirect('/dashboards/user/client_goals.php?error=csrf');
 }
 
 $userId = (int)($_SESSION['user_id'] ?? 0);
@@ -24,7 +24,7 @@ $role   = (string)($_SESSION['role'] ?? '');
 
 $goalId = (int)($_POST['goal_id'] ?? 0);
 if ($goalId <= 0 || $userId <= 0) {
-    redirect('/dashboards/client_goals.php?error=invalid_goal');
+    redirect('/dashboards/user/client_goals.php?error=invalid_goal');
 }
 
 $pdo = getPDO();
@@ -45,19 +45,19 @@ try {
 
     if (!$goal) {
         $pdo->rollBack();
-        redirect('/dashboards/client_goals.php?error=goal_not_found');
+        redirect('/dashboards/user/client_goals.php?error=goal_not_found');
     }
 
-    // ownership: user/client só pode mexer no próprio goal
+    // ownership: user/client sÃ³ pode mexer no prÃ³prio goal
     if (in_array($role, ['user', 'client'], true) && (int)$goal['client_id'] !== $userId) {
         $pdo->rollBack();
-        redirect('/dashboards/client_goals.php?error=unauthorized');
+        redirect('/dashboards/user/client_goals.php?error=unauthorized');
     }
 
     $targetValue  = $goal['target_value'] !== null ? (float)$goal['target_value'] : null;
     $currentValue = $goal['current_value'] !== null ? (float)$goal['current_value'] : 0.0;
 
-    // Se tem target e current está abaixo, completa batendo no target
+    // Se tem target e current estÃ¡ abaixo, completa batendo no target
     if ($targetValue !== null && $targetValue > 0 && $currentValue < $targetValue) {
         $currentValue = $targetValue;
     }
@@ -81,12 +81,13 @@ try {
 
     $pdo->commit();
 
-    // volta pra página real de detalhes
-    redirect('/dashboards/client_goal_progress.php?goal_id=' . $goalId . '&success=completed');
+    // volta pra pÃ¡gina real de detalhes
+    redirect('/dashboards/user/client_goal_progress.php?goal_id=' . $goalId . '&success=completed');
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
-    redirect('/dashboards/client_goal_progress.php?goal_id=' . $goalId . '&error=complete_failed');
+    redirect('/dashboards/user/client_goal_progress.php?goal_id=' . $goalId . '&error=complete_failed');
 }
+

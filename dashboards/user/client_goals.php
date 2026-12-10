@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 require_once __DIR__ . '/../core/bootstrap.php';
@@ -54,7 +54,7 @@ foreach ($allGoals as $goal) {
 }
 
 // ===============================
-// HISTÓRICO RECENTE
+// HISTÃ“RICO RECENTE
 // ===============================
 $sqlHistory = "
     SELECT gp.*, g.title
@@ -105,7 +105,7 @@ foreach ($allGoals as $g) {
 <body class="client-dashboard client-profile-page client-goals-page">
 
 <!-- ===========================
-     HEADER — FORA DO SHELL (CORRETO)
+     HEADER â€” FORA DO SHELL (CORRETO)
 =========================== -->
 <header id="rb-static-header" class="rbf1-header">
   <div class="rbf1-topbar">
@@ -115,15 +115,15 @@ foreach ($allGoals as $g) {
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php" class="rbf1-link rbf1-link-active">Goals</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php" class="rbf1-link rbf1-link-active">Goals</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
-        <!-- Logout só no mobile (mantido) -->
+        <!-- Logout sÃ³ no mobile (mantido) -->
         <li class="mobile-only">
           <a href="/login.php" class="rb-mobile-logout">Logout</a>
         </li>
@@ -135,7 +135,7 @@ foreach ($allGoals as $g) {
     </div>
 
     <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-      ☰
+      â˜°
     </button>
   </div>
 </header>
@@ -211,7 +211,7 @@ foreach ($allGoals as $g) {
                           <span class="goal-meta-value">
                             <?php if (!empty($goal['start_value'])): ?>
                               <?php echo htmlspecialchars((string)$goal['start_value'], ENT_QUOTES, 'UTF-8'); ?>
-                              <?php echo htmlspecialchars((string)($goal['unit'] ?? ''), ENT_QUOTES, 'UTF-8'); ?> →
+                              <?php echo htmlspecialchars((string)($goal['unit'] ?? ''), ENT_QUOTES, 'UTF-8'); ?> â†’
                             <?php endif; ?>
                             <?php echo htmlspecialchars((string)($goal['target_value'] ?? '-'), ENT_QUOTES, 'UTF-8'); ?>
                           </span>
@@ -226,7 +226,7 @@ foreach ($allGoals as $g) {
                             $ed = (string)($goal['end_date'] ?? '');
 
                             if ($sd !== '') echo htmlspecialchars(date('M d, Y', strtotime($sd)), ENT_QUOTES, 'UTF-8');
-                            if ($ed !== '') echo ' → ' . htmlspecialchars(date('M d, Y', strtotime($ed)), ENT_QUOTES, 'UTF-8');
+                            if ($ed !== '') echo ' â†’ ' . htmlspecialchars(date('M d, Y', strtotime($ed)), ENT_QUOTES, 'UTF-8');
                             if ($sd === '' && $ed === '') echo 'Not defined';
                           ?>
                         </span>
@@ -242,7 +242,7 @@ foreach ($allGoals as $g) {
                   </div>
 
                   <footer class="goal-card-footer">
-                    <a href="/dashboards/client_goal_progress.php?goal_id=<?php echo (int)($goal['id'] ?? 0); ?>"
+                    <a href="/dashboards/user/client_goal_progress.php?goal_id=<?php echo (int)($goal['id'] ?? 0); ?>"
                        class="goal-details-cta">
                       View Details
                     </a>
@@ -317,7 +317,7 @@ foreach ($allGoals as $g) {
           </section>
 
           <div class="goals-bottom-cta-right">
-            <a href="/dashboards/client_goal_update.php" class="btn-flat">New Goal</a>
+            <a href="/dashboards/user/client_goal_update.php" class="btn-flat">New Goal</a>
           </div>
 
         </aside>
@@ -347,12 +347,12 @@ foreach ($allGoals as $g) {
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -370,7 +370,7 @@ foreach ($allGoals as $g) {
 
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -383,7 +383,7 @@ foreach ($allGoals as $g) {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -405,7 +405,7 @@ foreach ($allGoals as $g) {
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -427,3 +427,4 @@ foreach ($allGoals as $g) {
 
 </body>
 </html>
+

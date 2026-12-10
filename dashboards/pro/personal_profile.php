@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 session_start();
@@ -6,7 +6,7 @@ error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
 /**
- * RB Personal Trainer (Dashboards) — Standard bootstrap include
+ * RB Personal Trainer (Dashboards) â€” Standard bootstrap include
  * Files inside /dashboards/ must include only bootstrap.php
  */
 require_once __DIR__ . '/../core/bootstrap.php';
@@ -24,7 +24,7 @@ if ($userId <= 0) {
     exit();
 }
 
-// Carrega usuário
+// Carrega usuÃ¡rio
 $stmt = $pdo->prepare("
     SELECT *
     FROM users
@@ -34,7 +34,7 @@ $stmt = $pdo->prepare("
 $stmt->execute(['id' => $userId]);
 $userRow = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
-// Confere specialty para garantir que é personal trainer
+// Confere specialty para garantir que Ã© personal trainer
 $specialty = $userRow['specialty'] ?? null;
 if ($specialty !== 'personal_trainer') {
     header('Location: dashboard_pro.php');
@@ -42,16 +42,16 @@ if ($specialty !== 'personal_trainer') {
 }
 
 // ===============================
-// DADOS BÁSICOS DO COACH
+// DADOS BÃSICOS DO COACH
 // ===============================
 $name      = $userRow['name']  ?? ($_SESSION['user_name'] ?? 'Coach');
 $email     = $userRow['email'] ?? '';
 $avatarUrl = !empty($userRow['avatar_url'])
     ? (string)$userRow['avatar_url']
-    : 'images/default-avatar.png';
+    : 'assets/images/default-avatar.png';
 
 $phone       = $userRow['phone']      ?? '';
-$timeZone    = $userRow['time_zone']  ?? '';   // aqui estamos usando como "cidade / região"
+$timeZone    = $userRow['time_zone']  ?? '';   // aqui estamos usando como "cidade / regiÃ£o"
 $gender      = $userRow['gender']     ?? '';
 $dateOfBirth = $userRow['birthday']   ?? '';
 $heightCm    = $userRow['height_cm']  ?? '';
@@ -67,7 +67,7 @@ $foodAllergies       = $userRow['food_allergies']       ?? '';
 $dietaryPreferences  = $userRow['dietary_preferences']  ?? '';
 $sleepHours          = $userRow['sleep_hours']          ?? '';
 
-// Campos específicos do coach / vitrine profissional (já existentes)
+// Campos especÃ­ficos do coach / vitrine profissional (jÃ¡ existentes)
 $professionalTitle = $userRow['professional_title'] ?? '';
 $shortBio          = $userRow['short_bio']          ?? '';
 $fullBio           = $userRow['full_bio']           ?? '';
@@ -83,14 +83,14 @@ $progressMethod      = $userRow['progress_method']      ?? '';
 $availability        = $userRow['availability']         ?? $trainingAvailability;
 $languages           = $userRow['coach_languages']      ?? ($userRow['languages'] ?? '');
 
-// ========= NOVOS CAMPOS FORTES PRA CONVERSÃO =========
+// ========= NOVOS CAMPOS FORTES PRA CONVERSÃƒO =========
 $marketingHeadline   = $userRow['marketing_headline']     ?? ''; // frase de venda
 $preferredGoals      = $userRow['preferred_goals']        ?? ''; // objetivos que mais trabalha
-$uniqueSellingPoint  = $userRow['unique_selling_point']   ?? ''; // por que escolher você
+$uniqueSellingPoint  = $userRow['unique_selling_point']   ?? ''; // por que escolher vocÃª
 $messageToNewClients = $userRow['message_to_new_clients'] ?? ''; // recado pro lead
 $instagramHandle     = $userRow['instagram_handle']       ?? ''; // @insta para social proof
 
-// ========= FOTOS DE PORTFÓLIO =========
+// ========= FOTOS DE PORTFÃ“LIO =========
 $stmtPhotos = $pdo->prepare("
     SELECT photo_url, caption
     FROM coach_photos
@@ -145,8 +145,8 @@ function formatSleepLabel($code): string
 {
     $labels = [
         'less_than_5' => 'Less than 5h',
-        '5-6'         => '5–6 hours',
-        '7-8'         => '7–8 hours',
+        '5-6'         => '5â€“6 hours',
+        '7-8'         => '7â€“8 hours',
         'more_than_8' => 'More than 8h',
     ];
 
@@ -302,12 +302,12 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_personal.php">Dashboard</a></li>
-        <li><a href="/dashboards/personal_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
-        <li><a href="/dashboards/trainer_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/trainer_checkins.php">Check-ins</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/trainer_clients.php">Clients</a></li>
+        <li><a href="/dashboards/pro/dashboard_personal.php">Dashboard</a></li>
+        <li><a href="/dashboards/pro/personal_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
+        <li><a href="/dashboards/pro/trainer_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/pro/trainer_checkins.php">Check-ins</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/pro/trainer_clients.php">Clients</a></li>
 
         <li class="mobile-only">
           <a href="/login.php" class="rb-mobile-logout">Logout</a>
@@ -320,7 +320,7 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
     </div>
 
     <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-      ☰
+      â˜°
     </button>
   </div>
 </header>
@@ -462,7 +462,7 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
                 } else {
                     switch ((string)$trainingExperience) {
                         case 'beginner': echo 'Up to 1 year'; break;
-                        case 'intermediate': echo '2–4 years'; break;
+                        case 'intermediate': echo '2â€“4 years'; break;
                         case 'advanced': echo '5+ years'; break;
                         default: echo esc($trainingExperience);
                     }
@@ -484,9 +484,9 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
                     echo 'Not provided';
                 } else {
                     switch ((string)$trainingFrequency) {
-                        case '1-2': echo '1–2 client sessions/day'; break;
+                        case '1-2': echo '1â€“2 client sessions/day'; break;
                         case '3': echo '3 client sessions/day'; break;
-                        case '4-5': echo '4–5 client sessions/day'; break;
+                        case '4-5': echo '4â€“5 client sessions/day'; break;
                         case '6+': echo '6+ client sessions/day'; break;
                         default: echo esc($trainingFrequency);
                     }
@@ -540,7 +540,7 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
                   <div class="rb-portfolio-grid">
                     <?php foreach ($coachPhotos as $photo): ?>
                       <?php
-                        // ✅ COMO ANTES: usa o que está no banco, sem mexer
+                        // âœ… COMO ANTES: usa o que estÃ¡ no banco, sem mexer
                         $photoUrl = (string)($photo['photo_url'] ?? '');
                         $caption  = (string)($photo['caption'] ?? '');
 
@@ -568,7 +568,7 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
                     <?php endforeach; ?>
                   </div>
                 <?php else: ?>
-                  <p class="profile-value">You haven’t added any portfolio photos yet.</p>
+                  <p class="profile-value">You havenâ€™t added any portfolio photos yet.</p>
                 <?php endif; ?>
 
               </div>
@@ -670,9 +670,9 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
     <div class="footer-cta-inner">
       <p class="footer-cta-eyebrow">Online Personal Training</p>
       <h2 class="footer-cta-title">
-        Progress is built in small, consistent moments—show up for yourself today.
+        Progress is built in small, consistent momentsâ€”show up for yourself today.
       </h2>
-      <a href="/dashboards/reset_password.php" class="footer-cta-button">
+      <a href="/dashboards/shared/reset_password.php" class="footer-cta-button">
         Reset Password
       </a>
     </div>
@@ -694,12 +694,12 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_personal.php">Dashboard</a></li>
-        <li><a href="/dashboards/personal_profile.php">Profile</a></li>
-        <li><a href="/dashboards/trainer_clients.php">Clients</a></li>
-        <li><a href="/dashboards/trainer_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/trainer_checkins.php">Check-ins</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/pro/dashboard_personal.php">Dashboard</a></li>
+        <li><a href="/dashboards/pro/personal_profile.php">Profile</a></li>
+        <li><a href="/dashboards/pro/trainer_clients.php">Clients</a></li>
+        <li><a href="/dashboards/pro/trainer_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/pro/trainer_checkins.php">Check-ins</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -717,7 +717,7 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
 
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -730,7 +730,7 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -752,13 +752,13 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
 <div id="rbLightbox" class="rb-lightbox" aria-hidden="true">
   <div class="rb-lightbox-inner" role="dialog" aria-modal="true">
-    <button type="button" class="rb-lightbox-close" id="rbLightboxClose" aria-label="Close">✕</button>
+    <button type="button" class="rb-lightbox-close" id="rbLightboxClose" aria-label="Close">âœ•</button>
     <img id="rbLightboxImg" class="rb-lightbox-img" src="" alt="Photo preview">
   </div>
 </div>
@@ -816,3 +816,5 @@ $profilePhotoAlt = 'Profile photo of ' . $name;
 
 </body>
 </html>
+
+

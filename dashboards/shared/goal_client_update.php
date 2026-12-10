@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 // goal_client_update.php
-// Localização: /dashboards/
+// LocalizaÃ§Ã£o: /dashboards/
 declare(strict_types=1);
 
 require_once __DIR__ . '/../core/bootstrap.php';
@@ -9,7 +9,7 @@ require_login();
 require_role(['user', 'client']);
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    redirect('/dashboards/client_goals.php');
+    redirect('/dashboards/user/client_goals.php');
 }
 
 /* ======================================================
@@ -17,7 +17,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
    ====================================================== */
 $csrf = (string)($_POST['csrf_token'] ?? '');
 if ($csrf === '' || !hash_equals((string)($_SESSION['csrf_token'] ?? ''), $csrf)) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Invalid request.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Invalid request.'));
 }
 
 $userId = (int)($_SESSION['user_id'] ?? 0);
@@ -32,7 +32,7 @@ $note          = trim((string)($_POST['note'] ?? ''));
 $markCompleted = (int)($_POST['mark_completed'] ?? 0);
 
 if ($goalId <= 0) {
-    redirect('/dashboards/client_goals.php?error=' . urlencode('Invalid goal.'));
+    redirect('/dashboards/user/client_goals.php?error=' . urlencode('Invalid goal.'));
 }
 
 if ($progressValue === '' || !is_numeric(str_replace(',', '.', $progressValue))) {
@@ -67,13 +67,13 @@ try {
 
     if (!$goal) {
         $pdo->rollBack();
-        redirect('/dashboards/client_goals.php?error=' . urlencode('Goal not found.'));
+        redirect('/dashboards/user/client_goals.php?error=' . urlencode('Goal not found.'));
     }
 
     // Ownership check (user/client only update their own goal)
     if (in_array($role, ['user', 'client'], true) && (int)$goal['client_id'] !== $userId) {
         $pdo->rollBack();
-        redirect('/dashboards/client_goals.php?error=' . urlencode('Unauthorized action.'));
+        redirect('/dashboards/user/client_goals.php?error=' . urlencode('Unauthorized action.'));
     }
 
     $oldCurrent  = (float)($goal['current_value'] ?? 0);
@@ -138,3 +138,4 @@ try {
     }
     redirect('/dashboards/goal_client_view.php?goal_id=' . $goalId . '&error=' . urlencode('Failed to record progress.'));
 }
+

@@ -1,42 +1,477 @@
-<?php
-// /scripts/create_admin.php
-declare(strict_types=1);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Online Personal Trainer | RB Personal Trainer | RB Coaching</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-require_once __DIR__ . '/../core/bootstrap.php';
+  <!-- SEO BASICS -->
+  <meta name="description" content="Online personal training and coaching with RB Personal Trainer, a Boston-based personal trainer helping clients all over the United States transform their body, health and lifestyle with customized workout and nutrition guidance." />
+  <meta name="author" content="RB Personal Trainer" />
+  <meta name="theme-color" content="#FF7A00" />
 
-$pdo = getPDO();
+  <!-- CANONICAL -->
+  <link rel="canonical" href="https://www.rbpersonaltrainer.com/" />
 
-// DADOS DO ADMIN
-$username      = 'lordmarques026';
-$name          = 'RB System Admin';
-$email         = 'dan.marques127@gmail.com'; // uso interno apenas
-$plainPassword = 'Will741852963@';           // rode 1x e DEPOIS apague este arquivo
+  <!-- FAVICONS -->
+  <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 
-// Gera o hash seguro
-$passwordHash = password_hash($plainPassword, PASSWORD_DEFAULT);
+  <link rel="manifest" href="/assets/images/site.webmanifest">
+  <meta name="msapplication-TileColor" content="#FF7A00">
+  <meta name="msapplication-TileImage" content="/assets/images/mstile-150x150.png">
 
-// Evita duplicar (por username)
-$check = $pdo->prepare("SELECT id FROM users WHERE username = ? LIMIT 1");
-$check->execute([$username]);
-$exists = $check->fetchColumn();
+  <!-- OPEN GRAPH / FACEBOOK -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RB Personal Trainer | Online Coaching" />
+  <meta property="og:description" content="Transform your body and your lifestyle with RB Personal Trainer. Online coaching, custom workout plans and ongoing support, based in the Boston area and serving clients across the United States." />
+  <meta property="og:url" content="https://www.rbpersonaltrainer.com/" />
+  <meta property="og:site_name" content="RB Personal Trainer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.rbpersonaltrainer.com/assets/images/og-rb-personal-trainer.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
-if ($exists) {
-    echo "Já existe um usuário com username '{$username}' (id: {$exists}). Nada foi inserido.";
-    exit;
-}
+  <!-- TWITTER CARDS -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RB Personal Trainer | Online Personal Training" />
+  <meta name="twitter:description" content="Online coaching, customized training plans and ongoing support with RB Personal Trainer. Boston-based, serving high-end clients online across the United States." />
+  <meta name="twitter:image" content="https://www.rbpersonaltrainer.com/assets/images/og-rb-personal-trainer.jpg" />
+  <meta name="twitter:creator" content="@rbpersonaltrainer" />
 
-$stmt = $pdo->prepare("
-    INSERT INTO users (name, username, email, password_hash, role, status)
-    VALUES (:name, :username, :email, :password_hash, :role, :status)
-");
+  <!-- GEO / LOCAL -->
+  <meta name="geo.region" content="US-MA" />
+  <meta name="geo.placename" content="Boston" />
 
-$stmt->execute([
-    ':name'          => $name,
-    ':username'      => $username,
-    ':email'         => $email,
-    ':password_hash' => $passwordHash,
-    ':role'          => 'admin',
-    ':status'        => 'active',
-]);
+  <!-- JSON-LD: ORGANIZATION (RB PERSONAL TRAINER) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.rbpersonaltrainer.com/#organization",
+    "name": "RB Personal Trainer",
+    "alternateName": [],
+    "url": "https://www.rbpersonaltrainer.com/",
+    "logo": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "image": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "description": "Premium online personal training and coaching brand, helping clients across the United States with customized coaching for fat loss, muscle gain, recovery and performance.",
+    "sameAs": [
+      "https://www.instagram.com/rbpersonaltrainer",
+      "https://www.facebook.com/rbpersonaltrainer"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Boston",
+      "addressRegion": "MA",
+      "addressCountry": "US"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "United States"
+    },
+    "knowsAbout": [
+      "online personal training",
+      "hypertrophy training",
+      "weight loss and fat loss",
+      "functional training",
+      "injury recovery exercises",
+      "pre and postnatal training",
+      "cardio and running preparation",
+      "lifestyle and mindset coaching"
+    ]
+  }
+  </script>
 
-echo "Admin criado com sucesso: {$username}";
+  <!-- JSON-LD: LOCAL BUSINESS (ONLINE COACHING BRAND + LOCAL SEO AREAS) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://www.rbpersonaltrainer.com/#localbusiness",
+    "name": "RB Personal Trainer",
+    "alternateName": "RB Personal Trainer",
+    "url": "https://www.rbpersonaltrainer.com/",
+    "image": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "logo": "https://www.rbpersonaltrainer.com/assets/images/logo.png",
+    "description": "Premium online personal training and coaching for professionals and high-income clients in the Boston area and across Massachusetts, with customized programs for fat loss, muscle gain and performance.",
+    "priceRange": "$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Boston",
+      "addressRegion": "MA",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Boston" },
+      { "@type": "City", "name": "Cambridge" },
+      { "@type": "City", "name": "Brookline" },
+      { "@type": "City", "name": "Newton" },
+      { "@type": "City", "name": "Wellesley" },
+      { "@type": "City", "name": "Weston" },
+      { "@type": "City", "name": "Dover" },
+      { "@type": "City", "name": "Lexington" },
+      { "@type": "City", "name": "Concord" },
+      { "@type": "City", "name": "Needham" },
+      { "@type": "City", "name": "Winchester" },
+      { "@type": "City", "name": "Belmont" },
+      { "@type": "City", "name": "Wayland" },
+      { "@type": "City", "name": "Sudbury" },
+      { "@type": "City", "name": "Lincoln" },
+      { "@type": "City", "name": "Carlisle" },
+      { "@type": "City", "name": "Sherborn" },
+      { "@type": "City", "name": "Medfield" },
+      { "@type": "City", "name": "Westwood" },
+      { "@type": "City", "name": "Hingham" },
+      { "@type": "City", "name": "Cohasset" },
+      { "@type": "City", "name": "Duxbury" },
+      { "@type": "City", "name": "Marblehead" },
+      { "@type": "City", "name": "Manchester-by-the-Sea" },
+      { "@type": "City", "name": "Andover" },
+      { "@type": "City", "name": "North Andover" },
+      { "@type": "City", "name": "Arlington" },
+      { "@type": "City", "name": "Milton" },
+      { "@type": "City", "name": "Somerville" },
+      { "@type": "City", "name": "Beverly" },
+      { "@type": "City", "name": "Winthrop" },
+      { "@type": "City", "name": "Watertown" },
+      { "@type": "City", "name": "Woburn" },
+      { "@type": "City", "name": "Burlington" },
+      { "@type": "City", "name": "Reading" },
+      { "@type": "City", "name": "North Reading" },
+      { "@type": "City", "name": "Stoneham" },
+      { "@type": "City", "name": "Melrose" },
+      { "@type": "City", "name": "Sharon" },
+      { "@type": "City", "name": "Needham Heights" },
+      { "@type": "City", "name": "Chestnut Hill" }
+    ],
+    "parentOrganization": {
+      "@id": "https://www.rbpersonaltrainer.com/#organization"
+    }
+  }
+  </script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/global.css" />
+  <link rel="stylesheet" href="/assets/css/header.css" />
+  <link rel="stylesheet" href="/assets/css/footer.css" />
+  <link rel="stylesheet" href="/assets/css/privacy.css" />
+</head>
+<body>
+
+<header id="rb-static-header" class="rbf1-header">
+  <div class="rbf1-topbar">
+    <a href="/" class="rbf1-logo">
+      <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+    </a>
+
+    <nav class="rbf1-nav" id="rbf1-nav">
+      <ul>
+        <li><a href="/index.php" class="rbf1-link rbf1-link-active">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/testimonials.html">Testimonials</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+
+        <li class="mobile-only">
+          <a href="/login.php" class="rb-mobile-logout">Login</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="rbf1-right">
+      <a href="/login.php" class="rbf1-login">Login</a>
+    </div>
+
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+  </div>
+</header>
+
+
+<main class="site-main" role="main">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <h1>Cookie Policy</h1>
+        <p class="page-subtitle">
+          This Cookie Policy explains what cookies are, how we use them, and your choices regarding cookies when visiting
+          rbpersonaltrainer.com.
+        </p>
+
+        <div class="policy-meta" role="note" aria-label="Cookie policy details">
+          <div class="meta-item">
+            <span class="meta-label">Effective date</span>
+            <span class="meta-value">December 18, 2025</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Last updated</span>
+            <span class="meta-value">December 18, 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="policy-section">
+    <div class="container policy-layout">
+
+      <!-- TOC -->
+      <aside class="policy-toc" aria-label="Table of contents">
+        <div class="toc-card">
+          <h2 class="toc-title">Contents</h2>
+          <ol class="toc-list">
+            <li><a href="#what-are-cookies">What Are Cookies?</a></li>
+            <li><a href="#how-we-use">How We Use Cookies</a></li>
+            <li><a href="#types">Types of Cookies We Use</a></li>
+            <li><a href="#third-party">Third-Party Cookies</a></li>
+            <li><a href="#choices">Your Cookie Choices</a></li>
+            <li><a href="#changes">Changes to This Policy</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </div>
+      </aside>
+
+      <!-- MAIN TEXT -->
+      <article class="policy-content" aria-label="Cookie policy content">
+
+        <section id="what-are-cookies" class="policy-block">
+          <h2>1) What Are Cookies?</h2>
+          <p>
+            Cookies are small text files placed on your device when you visit a website. They help websites function properly,
+            remember preferences, and collect information about how visitors interact with pages.
+          </p>
+        </section>
+
+        <section id="how-we-use" class="policy-block">
+          <h2>2) How We Use Cookies</h2>
+          <p>We use cookies and similar technologies to:</p>
+          <ul>
+            <li>Ensure the website functions correctly and securely.</li>
+            <li>Remember user preferences and settings.</li>
+            <li>Analyze traffic and usage patterns to improve performance.</li>
+            <li>Understand how visitors interact with content.</li>
+          </ul>
+        </section>
+
+        <section id="types" class="policy-block">
+          <h2>3) Types of Cookies We Use</h2>
+
+          <h3>3.1 Essential cookies</h3>
+          <p>
+            These cookies are necessary for the website to function and cannot be switched off in our systems.
+          </p>
+
+          <h3>3.2 Performance & analytics cookies</h3>
+          <p>
+            These cookies help us understand how visitors use the website (for example, pages visited and time spent),
+            so we can improve site functionality.
+          </p>
+
+          <h3>3.3 Functional cookies</h3>
+          <p>
+            These cookies allow the website to remember choices you make (such as language or region preferences).
+          </p>
+        </section>
+
+        <section id="third-party" class="policy-block">
+          <h2>4) Third-Party Cookies</h2>
+          <p>
+            We may allow third-party service providers (such as analytics platforms) to place cookies on your device
+            to help us analyze site usage and performance. These providers have their own privacy and cookie policies.
+          </p>
+        </section>
+
+        <section id="choices" class="policy-block">
+          <h2>5) Your Cookie Choices</h2>
+          <p>
+            You can control and manage cookies through your browser settings. Most browsers allow you to:
+          </p>
+          <ul>
+            <li>View what cookies are stored.</li>
+            <li>Delete cookies.</li>
+            <li>Block cookies from specific websites.</li>
+            <li>Block cookies entirely.</li>
+          </ul>
+
+          <p class="policy-note">
+            <strong>Note:</strong> Disabling cookies may affect the functionality and user experience of this website.
+          </p>
+        </section>
+
+        <section id="changes" class="policy-block">
+          <h2>6) Changes to This Policy</h2>
+          <p>
+            We may update this Cookie Policy from time to time. When we do, we will revise the “Last updated” date at the top
+            of this page.
+          </p>
+        </section>
+
+        <section id="contact" class="policy-block">
+          <h2>7) Contact</h2>
+          <p>
+            If you have questions about this Cookie Policy, contact us:
+          </p>
+
+          <div class="contact-card">
+            <div class="contact-row">
+              <span class="contact-label">Website</span>
+              <span class="contact-value">rbpersonaltrainer.com</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">
+                <a href="mailto:rbpersonaltrainer@gmail.com">rbpersonaltrainer@gmail.com</a>
+              </span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Contact page</span>
+              <span class="contact-value">
+                <a href="/contact.html">rbpersonaltrainer.com/contact.html</a>
+              </span>
+            </div>
+          </div>
+
+          <p class="policy-note">
+            For cookie-related requests, please include your browser and device type when contacting us.
+          </p>
+        </section>
+
+        <div class="policy-bottom-cta">
+          <a class="btn" href="/contact.html">Contact Us</a>
+          <a class="btn btn-secondary" href="/index.php">Back to Home</a>
+        </div>
+
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- =========================
+       FOOTER (use your existing footer)
+       ========================= -->
+    <!-- FOOTER -->
+  <footer class="site-footer">
+  <div class="footer-cta">
+    <div class="footer-cta-inner">
+      <p class="footer-cta-eyebrow">Online Personal Training</p>
+      <h2 class="footer-cta-title">
+        Ready to start your transformation journey?
+      </h2>
+      <a href="/contact.html" class="footer-cta-button">
+        Contact Us
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-col footer-brand">
+      <a href="/" class="footer-logo">
+        <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+      </a>
+      <p class="footer-text">
+        RB Personal Trainer offers complete online coaching with customized
+        workout plans, fat-loss programs, muscle-building strategies and
+        habit coaching. Train with a certified personal trainer and get
+        real results at home, in the gym or wherever you are.
+      </p>
+    </div>
+
+    <div class="footer-col footer-nav">
+      <h3 class="footer-heading">Navigate</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/testimonials.html">Testimonials</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-legal">
+      <h3 class="footer-heading">Legal</h3>
+      <ul class="footer-legal-list">
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
+        <li><a href="/cookies.html">Cookie Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h3 class="footer-heading">Contact</h3>
+
+      <div class="footer-contact-block">
+        <p class="footer-text footer-contact-text">
+          Prefer a direct line to your coach? Reach out and let's design your
+          training strategy together.
+        </p>
+
+        <ul class="footer-contact-list">
+          <li>
+            <span class="footer-contact-label">Email:</span>
+            <a href="mailto:rbpersonaltrainer@gmail.com" class="footer-email-link">
+              rbpersonaltrainer@gmail.com
+            </a>
+          </li>
+          <li>
+            <span class="footer-contact-label">Location:</span>
+            Boston, MA · Online clients across the US
+          </li>
+          <li class="footer-social-row">
+            <span class="footer-contact-label">Social:</span>
+            <div class="footer-social-icons">
+              <a class="social-icon" href="https://www.instagram.com/rbpersonaltrainer" target="_blank" rel="noopener">
+                <img src="/assets/images/instagram.png" alt="Instagram Logo">
+              </a>
+              <a class="social-icon" href="https://www.facebook.com/rbpersonaltrainer" target="_blank" rel="noopener">
+                <img src="/assets/images/facebook.png" alt="Facebook Logo">
+              </a>
+              <a class="social-icon" href="https://www.linkedin.com" target="_blank" rel="noopener">
+                <img src="/assets/images/linkedin.png" alt="LinkedIn Logo">
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-bottom-text">
+      © 2025 RB Personal Trainer. All rights reserved.
+    </p>
+  </div>
+
+  <span id="siteseal">
+    <script async type="text/javascript"
+      src="https://seal.godaddy.com/getSealBasic?sealID=ZkPWwjuRTRjVQFUFgc0Rbq0tXvQPJH1VMc1qZxPprN1MXevnuGgMbIBtJIAE">
+    </script>
+  </span>
+</footer>
+
+<!-- JS EXTERNO GERAL DO SITE -->
+<script src="/assets/js/script.js"></script>
+
+<!-- JS só para o menu mobile desse header novo -->
+<script>
+(function () {
+  const toggle = document.getElementById('rbf1-toggle');
+  const nav = document.getElementById('rbf1-nav');
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      nav.classList.toggle('rbf1-open');
+    });
+  }
+})();
+</script>
+</body>
+</html>

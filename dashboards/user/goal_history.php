@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../core/bootstrap.php';
 
 require_login();
@@ -102,12 +102,12 @@ function renderStatus($s) {
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <!-- Logout mobile (mantido) -->
@@ -121,7 +121,7 @@ function renderStatus($s) {
       <a href="/login.php" class="rbf1-login">Logout</a>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">â˜°</button>
   </div>
 </header>
 
@@ -131,7 +131,7 @@ function renderStatus($s) {
 <div class="page-header">
     <h1>Goal History</h1>
     <p>View all goals and every progress entry ever created.</p>
-    <a href="client_goals.php" class="back-btn">← Back to Goals</a>
+    <a href="client_goals.php" class="back-btn">â† Back to Goals</a>
 </div>
 
 <div class="history-container">
@@ -152,14 +152,14 @@ function renderStatus($s) {
 
     <div class="goal-meta">
         <p><strong>Period:</strong>
-            <?= $goal['start_date'] ? date('M d, Y', strtotime($goal['start_date'])) : '—' ?>
-            →
-            <?= $goal['end_date'] ? date('M d, Y', strtotime($goal['end_date'])) : '—' ?>
+            <?= $goal['start_date'] ? date('M d, Y', strtotime($goal['start_date'])) : 'â€”' ?>
+            â†’
+            <?= $goal['end_date'] ? date('M d, Y', strtotime($goal['end_date'])) : 'â€”' ?>
         </p>
 
         <p><strong>Values:</strong>
             <?= h($goal['start_value']) ?> <?= h($goal['unit']) ?>
-            →
+            â†’
             <?= h($goal['target_value']) ?> <?= h($goal['unit']) ?>
         </p>
     </div>
@@ -222,12 +222,12 @@ function renderStatus($s) {
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -244,7 +244,7 @@ function renderStatus($s) {
       <h3 class="footer-heading">Contact</h3>
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -257,7 +257,7 @@ function renderStatus($s) {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -279,7 +279,7 @@ function renderStatus($s) {
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -299,3 +299,4 @@ function renderStatus($s) {
 
 </body>
 </html>
+

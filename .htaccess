@@ -1,0 +1,101 @@
+# =========================================================
+# RB Personal Trainer - .htaccess (PHP + MySQL + HTML)
+# =========================================================
+
+Options -Indexes
+AddDefaultCharset UTF-8
+
+RewriteEngine On
+
+# -------------------------
+# 1) WWW + HTTPS (sem www.www)
+# -------------------------
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# -------------------------
+# 2) Remover index
+# -------------------------
+RewriteCond %{THE_REQUEST} \s/+index\.(php|html?)\s [NC]
+RewriteRule ^index\.(php|html?)$ / [R=301,L,NE]
+
+# -------------------------
+# 3) Bloquear core e pastas internas
+# -------------------------
+RewriteRule ^core/ - [F,L,NC]
+RewriteRule ^(private|config|includes|vendor|node_modules|\.git)/ - [F,L,NC]
+
+# -------------------------
+# 4) URL limpa (HTML primeiro, depois PHP)
+# -------------------------
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+
+# -------------------------
+# 5) 404
+# -------------------------
+ErrorDocument 404 /404.html
+
+# -------------------------
+# 6) Bloquear arquivos sensíveis
+# -------------------------
+<FilesMatch "(?i)(^\.env$|composer\.(json|lock)$|package(-lock)?\.json$|yarn\.lock$|phpinfo\.php|\.bak$|\.sql$|\.zip$|\.tar(\.gz)?$)">
+  Require all denied
+</FilesMatch>
+
+# -------------------------
+# 7) Compressão
+# -------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# -------------------------
+# 8) Cache só para assets
+# -------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 5 minutes"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 365 days"
+  ExpiresByType image/jpeg "access plus 365 days"
+  ExpiresByType image/webp "access plus 365 days"
+  ExpiresByType image/svg+xml "access plus 365 days"
+  ExpiresByType font/woff2 "access plus 365 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Assets cache forte
+  <FilesMatch "\.(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Páginas sensíveis: login e dashboards (sem cache) — SEM LocationMatch!
+  <FilesMatch "(?i)^(login|auth|logout|session|api)\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  <FilesMatch "(?i)^(dashboard_|dash_|client_|pro_|admin_).+\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

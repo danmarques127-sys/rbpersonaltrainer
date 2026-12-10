@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blog | RB Personal Trainer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO BASICS -->
+  <meta name="description" content="RB Personal Trainer Blog is under construction. Meanwhile, relax and play a quick game of Tetris while we build a premium training content library." />
+  <meta name="author" content="RB Personal Trainer" />
+  <meta name="theme-color" content="#FF7A00" />
+
+  <!-- CANONICAL -->
+  <link rel="canonical" href="https://www.rbpersonaltrainer.com/blog.html" />
+
+  <!-- FAVICONS -->
+  <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/images/site.webmanifest">
+  <meta name="msapplication-TileColor" content="#FF7A00">
+  <meta name="msapplication-TileImage" content="/assets/images/mstile-150x150.png">
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RB Personal Trainer Blog" />
+  <meta property="og:description" content="Blog under construction. In the meantime, play Tetris while we build a premium library of training content." />
+  <meta property="og:url" content="https://www.rbpersonaltrainer.com/blog.html" />
+  <meta property="og:site_name" content="RB Personal Trainer" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- TWITTER -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="RB Personal Trainer Blog" />
+  <meta name="twitter:description" content="Under construction. Meanwhile, play Tetris and relax." />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/global.css" />
+  <link rel="stylesheet" href="/assets/css/header.css" />
+  <link rel="stylesheet" href="/assets/css/footer.css" />
+
+  <!-- Blog Under Construction styles (based on the Testimonials palette / tokens) -->
+  <style>
+    /* =========================
+       Blog page — RB tokens
+       (based on your Testimonials CSS snippet)
+    ========================= */
+    :root {
+      --rb-black: #000;
+      --rb-bg: #050505;
+      --rb-bg2: #111;
+      --rb-panel: #151515;
+      --rb-panel2: #1c2120;
+
+      --rb-white: #ffffff;
+      --rb-white-90: rgba(255, 255, 255, 0.9);
+      --rb-white-80: rgba(255, 255, 255, 0.8);
+      --rb-white-75: rgba(255, 255, 255, 0.75);
+      --rb-white-70: rgba(255, 255, 255, 0.7);
+      --rb-white-65: rgba(255, 255, 255, 0.65);
+      --rb-line: rgba(255, 255, 255, 0.12);
+      --rb-line2: rgba(255, 255, 255, 0.14);
+
+      --rb-orange: #ff7a00;
+      --rb-orange2: #ffb86c;
+
+      --rb-radius: 16px;
+      --rb-radius-lg: 22px;
+
+      --rb-container: 1180px;
+      --rb-pad: 24px;
+
+      --rb-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      --rb-glow: 0 0 26px rgba(255, 122, 0, 0.45);
+    }
+
+    /* =========================
+       Base / helpers (scoped)
+    ========================= */
+    #main-content {
+      background: var(--rb-bg);
+      color: var(--rb-white);
+    }
+
+    #main-content .container {
+      max-width: var(--rb-container);
+      margin: 0 auto;
+      padding: 0 var(--rb-pad);
+    }
+
+    #main-content section {
+      padding: 72px 0 64px;
+      background: var(--rb-bg);
+    }
+
+    #main-content .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin: 0 0 10px 0;
+      color: var(--rb-white-80);
+    }
+
+    #main-content h1, #main-content h2 {
+      margin: 0;
+      color: var(--rb-white);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    #main-content h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    #main-content h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    #main-content p.lead {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--rb-white-90);
+      opacity: 0.92;
+      margin: 0;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    #main-content strong, #main-content b {
+      color: var(--rb-orange);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    #main-content .btn, #main-content .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--rb-white);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      background: transparent;
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    #main-content .btn:hover, #main-content .btn-outline:hover {
+      background: var(--rb-white);
+      color: #000;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    #main-content .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.55);
+      opacity: 0.95;
+    }
+
+    #main-content .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.25);
+      opacity: 0.85;
+    }
+
+    #main-content .btn-ghost:hover { opacity: 1; }
+
+    /* Divider */
+    #main-content .section-divider {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, rgba(255, 122, 0, 0), rgba(255, 122, 0, 0.85), rgba(255, 122, 0, 0));
+      margin: 0;
+      opacity: 1;
+    }
+
+    /* =========================
+       Hero
+    ========================= */
+    #main-content .blog-hero {
+      background: var(--rb-panel2);
+      padding-top: 56px;
+      border-bottom: 2px solid var(--rb-orange);
+    }
+
+    #main-content .blog-hero .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.2rem;
+      align-items: stretch;
+    }
+
+    #main-content .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 10px;
+    }
+
+    #main-content .hero-sub {
+      margin-top: 12px;
+      max-width: 720px;
+    }
+
+    #main-content .hero-bullets {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: var(--rb-white-90);
+      opacity: 0.92;
+      line-height: 1.8;
+    }
+
+    #main-content .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    /* Hero media */
+    #main-content .hero-media {
+      border-radius: var(--rb-radius-lg);
+      border: 1px solid var(--rb-line2);
+      background: radial-gradient(circle at top left, #181818 0, #050505 50%, #000 100%);
+      overflow: hidden;
+      box-shadow: var(--rb-shadow);
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    #main-content .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,122,0,0.22), transparent 55%);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    #main-content .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      color: var(--rb-white-90);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    #main-content .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--rb-orange);
+      box-shadow: var(--rb-glow);
+    }
+
+    /* =========================
+       Tetris Block
+    ========================= */
+    #main-content .tetris-wrap {
+      width: min(420px, 100%);
+      padding: 16px;
+      border-radius: var(--rb-radius-lg);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 1;
+      text-align: center; /* center canvas */
+    }
+
+    #main-content .tetris-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    #main-content .tetris-title {
+      margin: 0;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rb-white);
+    }
+
+    #main-content .tetris-meta {
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rb-white-80);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* FIX: keep canvas squared/centered, prevent "stretch" */
+    #main-content .tetris-canvas{
+      display:block;
+      margin: 0 auto;
+      width: 320px;
+      height: 640px;
+      max-width: 100%;
+      aspect-ratio: 1 / 2;
+      border-radius: var(--rb-radius);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #060606;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      touch-action: none; /* prevent scroll on touch */
+    }
+
+    #main-content .tetris-controls {
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+      text-align: left;
+    }
+
+    #main-content .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    #main-content .ctrl {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: var(--rb-white-90);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    #main-content .ctrl b { color: var(--rb-orange); }
+
+    #main-content .tiny {
+      font-size: 0.86rem;
+      color: var(--rb-white-80);
+      opacity: 0.92;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       Secondary section
+    ========================= */
+    #main-content .blog-under {
+      background: var(--rb-bg);
+    }
+
+    #main-content .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 18px;
+    }
+
+    #main-content .info-card {
+      background: var(--rb-panel);
+      border: 1px solid var(--rb-line);
+      border-radius: var(--rb-radius);
+      padding: 22px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    #main-content .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(255, 122, 0, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    #main-content .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rb-white);
+      line-height: 1.35;
+    }
+
+    #main-content .info-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--rb-white-90);
+      opacity: 0.92;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #main-content section { padding: 62px 0 56px; }
+      #main-content .blog-hero .hero-grid { grid-template-columns: 1fr; }
+      #main-content .hero-media { min-height: 240px; }
+      #main-content .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      #main-content .container { padding: 0 18px; }
+    }
+
+    @media (max-width: 540px) {
+      #main-content section { padding: 58px 0 52px; }
+      #main-content h2 { font-size: 1.65rem; }
+      #main-content .controls-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Focus */
+    #main-content a:focus,
+    #main-content button:focus {
+      outline: none;
+    }
+
+    #main-content a:focus-visible,
+    #main-content button:focus-visible {
+      outline: 2px solid rgba(255, 122, 0, 0.75);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Small helper for links in content */
+    #main-content .inline-link {
+      color: var(--rb-white);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      transition: border-color .2s ease, color .2s ease;
+    }
+    #main-content .inline-link:hover {
+      color: var(--rb-orange);
+      border-color: rgba(255,122,0,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="rb-static-header" class="rbf1-header">
+  <div class="rbf1-topbar">
+    <a href="/" class="rbf1-logo">
+      <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+    </a>
+
+    <nav class="rbf1-nav" id="rbf1-nav">
+      <ul>
+        <li><a href="/index.php">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/blog.html" class="rbf1-link rbf1-link-active">Blog</a></li>
+        <li><a href="/testimonials.html">Testimonials</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+
+        <li class="mobile-only">
+          <a href="/login.php" class="rb-mobile-logout">Login</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="rbf1-right">
+      <a href="/login.php" class="rbf1-login">Login</a>
+    </div>
+
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+  </div>
+</header>
+
+<main id="main-content" role="main">
+
+  <!-- HERO -->
+  <section class="blog-hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">RB Personal Trainer</p>
+          <h1>Blog Under Construction</h1>
+          <p class="lead hero-sub">
+            We’re building a <strong>premium training library</strong> with in-depth guides on fat loss, hypertrophy, performance,
+            recovery, mindset, and sustainable habits — written with clarity, practicality, and real-world coaching experience.
+          </p>
+
+          <ul class="hero-bullets">
+            <li><strong>Evidence-based</strong> principles with clear action steps.</li>
+            <li><strong>Real coaching workflows</strong> you can apply immediately.</li>
+            <li><strong>No fluff</strong> — just what moves your results forward.</li>
+          </ul>
+
+          <div class="cta-row">
+            <a class="btn" href="/contact.html">Work With RB</a>
+            <a class="btn btn-secondary" href="/services.html">View Services</a>
+            <a class="btn btn-ghost" href="/testimonials.html">Client Results</a>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-label="Tetris game panel">
+          <div class="badge" aria-label="Status">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Under Construction
+          </div>
+
+          <div class="tetris-wrap" aria-label="Tetris game">
+            <div class="tetris-head">
+              <p class="tetris-title">Relax Mode</p>
+              <p class="tetris-meta">
+                Score: <span id="tetrisScore">0</span>
+                &nbsp;·&nbsp;
+                Lines: <span id="tetrisLines">0</span>
+              </p>
+            </div>
+
+            <canvas id="tetris" class="tetris-canvas" width="320" height="640"></canvas>
+
+            <div class="tetris-controls">
+              <div class="controls-grid">
+                <div class="ctrl"><b>Move</b>: ← →</div>
+                <div class="ctrl"><b>Rotate</b>: ↑</div>
+                <div class="ctrl"><b>Soft drop</b>: ↓</div>
+                <div class="ctrl"><b>Hard drop</b>: Space</div>
+              </div>
+
+              <p class="tiny">
+                Tip: if you’re on mobile, tap the buttons below the game.
+              </p>
+
+              <div class="cta-row" style="margin-top: 8px;">
+                <button class="btn btn-secondary" id="btnStart" type="button">Start</button>
+                <button class="btn btn-ghost" id="btnPause" type="button">Pause</button>
+                <button class="btn" id="btnReset" type="button">Reset</button>
+              </div>
+
+              <div class="cta-row" style="margin-top: 10px;">
+                <button class="btn btn-ghost" id="mLeft" type="button">←</button>
+                <button class="btn btn-ghost" id="mRight" type="button">→</button>
+                <button class="btn btn-ghost" id="mRotate" type="button">Rotate</button>
+                <button class="btn btn-ghost" id="mDown" type="button">↓</button>
+                <button class="btn btn-secondary" id="mDrop" type="button">Drop</button>
+              </div>
+
+              <p class="tiny" style="margin-top: 10px;">
+                Want updates? Send a quick message on the <a class="inline-link" href="/contact.html">Contact page</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- SECONDARY -->
+  <section class="blog-under">
+    <div class="container">
+      <p class="eyebrow">What’s Coming</p>
+      <h2>Structured Content. Real Results.</h2>
+      <p class="lead">
+        The blog is being built to feel like a <strong>coaching playbook</strong>: short enough to apply today, deep enough to
+        understand the “why.” While we’re polishing the first releases, here’s what will be included:
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Training Systems</h3>
+          <p>
+            Progressive overload, hypertrophy blocks, strength phases, deloads, recovery planning, and how to train intelligently
+            without burning out.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Nutrition & Habits</h3>
+          <p>
+            Simple, sustainable nutrition frameworks. Real-world habit tools for consistency, energy, and better body composition —
+            without extreme rules.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Performance & Lifestyle</h3>
+          <p>
+            Sleep, stress, cardio strategy, injury-prevention, posture basics, and the “small levers” that quietly control results
+            over months.
+          </p>
+        </div>
+      </div>
+
+      <div class="cta-row" style="margin-top: 22px;">
+        <a class="btn" href="/contact.html">Start Coaching</a>
+        <a class="btn btn-secondary" href="/services.html">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER (use your existing footer) -->
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="footer-cta-inner">
+      <p class="footer-cta-eyebrow">Online Personal Training</p>
+      <h2 class="footer-cta-title">
+        Ready to start your transformation journey?
+      </h2>
+      <a href="/contact.html" class="footer-cta-button">
+        Contact Us
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-col footer-brand">
+      <a href="/" class="footer-logo">
+        <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+      </a>
+      <p class="footer-text">
+        RB Personal Trainer offers complete online coaching with customized
+        workout plans, fat-loss programs, muscle-building strategies and
+        habit coaching. Train with a certified personal trainer and get
+        real results at home, in the gym or wherever you are.
+      </p>
+    </div>
+
+    <div class="footer-col footer-nav">
+      <h3 class="footer-heading">Navigate</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/testimonials.html">Testimonials</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-legal">
+      <h3 class="footer-heading">Legal</h3>
+      <ul class="footer-legal-list">
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
+        <li><a href="/cookies.html">Cookie Policy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h3 class="footer-heading">Contact</h3>
+
+      <div class="footer-contact-block">
+        <p class="footer-text footer-contact-text">
+          Prefer a direct line to your coach? Reach out and let's design your
+          training strategy together.
+        </p>
+
+        <ul class="footer-contact-list">
+          <li>
+            <span class="footer-contact-label">Email:</span>
+            <a href="mailto:rbpersonaltrainer@gmail.com" class="footer-email-link">
+              rbpersonaltrainer@gmail.com
+            </a>
+          </li>
+          <li>
+            <span class="footer-contact-label">Location:</span>
+            Boston, MA · Online clients across the US
+          </li>
+          <li class="footer-social-row">
+            <span class="footer-contact-label">Social:</span>
+            <div class="footer-social-icons">
+              <a class="social-icon" href="https://www.instagram.com/rbpersonaltrainer" target="_blank" rel="noopener">
+                <img src="/assets/images/instagram.png" alt="Instagram Logo">
+              </a>
+              <a class="social-icon" href="https://www.facebook.com/rbpersonaltrainer" target="_blank" rel="noopener">
+                <img src="/assets/images/facebook.png" alt="Facebook Logo">
+              </a>
+              <a class="social-icon" href="https://www.linkedin.com" target="_blank" rel="noopener">
+                <img src="/assets/images/linkedin.png" alt="LinkedIn Logo">
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-bottom-text">
+      © 2025 RB Personal Trainer. All rights reserved.
+    </p>
+  </div>
+
+  <span id="siteseal">
+    <script async type="text/javascript"
+      src="https://seal.godaddy.com/getSealBasic?sealID=ZkPWwjuRTRjVQFUFgc0Rbq0tXvQPJH1VMc1qZxPprN1MXevnuGgMbIBtJIAE">
+    </script>
+  </span>
+</footer>
+
+<!-- JS EXTERNO GERAL DO SITE -->
+<script src="/assets/js/script.js"></script>
+
+<!-- JS só para o menu mobile desse header novo -->
+<script>
+(function () {
+  const toggle = document.getElementById('rbf1-toggle');
+  const nav = document.getElementById('rbf1-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      nav.classList.toggle('rbf1-open');
+    });
+  }
+})();
+</script>
+
+<!-- =========================
+     TETRIS (COLORFUL) — no libs
+     - FIXED: canvas alignment
+     - FIXED: arrow keys no longer scroll page
+     ========================= -->
+<script>
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("tetris");
+  const ctx = canvas.getContext("2d");
+
+  // Board settings
+  const COLS = 10;
+  const ROWS = 20;
+  const BLOCK = 32; // 320/10
+  const boardW = COLS * BLOCK;
+  const boardH = ROWS * BLOCK;
+
+  // Ensure exact sizing (keeps crisp)
+  canvas.width = boardW;
+  canvas.height = boardH;
+
+  // UI
+  const scoreEl = document.getElementById("tetrisScore");
+  const linesEl = document.getElementById("tetrisLines");
+  const btnStart = document.getElementById("btnStart");
+  const btnPause = document.getElementById("btnPause");
+  const btnReset = document.getElementById("btnReset");
+
+  // Mobile buttons
+  const mLeft = document.getElementById("mLeft");
+  const mRight = document.getElementById("mRight");
+  const mRotate = document.getElementById("mRotate");
+  const mDown = document.getElementById("mDown");
+  const mDrop = document.getElementById("mDrop");
+
+  // Colorful pieces
+  const COLORS = {
+    I: "#00E5FF",
+    O: "#FFD500",
+    T: "#B44CFF",
+    S: "#00E676",
+    Z: "#FF1744",
+    J: "#2979FF",
+    L: "#FF9100"
+  };
+
+  const SHAPES = {
+    I: [
+      [0,0,0,0],
+      [1,1,1,1],
+      [0,0,0,0],
+      [0,0,0,0]
+    ],
+    O: [
+      [1,1],
+      [1,1]
+    ],
+    T: [
+      [0,1,0],
+      [1,1,1],
+      [0,0,0]
+    ],
+    S: [
+      [0,1,1],
+      [1,1,0],
+      [0,0,0]
+    ],
+    Z: [
+      [1,1,0],
+      [0,1,1],
+      [0,0,0]
+    ],
+    J: [
+      [1,0,0],
+      [1,1,1],
+      [0,0,0]
+    ],
+    L: [
+      [0,0,1],
+      [1,1,1],
+      [0,0,0]
+    ]
+  };
+
+  function makeBoard() {
+    return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  }
+
+  let board = makeBoard();
+  let current = null;
+  let pos = { x: 0, y: 0 };
+  let dropCounter = 0;
+  let dropInterval = 650;
+  let lastTime = 0;
+  let running = false;
+  let paused = false;
+
+  let score = 0;
+  let lines = 0;
+
+  function randPiece() {
+    const keys = Object.keys(SHAPES);
+    const type = keys[(Math.random() * keys.length) | 0];
+    return { type, matrix: cloneMatrix(SHAPES[type]) };
+  }
+
+  function cloneMatrix(m) {
+    return m.map(row => row.slice());
+  }
+
+  function resetPiece() {
+    current = randPiece();
+    pos.y = 0;
+
+    // spawn centered
+    const w = current.matrix[0].length;
+    pos.x = ((COLS / 2) | 0) - ((w / 2) | 0);
+
+    // game over check
+    if (collide(board, current.matrix, pos)) {
+      running = false;
+      paused = false;
+      draw();
+      showMessage("Game Over — press Reset");
+    }
+  }
+
+  function collide(b, m, p) {
+    for (let y = 0; y < m.length; y++) {
+      for (let x = 0; x < m[y].length; x++) {
+        if (m[y][x]) {
+          const by = y + p.y;
+          const bx = x + p.x;
+          if (by < 0) continue;
+          if (bx < 0 || bx >= COLS || by >= ROWS) return true;
+          if (b[by][bx]) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function merge(b, piece, p) {
+    for (let y = 0; y < piece.length; y++) {
+      for (let x = 0; x < piece[y].length; x++) {
+        if (piece[y][x]) {
+          const by = y + p.y;
+          const bx = x + p.x;
+          if (by >= 0 && by < ROWS && bx >= 0 && bx < COLS) {
+            b[by][bx] = current.type;
+          }
+        }
+      }
+    }
+  }
+
+  function rotate(matrix) {
+    // clockwise: transpose + reverse rows (supports rectangular)
+    const N = matrix.length;
+    const M = matrix[0].length;
+    const res = Array.from({ length: M }, () => Array(N).fill(0));
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < M; x++) {
+        res[x][N - 1 - y] = matrix[y][x];
+      }
+    }
+    return res;
+  }
+
+  function playerRotate() {
+    const rotated = rotate(current.matrix);
+    const oldX = pos.x;
+
+    // wall kicks
+    let offset = 0;
+    pos.x = oldX;
+    current.matrix = rotated;
+
+    while (collide(board, current.matrix, pos)) {
+      offset = offset === 0 ? 1 : (offset > 0 ? -(offset + 1) : -(offset - 1));
+      pos.x = oldX + offset;
+      if (Math.abs(offset) > 5) {
+        // revert
+        current.matrix = rotate(rotate(rotate(rotated)));
+        pos.x = oldX;
+        return;
+      }
+    }
+  }
+
+  function clearLines() {
+    let cleared = 0;
+    outer: for (let y = ROWS - 1; y >= 0; y--) {
+      for (let x = 0; x < COLS; x++) {
+        if (!board[y][x]) continue outer;
+      }
+      const row = board.splice(y, 1)[0];
+      row.fill(null);
+      board.unshift(row);
+      cleared++;
+      y++;
+    }
+
+    if (cleared > 0) {
+      lines += cleared;
+      const table = {1: 100, 2: 250, 3: 450, 4: 800};
+      score += (table[cleared] || (cleared * 100));
+      dropInterval = Math.max(160, dropInterval - cleared * 12);
+      updateUI();
+    }
+  }
+
+  function updateUI() {
+    scoreEl.textContent = String(score);
+    linesEl.textContent = String(lines);
+  }
+
+  function playerDrop() {
+    pos.y++;
+    if (collide(board, current.matrix, pos)) {
+      pos.y--;
+      merge(board, current.matrix, pos);
+      clearLines();
+      resetPiece();
+    }
+    dropCounter = 0;
+  }
+
+  function playerHardDrop() {
+    while (!collide(board, current.matrix, { x: pos.x, y: pos.y + 1 })) {
+      pos.y++;
+      score += 2;
+    }
+    updateUI();
+    playerDrop();
+  }
+
+  function move(dir) {
+    pos.x += dir;
+    if (collide(board, current.matrix, pos)) {
+      pos.x -= dir;
+    }
+  }
+
+  function ghostY() {
+    let gy = pos.y;
+    while (!collide(board, current.matrix, { x: pos.x, y: gy + 1 })) {
+      gy++;
+    }
+    return gy;
+  }
+
+  function drawCell(x, y, color) {
+    const px = x * BLOCK;
+    const py = y * BLOCK;
+
+    ctx.fillStyle = color;
+    ctx.fillRect(px, py, BLOCK, BLOCK);
+
+    ctx.fillStyle = "rgba(255,255,255,0.10)";
+    ctx.fillRect(px + 3, py + 3, BLOCK - 6, BLOCK - 6);
+
+    ctx.strokeStyle = "rgba(0,0,0,0.65)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(px + 1, py + 1, BLOCK - 2, BLOCK - 2);
+  }
+
+  function drawBoard() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#050505";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.lineWidth = 1;
+    for (let x = 1; x < COLS; x++) {
+      ctx.beginPath();
+      ctx.moveTo(x * BLOCK + 0.5, 0);
+      ctx.lineTo(x * BLOCK + 0.5, canvas.height);
+      ctx.stroke();
+    }
+    for (let y = 1; y < ROWS; y++) {
+      ctx.beginPath();
+      ctx.moveTo(0, y * BLOCK + 0.5);
+      ctx.lineTo(canvas.width, y * BLOCK + 0.5);
+      ctx.stroke();
+    }
+
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const t = board[y][x];
+        if (t) drawCell(x, y, COLORS[t] || "#fff");
+      }
+    }
+  }
+
+  function drawPiece(matrix, p, type, alpha = 1) {
+    for (let y = 0; y < matrix.length; y++) {
+      for (let x = 0; x < matrix[y].length; x++) {
+        if (matrix[y][x]) {
+          const px = x + p.x;
+          const py = y + p.y;
+          if (py >= 0) {
+            if (alpha < 1) {
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              drawCell(px, py, COLORS[type] || "#fff");
+              ctx.restore();
+            } else {
+              drawCell(px, py, COLORS[type] || "#fff");
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function showMessage(text) {
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "rgba(255,255,255,0.95)";
+    ctx.font = "700 20px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 - 6);
+
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.font = "14px Arial, sans-serif";
+    ctx.fillText("Controls: arrows · rotate ↑ · drop Space", canvas.width / 2, canvas.height / 2 + 22);
+
+    ctx.restore();
+  }
+
+  function draw() {
+    drawBoard();
+
+    if (!current) return;
+
+    const gy = ghostY();
+    drawPiece(current.matrix, { x: pos.x, y: gy }, current.type, 0.18);
+    drawPiece(current.matrix, pos, current.type, 1);
+
+    if (!running) {
+      showMessage("Press Start to play");
+    } else if (paused) {
+      showMessage("Paused");
+    }
+  }
+
+  function update(time = 0) {
+    const delta = time - lastTime;
+    lastTime = time;
+
+    if (running && !paused) {
+      dropCounter += delta;
+      if (dropCounter > dropInterval) playerDrop();
+    }
+
+    draw();
+    requestAnimationFrame(update);
+  }
+
+  function startGame() {
+    if (!current) resetPiece();
+    running = true;
+    paused = false;
+  }
+
+  function pauseGame() {
+    if (!running) return;
+    paused = !paused;
+  }
+
+  function resetGame() {
+    board = makeBoard();
+    score = 0;
+    lines = 0;
+    dropInterval = 650;
+    updateUI();
+    running = false;
+    paused = false;
+    current = null;
+    resetPiece();
+    running = false;
+  }
+
+  /* FIX: prevent arrows/space from scrolling page */
+  function onKey(e) {
+    const keysToBlock = ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"];
+    if (keysToBlock.includes(e.code)) {
+      e.preventDefault();
+    }
+
+    if (!current) return;
+
+    if (!running) {
+      if (e.code === "Enter" || e.code === "Space") startGame();
+      return;
+    }
+
+    if (paused) {
+      if (e.code === "KeyP") pauseGame();
+      return;
+    }
+
+    switch (e.code) {
+      case "ArrowLeft":
+        move(-1);
+        break;
+      case "ArrowRight":
+        move(1);
+        break;
+      case "ArrowDown":
+        playerDrop();
+        break;
+      case "ArrowUp":
+        playerRotate();
+        break;
+      case "Space":
+        playerHardDrop();
+        break;
+      case "KeyP":
+        pauseGame();
+        break;
+    }
+  }
+
+  function bindBtn(btn, fn) {
+    if (!btn) return;
+    btn.addEventListener("click", fn);
+    btn.addEventListener("touchstart", function (e) { e.preventDefault(); fn(); }, { passive: false });
+  }
+
+  bindBtn(btnStart, startGame);
+  bindBtn(btnPause, pauseGame);
+  bindBtn(btnReset, resetGame);
+
+  bindBtn(mLeft, () => { if (running && !paused) move(-1); });
+  bindBtn(mRight, () => { if (running && !paused) move(1); });
+  bindBtn(mRotate, () => { if (running && !paused) playerRotate(); });
+  bindBtn(mDown, () => { if (running && !paused) playerDrop(); });
+  bindBtn(mDrop, () => { if (running && !paused) playerHardDrop(); });
+
+  /* capture:true helps prevent browser scroll before it happens */
+  document.addEventListener("keydown", onKey, { capture: true });
+
+  // Init
+  resetGame();
+  updateUI();
+  update();
+
+})();
+</script>
+
+</body>
+</html>

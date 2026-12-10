@@ -1,4 +1,4 @@
-// ===== INTRO ANIMATION (CORREDOR) =====
+﻿// ===== INTRO ANIMATION (CORREDOR) =====
 window.addEventListener('load', function () {
   setTimeout(function () {
     const intro = document.getElementById('intro');
@@ -47,21 +47,21 @@ document.addEventListener('DOMContentLoaded', function () {
       subtitle:
         "With the right plan, structure and accountability, your potential has no ceiling.",
       quote:
-        "You don’t find strength — you build it, rep after rep."
+        "You donâ€™t find strength â€” you build it, rep after rep."
     },
     {
       title: "Your Mind Shapes<br>Your Body.",
       subtitle:
-        "Training is not only physical — it is mental clarity, focus and resilience applied to your day.",
+        "Training is not only physical â€” it is mental clarity, focus and resilience applied to your day.",
       quote:
         "A stronger mindset creates a stronger physique."
     },
     {
       title: "Your Best Self<br>Is Within Reach.",
       subtitle:
-        "This is more than workouts — it is a lifestyle upgrade designed around your real life.",
+        "This is more than workouts â€” it is a lifestyle upgrade designed around your real life.",
       quote:
-        "The body you want already exists — it just needs to be revealed."
+        "The body you want already exists â€” it just needs to be revealed."
     }
   ];
 
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
       heroQuoteEl.style.transform = "translateY(10px)";
     }
 
-    // troca o conteúdo e volta suavemente
+    // troca o conteÃºdo e volta suavemente
     setTimeout(() => {
       if (heroTitleEl) {
         heroTitleEl.innerHTML = data.title;
@@ -102,17 +102,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 350);
   }
 
-  // ===== SLIDESHOW DE VÍDEOS + BOLINHAS =====
+  // ===== SLIDESHOW DE VÃDEOS + BOLINHAS =====
   const bgVideo = document.getElementById('bg-video');
   const bgSource = document.getElementById('bg-source');
   const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
 
   const videoList = [
-    "images/1.mp4",
-    "images/2.mp4",
-    "images/3.mp4",
-    "images/4.mp4",
-    "images/5.mp4"
+    "assets/images/1.mp4",
+    "assets/images/2.mp4",
+    "assets/images/3.mp4",
+    "assets/images/4.mp4",
+    "assets/images/5.mp4"
   ];
 
   let currentVideo = 0;
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     currentVideo = (index + videoList.length) % videoList.length;
 
-    // inicia crossfade do vídeo
+    // inicia crossfade do vÃ­deo
     bgVideo.style.opacity = 0;
 
     // textos + bolinhas
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
       bgSource.src = videoList[currentVideo];
       bgVideo.load();
 
-      // autoplay pode ser bloqueado: não quebra a página
+      // autoplay pode ser bloqueado: nÃ£o quebra a pÃ¡gina
       bgVideo.play().catch(() => {});
 
       setTimeout(() => {
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ===== PLAY OVERLAY DO VÍDEO DE TESTIMONIAL =====
+  // ===== PLAY OVERLAY DO VÃDEO DE TESTIMONIAL =====
   const testimonialVideo = document.querySelector('.testimonial-video-player');
   const playOverlay = document.querySelector('.video-play-overlay');
 
@@ -258,3 +258,4 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 require_once __DIR__ . '/../core/bootstrap.php';
@@ -18,7 +18,7 @@ $profileSuccess = null;
 $avatarUploadError   = $_SESSION['avatar_upload_error']   ?? null;
 $avatarUploadSuccess = $_SESSION['avatar_upload_success'] ?? null;
 
-// limpa para não repetir depois do refresh
+// limpa para nÃ£o repetir depois do refresh
 unset($_SESSION['avatar_upload_error'], $_SESSION['avatar_upload_success']);
 
 // ===============================
@@ -77,7 +77,7 @@ if (!function_exists('rb_starts_with')) {
     }
 }
 
-// Normaliza caminhos antigos do avatar para o padrão novo
+// Normaliza caminhos antigos do avatar para o padrÃ£o novo
 function normalizeAvatarUrl($url): string
 {
     $url = (string)($url ?? '');
@@ -99,7 +99,7 @@ function normalizeAvatarUrl($url): string
         return '/assets/' . $url;
     }
 
-    // se já vier com /assets/images/... etc, deixa
+    // se jÃ¡ vier com /assets/images/... etc, deixa
     return $url;
 }
 
@@ -248,7 +248,7 @@ if ($isPost) {
 }
 
 // ===============================
-// CARREGA DADOS DO USUÁRIO (evita SELECT *)
+// CARREGA DADOS DO USUÃRIO (evita SELECT *)
 // ===============================
 $stmt = $pdo->prepare("
     SELECT
@@ -302,7 +302,7 @@ $hydrationLevel       = (string)($userRow['hydration_level'] ?? '');
 
 $weightLbs = kgToLbs($weightKg);
 
-// Se veio POST com erro, mantém o que o usuário digitou
+// Se veio POST com erro, mantÃ©m o que o usuÃ¡rio digitou
 if ($isPost && !empty($profileErrors)) {
     $name                 = (string)$nameInput;
     $email                = (string)$emailInput;
@@ -358,12 +358,12 @@ if ($isPost && !empty($profileErrors)) {
 
       <nav class="rbf1-nav" id="rbf1-nav">
         <ul>
-          <li><a href="/dashboards/dashboard_client.php" class="rbf1-link rbf1-link-active">Dashboard</a></li>
-          <li><a href="/dashboards/client_profile.php">Profile</a></li>
-          <li><a href="/dashboards/client_goals.php">Goals</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
-          <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-          <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+          <li><a href="/dashboards/user/dashboard_client.php" class="rbf1-link rbf1-link-active">Dashboard</a></li>
+          <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+          <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+          <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+          <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
           <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
           <li class="mobile-only">
@@ -377,7 +377,7 @@ if ($isPost && !empty($profileErrors)) {
       </div>
 
       <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-        ☰
+        â˜°
       </button>
     </div>
   </header>
@@ -448,9 +448,9 @@ if ($isPost && !empty($profileErrors)) {
       </section>
     <?php endif; ?>
 
-    <!-- FORM VAZIO SÓ PARA UPLOAD DO AVATAR -->
+    <!-- FORM VAZIO SÃ“ PARA UPLOAD DO AVATAR -->
     <form id="avatar-form"
-          action="/dashboards/client_avatar_upload.php"
+          action="/dashboards/user/client_avatar_upload.php"
           method="post"
           enctype="multipart/form-data">
       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars((string)$csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
@@ -458,7 +458,7 @@ if ($isPost && !empty($profileErrors)) {
     </form>
 
     <!-- FORM PRINCIPAL -->
-    <form action="/dashboards/client_profile_edit.php"
+    <form action="/dashboards/user/client_profile_edit.php"
           method="post"
           class="client-main-grid profile-form">
       <input type="hidden" name="profile_update" value="1">
@@ -498,7 +498,7 @@ if ($isPost && !empty($profileErrors)) {
                 >
                 <p class="client-panel-text" style="margin-top:0.35rem; font-size:0.8rem; opacity:0.85;">
                   JPG, PNG or WEBP. Max 2MB.
-                  When you click “Update photo”, only the picture is updated.
+                  When you click â€œUpdate photoâ€, only the picture is updated.
                 </p>
 
                 <button type="submit"
@@ -580,8 +580,8 @@ if ($isPost && !empty($profileErrors)) {
             <select id="sleep_average" name="sleep_average">
               <option value="" <?= $sleepAverage === '' ? 'selected' : ''; ?>>Select</option>
               <option value="less_than_5" <?= $sleepAverage === 'less_than_5' ? 'selected' : ''; ?>>Less than 5h</option>
-              <option value="5-6"        <?= $sleepAverage === '5-6'        ? 'selected' : ''; ?>>5–6 hours</option>
-              <option value="7-8"        <?= $sleepAverage === '7-8'        ? 'selected' : ''; ?>>7–8 hours</option>
+              <option value="5-6"        <?= $sleepAverage === '5-6'        ? 'selected' : ''; ?>>5â€“6 hours</option>
+              <option value="7-8"        <?= $sleepAverage === '7-8'        ? 'selected' : ''; ?>>7â€“8 hours</option>
               <option value="more_than_8"<?= $sleepAverage === 'more_than_8'? 'selected' : ''; ?>>More than 8h</option>
             </select>
           </div>
@@ -632,9 +632,9 @@ if ($isPost && !empty($profileErrors)) {
             <label class="form-label" for="training_frequency">Training frequency</label>
             <select id="training_frequency" name="training_frequency">
               <option value="" <?= $trainingFrequency === '' ? 'selected' : ''; ?>>Select</option>
-              <option value="1-2" <?= $trainingFrequency === '1-2' ? 'selected' : ''; ?>>1–2 times/week</option>
+              <option value="1-2" <?= $trainingFrequency === '1-2' ? 'selected' : ''; ?>>1â€“2 times/week</option>
               <option value="3"   <?= $trainingFrequency === '3'   ? 'selected' : ''; ?>>3 times/week</option>
-              <option value="4-5" <?= $trainingFrequency === '4-5' ? 'selected' : ''; ?>>4–5 times/week</option>
+              <option value="4-5" <?= $trainingFrequency === '4-5' ? 'selected' : ''; ?>>4â€“5 times/week</option>
               <option value="6+"  <?= $trainingFrequency === '6+'  ? 'selected' : ''; ?>>6+ times/week</option>
             </select>
           </div>
@@ -699,9 +699,9 @@ if ($isPost && !empty($profileErrors)) {
         </div>
       </article>
 
-      <!-- BOTÕES -->
+      <!-- BOTÃ•ES -->
       <div class="profile-form-actions">
-        <a href="/dashboards/client_profile.php" class="btn-secondary">Back to profile</a>
+        <a href="/dashboards/user/client_profile.php" class="btn-secondary">Back to profile</a>
         <button type="submit" class="btn-primary">Save profile</button>
       </div>
 
@@ -716,9 +716,9 @@ if ($isPost && !empty($profileErrors)) {
     <div class="footer-cta-inner">
       <p class="footer-cta-eyebrow">Online Personal Training</p>
       <h2 class="footer-cta-title">
-        Progress is built in small, consistent moments—show up for yourself today.
+        Progress is built in small, consistent momentsâ€”show up for yourself today.
       </h2>
-      <a href="/dashboards/reset_password.php" class="footer-cta-button">Reset Password</a>
+      <a href="/dashboards/shared/reset_password.php" class="footer-cta-button">Reset Password</a>
     </div>
   </div>
 
@@ -738,12 +738,12 @@ if ($isPost && !empty($profileErrors)) {
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -761,7 +761,7 @@ if ($isPost && !empty($profileErrors)) {
 
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -774,7 +774,7 @@ if ($isPost && !empty($profileErrors)) {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -796,7 +796,7 @@ if ($isPost && !empty($profileErrors)) {
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -815,3 +815,4 @@ if ($isPost && !empty($profileErrors)) {
 
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // dashboard_nutrition.php
 declare(strict_types=1);
 
@@ -14,7 +14,7 @@ $pdo = getPDO();
 
 $currentUserId = (int)($_SESSION['user_id'] ?? 0);
 
-// Reconfere specialty para segurança (ajuste o valor para o que você usa no BD)
+// Reconfere specialty para seguranÃ§a (ajuste o valor para o que vocÃª usa no BD)
 $stmt = $pdo->prepare("SELECT specialty FROM users WHERE id = ? LIMIT 1");
 $stmt->execute([$currentUserId]);
 $specialty = (string)$stmt->fetchColumn();
@@ -27,7 +27,7 @@ if ($specialty !== 'nutritionist') { // <-- se no BD for outro valor, troque aqu
 $coachName = (string)($_SESSION['user_name'] ?? 'Coach');
 
 // ===============================
-// VALORES PADRÃO DO DASHBOARD NUTRIÇÃO (MVP)
+// VALORES PADRÃƒO DO DASHBOARD NUTRIÃ‡ÃƒO (MVP)
 // ===============================
 
 $welcome = false;
@@ -37,21 +37,21 @@ $activeClientsCount        = 0;
 $mealPlansToUpdateCount    = 0;
 $unreadMessagesCount       = 0;
 
-// Card "Today / priorities" (nutrição)
+// Card "Today / priorities" (nutriÃ§Ã£o)
 $todayMealPlansToUpdate    = 0;
 $todayFoodLogsToReview     = 0;
 $todayMessagesToReply      = 0;
 
 // Listas
 $clientsDueMealPlans       = []; // clientes com plano alimentar vencendo/vencido
-$recentClients             = []; // últimos clientes
-$recentMessages            = []; // últimas mensagens
+$recentClients             = []; // Ãºltimos clientes
+$recentMessages            = []; // Ãºltimas mensagens
 
-// Check-ins / revisões de nutrição
+// Check-ins / revisÃµes de nutriÃ§Ã£o
 $pendingNutritionCheckinsCount = 0;
 
-// Avatar (se existir em sessão; caso contrário, fallback)
-$avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
+// Avatar (se existir em sessÃ£o; caso contrÃ¡rio, fallback)
+$avatarUrl = (string)($_SESSION['avatar_url'] ?? 'assets/images/default-avatar.png');
 
 ?>
 <!DOCTYPE html>
@@ -119,7 +119,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
   <header id="rb-static-header" class="rbf1-header">
     <div class="rbf1-topbar">
       <a href="/" class="rbf1-logo">
-        <img src="../assets/images/logo.svg" alt="RB Personal Trainer Logo">
+        <img src="assets/images/logo.svg" alt="RB Personal Trainer Logo">
       </a>
 
       <nav class="rbf1-nav" id="rbf1-nav">
@@ -132,7 +132,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
           <li><a href="nutrition_clients.php">Clients</a></li>
           <li><a href="nutrition_messages.php">Messages</a></li>
 
-          <!-- Logout só no mobile -->
+          <!-- Logout sÃ³ no mobile -->
           <li class="mobile-only">
             <a href="../login.php" class="rb-mobile-logout">Logout</a>
           </li>
@@ -145,12 +145,12 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
       </div>
 
       <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-        ☰
+        â˜°
       </button>
     </div>
   </header>
 
-  <!-- REUTILIZANDO O MESMO CSS (.coach-*) PARA O DASHBOARD DE NUTRIÇÃO -->
+  <!-- REUTILIZANDO O MESMO CSS (.coach-*) PARA O DASHBOARD DE NUTRIÃ‡ÃƒO -->
   <main class="coach-dashboard">
     <div class="coach-shell">
 
@@ -171,7 +171,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
             <p class="coach-eyebrow">Nutrition Dashboard</p>
             <h1 class="coach-title">Hi, <?= htmlspecialchars($coachName, ENT_QUOTES, 'UTF-8'); ?>.</h1>
             <p class="coach-subtitle">
-              Manage your clients’ meal plans, macros, food logs and nutrition check-ins in one place.
+              Manage your clientsâ€™ meal plans, macros, food logs and nutrition check-ins in one place.
             </p>
           </div>
 
@@ -200,7 +200,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
               <p class="coach-panel-eyebrow">Today</p>
               <h2 class="coach-panel-title">Your priorities for today</h2>
             </div>
-            <a href="nutrition_schedule.php" class="coach-panel-link">Open full schedule →</a>
+            <a href="nutrition_schedule.php" class="coach-panel-link">Open full schedule â†’</a>
           </header>
 
           <div class="coach-panel-body coach-panel-body--split">
@@ -208,8 +208,8 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
             <div>
               <p class="coach-panel-label">Overview</p>
               <p class="coach-panel-main">
-                <?= (int)$todayMealPlansToUpdate; ?> meal plans to update •
-                <?= (int)$todayFoodLogsToReview; ?> food logs to review •
+                <?= (int)$todayMealPlansToUpdate; ?> meal plans to update â€¢
+                <?= (int)$todayFoodLogsToReview; ?> food logs to review â€¢
                 <?= (int)$todayMessagesToReply; ?> messages to reply
               </p>
             </div>
@@ -239,7 +239,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
               <p class="coach-panel-eyebrow">Meal plans</p>
               <h2 class="coach-panel-title">Clients needing a new plan</h2>
             </div>
-            <a href="nutrition_clients.php?filter=due-mealplans" class="coach-panel-link">View all →</a>
+            <a href="nutrition_clients.php?filter=due-mealplans" class="coach-panel-link">View all â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -254,12 +254,12 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
                     <div>
                       <p class="coach-list-title"><?= htmlspecialchars((string)$client['name'], ENT_QUOTES, 'UTF-8'); ?></p>
                       <p class="coach-list-meta">
-                        Plan type: <?= htmlspecialchars((string)$client['plan_type'], ENT_QUOTES, 'UTF-8'); ?> •
+                        Plan type: <?= htmlspecialchars((string)$client['plan_type'], ENT_QUOTES, 'UTF-8'); ?> â€¢
                         expired <?= htmlspecialchars((string)$client['days_overdue'], ENT_QUOTES, 'UTF-8'); ?> days ago
                       </p>
                     </div>
                     <a href="nutrition_mealplan_edit.php?client_id=<?= (int)$client['id']; ?>" class="coach-panel-link subtle">
-                      Build / update meal plan →
+                      Build / update meal plan â†’
                     </a>
                   </li>
                 <?php endforeach; ?>
@@ -275,7 +275,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
               <p class="coach-panel-eyebrow">Clients</p>
               <h2 class="coach-panel-title">Your clients</h2>
             </div>
-            <a href="nutrition_clients.php" class="coach-panel-link">Open client list →</a>
+            <a href="nutrition_clients.php" class="coach-panel-link">Open client list â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -291,13 +291,13 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
                       <p class="coach-list-title"><?= htmlspecialchars((string)$client['name'], ENT_QUOTES, 'UTF-8'); ?></p>
                       <p class="coach-list-meta">
                         Last food log:
-                        <?= htmlspecialchars((string)($client['last_foodlog'] ?? '—'), ENT_QUOTES, 'UTF-8'); ?> •
+                        <?= htmlspecialchars((string)($client['last_foodlog'] ?? 'â€”'), ENT_QUOTES, 'UTF-8'); ?> â€¢
                         Last nutrition check-in:
-                        <?= htmlspecialchars((string)($client['last_nutrition_checkin'] ?? '—'), ENT_QUOTES, 'UTF-8'); ?>
+                        <?= htmlspecialchars((string)($client['last_nutrition_checkin'] ?? 'â€”'), ENT_QUOTES, 'UTF-8'); ?>
                       </p>
                     </div>
                     <a href="nutrition_client_profile.php?id=<?= (int)$client['id']; ?>" class="coach-panel-link subtle">
-                      Open profile →
+                      Open profile â†’
                     </a>
                   </li>
                 <?php endforeach; ?>
@@ -306,14 +306,14 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
           </div>
         </article>
 
-        <!-- PAINEL 4: MENSAGENS & CHECK-INS DE NUTRIÇÃO -->
+        <!-- PAINEL 4: MENSAGENS & CHECK-INS DE NUTRIÃ‡ÃƒO -->
         <article class="coach-panel">
           <header class="coach-panel-header">
             <div>
               <p class="coach-panel-eyebrow">Communication</p>
               <h2 class="coach-panel-title">Messages & nutrition check-ins</h2>
             </div>
-            <a href="nutrition_messages.php" class="coach-panel-link">Open inbox →</a>
+            <a href="nutrition_messages.php" class="coach-panel-link">Open inbox â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -330,12 +330,12 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
                         <?= htmlspecialchars((string)$message['client_name'], ENT_QUOTES, 'UTF-8'); ?>
                       </p>
                       <p class="coach-list-meta">
-                        “<?= htmlspecialchars((string)$message['preview'], ENT_QUOTES, 'UTF-8'); ?>”
-                        • <?= htmlspecialchars((string)$message['time_ago'], ENT_QUOTES, 'UTF-8'); ?>
+                        â€œ<?= htmlspecialchars((string)$message['preview'], ENT_QUOTES, 'UTF-8'); ?>â€
+                        â€¢ <?= htmlspecialchars((string)$message['time_ago'], ENT_QUOTES, 'UTF-8'); ?>
                       </p>
                     </div>
                     <a href="nutrition_messages.php?client_id=<?= (int)$message['client_id']; ?>" class="coach-panel-link subtle">
-                      Reply →
+                      Reply â†’
                     </a>
                   </li>
                 <?php endforeach; ?>
@@ -358,7 +358,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
               </div>
 
               <a href="nutrition_checkins.php" class="coach-panel-link subtle">
-                Review nutrition check-ins →
+                Review nutrition check-ins â†’
               </a>
             </div>
           </div>
@@ -384,7 +384,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
     <div class="footer-main">
       <div class="footer-col footer-brand">
         <a href="/" class="footer-logo">
-          <img src="../assets/images/logo.svg" alt="RB Personal Trainer Logo">
+          <img src="assets/images/logo.svg" alt="RB Personal Trainer Logo">
         </a>
         <p class="footer-text">
           RB Personal Trainer offers complete online coaching with customized
@@ -405,7 +405,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
           <li><a href="nutrition_clients.php">Clients</a></li>
           <li><a href="nutrition_messages.php">Messages</a></li>
 
-          <!-- Logout só no mobile -->
+          <!-- Logout sÃ³ no mobile -->
           <li class="mobile-only">
             <a href="../login.php" class="rb-mobile-logout">Logout</a>
           </li>
@@ -426,7 +426,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
 
         <div class="footer-contact-block">
           <p class="footer-text footer-contact-text">
-            Prefer a direct line to your coach? Reach out and let’s design your
+            Prefer a direct line to your coach? Reach out and letâ€™s design your
             training strategy together.
           </p>
 
@@ -439,19 +439,19 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
             </li>
             <li>
               <span class="footer-contact-label">Location:</span>
-              Boston, MA · Online clients across the US
+              Boston, MA Â· Online clients across the US
             </li>
             <li class="footer-social-row">
               <span class="footer-contact-label">Social:</span>
               <div class="footer-social-icons">
                 <a class="social-icon" href="https://www.instagram.com/rbpersonaltrainer" target="_blank" rel="noopener">
-                  <img src="../assets/images/instagram.png" alt="Instagram Logo">
+                  <img src="assets/images/instagram.png" alt="Instagram Logo">
                 </a>
                 <a class="social-icon" href="https://www.facebook.com/rbpersonaltrainer" target="_blank" rel="noopener">
-                  <img src="../assets/images/facebook.png" alt="Facebook Logo">
+                  <img src="assets/images/facebook.png" alt="Facebook Logo">
                 </a>
                 <a class="social-icon" href="https://www.linkedin.com" target="_blank" rel="noopener">
-                  <img src="../assets/images/linkedin.png" alt="LinkedIn Logo">
+                  <img src="assets/images/linkedin.png" alt="LinkedIn Logo">
                 </a>
               </div>
             </li>
@@ -461,7 +461,7 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
     </div>
 
     <div class="footer-bottom">
-      <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+      <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
     </div>
   </footer>
 
@@ -481,3 +481,5 @@ $avatarUrl = (string)($_SESSION['avatar_url'] ?? 'images/default-avatar.png');
 
 </body>
 </html>
+
+

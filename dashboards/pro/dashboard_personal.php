@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // dashboards/dashboard_personal.php
 declare(strict_types=1);
 
@@ -53,7 +53,7 @@ function safe_rows(PDO $pdo, string $sql, array $params = [], int $fetchMode = P
 }
 
 // ===============================
-// DADOS DO USUÁRIO (com fallback)
+// DADOS DO USUÃRIO (com fallback)
 // ===============================
 $specialty   = null;
 $currentUser = [];
@@ -73,7 +73,7 @@ try {
     $stmt->execute([$current_user_id]);
     $currentUser = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 } catch (Throwable $e) {
-    // fallback: pega só o nome
+    // fallback: pega sÃ³ o nome
     try {
         $stmt = $pdo->prepare("SELECT name FROM users WHERE id = ? LIMIT 1");
         $stmt->execute([$current_user_id]);
@@ -83,8 +83,8 @@ try {
     }
 }
 
-// Se specialty existir e não for personal_trainer, bloqueia.
-// Se specialty NÃO existir (null), deixa passar por enquanto pra não travar ambiente.
+// Se specialty existir e nÃ£o for personal_trainer, bloqueia.
+// Se specialty NÃƒO existir (null), deixa passar por enquanto pra nÃ£o travar ambiente.
 if ($specialty !== null && (string)$specialty !== 'personal_trainer') {
     header('Location: /login.php');
     exit;
@@ -92,7 +92,7 @@ if ($specialty !== null && (string)$specialty !== 'personal_trainer') {
 
 $coachNameRaw = (string)($currentUser['name'] ?? ($_SESSION['user_name'] ?? 'Coach'));
 
-// padrão de avatar no teu assets
+// padrÃ£o de avatar no teu assets
 $avatarUrlRaw = (string)($currentUser['avatar_url'] ?? '/assets/images/default-avatar.png');
 
 // ===============================
@@ -153,7 +153,7 @@ $unreadMessagesCount = safe_scalar(
 
 // ------------------------------------------------------
 // 3) PLANS TO UPDATE
-//   Como você ainda não implementou regra 100%,
+//   Como vocÃª ainda nÃ£o implementou regra 100%,
 //   eu busco 2 jeitos (com fallback):
 //   A) workout_plans com end_date < hoje (para clientes do coach)
 //   B) workout_plans com updated_at antigo (>30 dias)
@@ -175,7 +175,7 @@ if (!empty($clientIds)) {
         0
     );
 
-    // B) se A deu 0 e existir updated_at (ou created_at), tenta regra de “antigo”
+    // B) se A deu 0 e existir updated_at (ou created_at), tenta regra de â€œantigoâ€
     if ($plansToUpdateCount === 0) {
         $plansToUpdateCount = safe_scalar(
             $pdo,
@@ -271,8 +271,8 @@ $todayMessagesToReply = $unreadMessagesCount;
 // ------------------------------------------------------
 // 5) LISTAS
 //   A) clientsDuePlans (usa workout_plans end_date vencido)
-//   B) recentClients (últimos clientes linkados)
-//   C) recentMessages (últimas conversas / inbox)
+//   B) recentClients (Ãºltimos clientes linkados)
+//   C) recentMessages (Ãºltimas conversas / inbox)
 // ------------------------------------------------------
 $clientsDuePlans = [];
 if (!empty($clientIds)) {
@@ -335,10 +335,10 @@ if (!empty($clientIds)) {
         [$current_user_id]
     );
 
-    // Normaliza para string curta no layout (o HTML usa "—")
+    // Normaliza para string curta no layout (o HTML usa "â€”")
     foreach ($recentClients as &$c) {
-        $c['last_workout'] = !empty($c['last_workout']) ? date('m/d/Y', strtotime((string)$c['last_workout'])) : '—';
-        $c['last_checkin'] = !empty($c['last_checkin']) ? date('m/d/Y', strtotime((string)$c['last_checkin'])) : '—';
+        $c['last_workout'] = !empty($c['last_workout']) ? date('m/d/Y', strtotime((string)$c['last_workout'])) : 'â€”';
+        $c['last_checkin'] = !empty($c['last_checkin']) ? date('m/d/Y', strtotime((string)$c['last_checkin'])) : 'â€”';
     }
     unset($c);
 }
@@ -411,7 +411,7 @@ if (!empty($clientIds)) {
         0
     );
 
-    // Clients without updates (últimos 7 dias sem progress no client_goal_progress)
+    // Clients without updates (Ãºltimos 7 dias sem progress no client_goal_progress)
     $clientsWithoutUpdates = safe_scalar(
         $pdo,
         "
@@ -609,7 +609,7 @@ if (!empty($clientIds)) {
   </script>
 
   <style>
-  /* ===== Portfolio thumbs (não deforma card) ===== */
+  /* ===== Portfolio thumbs (nÃ£o deforma card) ===== */
   .rb-portfolio-grid{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
@@ -639,7 +639,7 @@ if (!empty($clientIds)) {
     width:100%;
     height:100%;
     display:block;
-    object-fit:cover;          /* NÃO estica */
+    object-fit:cover;          /* NÃƒO estica */
     object-position:center;    /* centraliza */
     transform:translateZ(0);
     transition:transform .18s ease, filter .18s ease;
@@ -722,12 +722,12 @@ if (!empty($clientIds)) {
 
       <nav class="rbf1-nav" id="rbf1-nav">
         <ul>
-          <li><a href="/dashboards/dashboard_personal.php" class="rbf1-link rbf1-link-active">Dashboard</a></li>
-          <li><a href="/dashboards/personal_profile.php">Profile</a></li>
-          <li><a href="/dashboards/trainer_workouts.php">Workouts</a></li>
-          <li><a href="/dashboards/trainer_checkins.php">Check-ins</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
-          <li><a href="/dashboards/trainer_clients.php">Clients</a></li>
+          <li><a href="/dashboards/pro/dashboard_personal.php" class="rbf1-link rbf1-link-active">Dashboard</a></li>
+          <li><a href="/dashboards/pro/personal_profile.php">Profile</a></li>
+          <li><a href="/dashboards/pro/trainer_workouts.php">Workouts</a></li>
+          <li><a href="/dashboards/pro/trainer_checkins.php">Check-ins</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+          <li><a href="/dashboards/pro/trainer_clients.php">Clients</a></li>
 
           <li class="mobile-only">
             <a href="/login.php" class="rb-mobile-logout">Logout</a>
@@ -740,7 +740,7 @@ if (!empty($clientIds)) {
       </div>
 
       <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-        ☰
+        â˜°
       </button>
     </div>
   </header>
@@ -789,7 +789,7 @@ if (!empty($clientIds)) {
               <p class="coach-panel-eyebrow">Today</p>
               <h2 class="coach-panel-title">Your priorities for today</h2>
             </div>
-            <a href="/dashboards/trainer_schedule.php" class="coach-panel-link">Open full schedule →</a>
+            <a href="/dashboards/pro/trainer_schedule.php" class="coach-panel-link">Open full schedule â†’</a>
           </header>
 
           <div class="coach-panel-body coach-panel-body--split">
@@ -797,8 +797,8 @@ if (!empty($clientIds)) {
             <div>
               <p class="coach-panel-label">Overview</p>
               <p class="coach-panel-main">
-                <?= (int)$todayWorkoutsCount; ?> workouts •
-                <?= (int)$todayCheckinsToReview; ?> check-ins to review •
+                <?= (int)$todayWorkoutsCount; ?> workouts â€¢
+                <?= (int)$todayCheckinsToReview; ?> check-ins to review â€¢
                 <?= (int)$todayMessagesToReply; ?> messages to reply
               </p>
             </div>
@@ -827,7 +827,7 @@ if (!empty($clientIds)) {
               <p class="coach-panel-eyebrow">Plans</p>
               <h2 class="coach-panel-title">Clients needing a new plan</h2>
             </div>
-            <a href="/dashboards/trainer_clients.php?filter=due-plans" class="coach-panel-link">View all →</a>
+            <a href="/dashboards/pro/trainer_clients.php?filter=due-plans" class="coach-panel-link">View all â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -842,12 +842,12 @@ if (!empty($clientIds)) {
                     <div>
                       <p class="coach-list-title"><?= h((string)$client['name']); ?></p>
                       <p class="coach-list-meta">
-                        <?= h((string)$client['plan_type']); ?> plan •
+                        <?= h((string)$client['plan_type']); ?> plan â€¢
                         expired <?= h((string)$client['days_overdue']); ?> days ago
                       </p>
                     </div>
-                    <a href="/dashboards/trainer_workout_edit.php?client_id=<?= (int)$client['id']; ?>" class="coach-panel-link subtle">
-                      Build / update plan →
+                    <a href="/dashboards/pro/trainer_workout_edit.php?client_id=<?= (int)$client['id']; ?>" class="coach-panel-link subtle">
+                      Build / update plan â†’
                     </a>
                   </li>
                 <?php endforeach; ?>
@@ -862,7 +862,7 @@ if (!empty($clientIds)) {
               <p class="coach-panel-eyebrow">Clients</p>
               <h2 class="coach-panel-title">Your clients</h2>
             </div>
-            <a href="/dashboards/trainer_clients.php" class="coach-panel-link">Open client list →</a>
+            <a href="/dashboards/pro/trainer_clients.php" class="coach-panel-link">Open client list â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -878,13 +878,13 @@ if (!empty($clientIds)) {
                       <p class="coach-list-title"><?= h((string)$client['name']); ?></p>
                       <p class="coach-list-meta">
                         Last workout:
-                        <?= h((string)($client['last_workout'] ?? '—')); ?> •
+                        <?= h((string)($client['last_workout'] ?? 'â€”')); ?> â€¢
                         Last check-in:
-                        <?= h((string)($client['last_checkin'] ?? '—')); ?>
+                        <?= h((string)($client['last_checkin'] ?? 'â€”')); ?>
                       </p>
                     </div>
-                    <a href="/dashboards/trainer_client_profile.php?id=<?= (int)$client['id']; ?>" class="coach-panel-link subtle">
-                      Open profile →
+                    <a href="/dashboards/pro/trainer_client_profile.php?id=<?= (int)$client['id']; ?>" class="coach-panel-link subtle">
+                      Open profile â†’
                     </a>
                   </li>
                 <?php endforeach; ?>
@@ -899,7 +899,7 @@ if (!empty($clientIds)) {
               <p class="coach-panel-eyebrow">Communication</p>
               <h2 class="coach-panel-title">Messages & check-ins</h2>
             </div>
-            <a href="/dashboards/messages.php" class="coach-panel-link">Open inbox →</a>
+            <a href="/dashboards/shared/messages.php" class="coach-panel-link">Open inbox â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -916,12 +916,12 @@ if (!empty($clientIds)) {
                         <?= h((string)($message['client_name'] ?? 'Client')); ?>
                       </p>
                       <p class="coach-list-meta">
-                        “<?= h((string)($message['preview'] ?? '')); ?>”
-                        • <?= h((string)($message['time_ago'] ?? '')); ?>
+                        â€œ<?= h((string)($message['preview'] ?? '')); ?>â€
+                        â€¢ <?= h((string)($message['time_ago'] ?? '')); ?>
                       </p>
                     </div>
-                    <a href="/dashboards/messages.php" class="coach-panel-link subtle">
-                      Reply →
+                    <a href="/dashboards/shared/messages.php" class="coach-panel-link subtle">
+                      Reply â†’
                     </a>
                   </li>
                 <?php endforeach; ?>
@@ -943,8 +943,8 @@ if (!empty($clientIds)) {
                 <?php endif; ?>
               </div>
 
-              <a href="/dashboards/trainer_checkins.php" class="coach-panel-link subtle">
-                Review check-ins →
+              <a href="/dashboards/pro/trainer_checkins.php" class="coach-panel-link subtle">
+                Review check-ins â†’
               </a>
             </div>
           </div>
@@ -956,7 +956,7 @@ if (!empty($clientIds)) {
               <p class="coach-panel-eyebrow">Client goals</p>
               <h2 class="coach-panel-title">Summary of client goals</h2>
             </div>
-            <a href="/dashboards/trainer_goals.php" class="coach-panel-link">Open goals →</a>
+            <a href="/dashboards/pro/trainer_goals.php" class="coach-panel-link">Open goals â†’</a>
           </header>
 
           <div class="coach-panel-body">
@@ -1006,12 +1006,12 @@ if (!empty($clientIds)) {
       <div class="footer-col footer-nav">
         <h3 class="footer-heading">Navigate</h3>
         <ul class="footer-links">
-          <li><a href="/dashboards/dashboard_personal.php">Dashboard</a></li>
-          <li><a href="/dashboards/personal_profile.php">Profile</a></li>
-          <li><a href="/dashboards/trainer_clients.php">Clients</a></li>
-          <li><a href="/dashboards/trainer_workouts.php">Workouts</a></li>
-          <li><a href="/dashboards/trainer_checkins.php">Check-ins</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
+          <li><a href="/dashboards/pro/dashboard_personal.php">Dashboard</a></li>
+          <li><a href="/dashboards/pro/personal_profile.php">Profile</a></li>
+          <li><a href="/dashboards/pro/trainer_clients.php">Clients</a></li>
+          <li><a href="/dashboards/pro/trainer_workouts.php">Workouts</a></li>
+          <li><a href="/dashboards/pro/trainer_checkins.php">Check-ins</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
         </ul>
       </div>
 
@@ -1029,7 +1029,7 @@ if (!empty($clientIds)) {
 
         <div class="footer-contact-block">
           <p class="footer-text footer-contact-text">
-            Prefer a direct line to your coach? Reach out and let’s design your
+            Prefer a direct line to your coach? Reach out and letâ€™s design your
             training strategy together.
           </p>
 
@@ -1042,7 +1042,7 @@ if (!empty($clientIds)) {
             </li>
             <li>
               <span class="footer-contact-label">Location:</span>
-              Boston, MA · Online clients across the US
+              Boston, MA Â· Online clients across the US
             </li>
             <li class="footer-social-row">
               <span class="footer-contact-label">Social:</span>
@@ -1065,15 +1065,15 @@ if (!empty($clientIds)) {
 
     <div class="footer-bottom">
       <p class="footer-bottom-text">
-        © 2025 RB Personal Trainer. All rights reserved.
+        Â© 2025 RB Personal Trainer. All rights reserved.
       </p>
     </div>
   </footer>
 
-  <!-- LIGHTBOX HTML (pronto se você usar thumbs em qualquer card) -->
+  <!-- LIGHTBOX HTML (pronto se vocÃª usar thumbs em qualquer card) -->
   <div id="rbLightbox" class="rb-lightbox" aria-hidden="true">
     <div class="rb-lightbox-inner" role="dialog" aria-modal="true">
-      <button type="button" class="rb-lightbox-close" id="rbLightboxClose" aria-label="Close">✕</button>
+      <button type="button" class="rb-lightbox-close" id="rbLightboxClose" aria-label="Close">âœ•</button>
       <img id="rbLightboxImg" class="rb-lightbox-img" src="" alt="Photo preview">
     </div>
   </div>
@@ -1091,7 +1091,7 @@ if (!empty($clientIds)) {
         });
       }
 
-      // ===== Lightbox (se você tiver botões com data-rb-lightbox) =====
+      // ===== Lightbox (se vocÃª tiver botÃµes com data-rb-lightbox) =====
       const box = document.getElementById('rbLightbox');
       const img = document.getElementById('rbLightboxImg');
       const closeBtn = document.getElementById('rbLightboxClose');
@@ -1135,3 +1135,4 @@ if (!empty($clientIds)) {
 
 </body>
 </html>
+

@@ -1,20 +1,20 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 /**
  * core/auth.php
- * Centraliza funções de autenticação / autorização
+ * Centraliza funÃ§Ãµes de autenticaÃ§Ã£o / autorizaÃ§Ã£o
  *
- * ✅ NÃO inicia sessão aqui (bootstrap já inicia)
- * ✅ NÃO cria $pdo aqui (cada página pega $pdo = getPDO() quando precisar)
- * ✅ Redirects sempre absolutos a partir da raiz (evita path quebrado)
- * ✅ Protege contra open redirect (não aceita URL externa)
+ * âœ… NÃƒO inicia sessÃ£o aqui (bootstrap jÃ¡ inicia)
+ * âœ… NÃƒO cria $pdo aqui (cada pÃ¡gina pega $pdo = getPDO() quando precisar)
+ * âœ… Redirects sempre absolutos a partir da raiz (evita path quebrado)
+ * âœ… Protege contra open redirect (nÃ£o aceita URL externa)
  */
 
 defined('APP_BOOTSTRAPPED') or exit('No direct access');
 
 /**
  * Redirect helper
- * - Só aceita caminhos internos (começando com "/")
+ * - SÃ³ aceita caminhos internos (comeÃ§ando com "/")
  * - Se vier algo suspeito, cai no login
  */
 function redirect(string $path): void
@@ -75,15 +75,16 @@ function go_to_dashboard(): void
 
     switch ($role) {
         case 'admin':
-            redirect('/dashboards/dashboard_admin.php');
+            redirect('/dashboards/admin/dashboard_admin.php');
 
         case 'pro':
         case 'trainer':
-            redirect('/dashboards/dashboard_pro.php');
+            redirect('/dashboards/pro/dashboard_pro.php');
 
         case 'user':
         case 'client':
         default:
-            redirect('/dashboards/dashboard_client.php');
+            redirect('/dashboards/user/dashboard_client.php');
     }
 }
+

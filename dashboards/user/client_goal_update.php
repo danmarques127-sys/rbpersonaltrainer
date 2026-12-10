@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 // ======================================
@@ -35,7 +35,7 @@ try {
 }
 
 // ======================================
-// CSRF token (gerar 1 vez por sessão)
+// CSRF token (gerar 1 vez por sessÃ£o)
 // ======================================
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -111,11 +111,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     // CSRF check
     $csrf = (string)($_POST['csrf_token'] ?? '');
     if (!hash_equals((string)$_SESSION['csrf_token'], $csrf)) {
-        redirect('/dashboards/client_goals.php?error=csrf');
+        redirect('/dashboards/user/client_goals.php?error=csrf');
     }
 
     // -------------------------------
-    // Validações (allowlists + tipos)
+    // ValidaÃ§Ãµes (allowlists + tipos)
     // -------------------------------
     $goalIdRaw = (string)($_POST['goal_id'] ?? '');
     $goalId = null;
@@ -123,7 +123,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if ($goalIdRaw !== '') {
         $goalId = filter_var($goalIdRaw, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
         if (!$goalId) {
-            redirect('/dashboards/client_goals.php?error=invalid_goal');
+            redirect('/dashboards/user/client_goals.php?error=invalid_goal');
         }
     }
 
@@ -134,7 +134,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $priority = trim((string)($_POST['priority'] ?? 'secondary'));
 
     if (!in_array($type, $allowedTypes, true)) {
-        redirect('/dashboards/client_goals.php?error=invalid_type');
+        redirect('/dashboards/user/client_goals.php?error=invalid_type');
     }
 
     if (!in_array($priority, $allowedPriorities, true)) {
@@ -145,19 +145,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $desc  = trim((string)($_POST['description'] ?? ''));
 
     if ($title === '' || mb_strlen($title) > 120) {
-        redirect('/dashboards/client_goals.php?error=invalid_title');
+        redirect('/dashboards/user/client_goals.php?error=invalid_title');
     }
 
     if (mb_strlen($desc) > 2000) {
         $desc = mb_substr($desc, 0, 2000);
     }
 
-    // números (normaliza vírgula -> ponto)
+    // nÃºmeros (normaliza vÃ­rgula -> ponto)
     $startVal = null;
     if (isset($_POST['start_value']) && $_POST['start_value'] !== '') {
         $sv = str_replace(',', '.', (string)$_POST['start_value']);
         if (!is_numeric($sv)) {
-            redirect('/dashboards/client_goals.php?error=invalid_start');
+            redirect('/dashboards/user/client_goals.php?error=invalid_start');
         }
         $startVal = (float)$sv;
     }
@@ -166,7 +166,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (isset($_POST['target_value']) && $_POST['target_value'] !== '') {
         $tv = str_replace(',', '.', (string)$_POST['target_value']);
         if (!is_numeric($tv)) {
-            redirect('/dashboards/client_goals.php?error=invalid_target');
+            redirect('/dashboards/user/client_goals.php?error=invalid_target');
         }
         $targetVal = (float)$tv;
     }
@@ -189,11 +189,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     };
 
     if (!$validDate($startDate) || !$validDate($endDate)) {
-        redirect('/dashboards/client_goals.php?error=invalid_date');
+        redirect('/dashboards/user/client_goals.php?error=invalid_date');
     }
 
     if ($startDate && $endDate && strtotime($endDate) < strtotime($startDate)) {
-        redirect('/dashboards/client_goals.php?error=end_before_start');
+        redirect('/dashboards/user/client_goals.php?error=end_before_start');
     }
 
     $visibleTrainer      = isset($_POST['visible_trainer']) ? 1 : 0;
@@ -258,7 +258,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
 
         if (empty($setParts)) {
-            redirect('/dashboards/client_goals.php?error=nothing_to_update');
+            redirect('/dashboards/user/client_goals.php?error=nothing_to_update');
         }
 
         $sql = "
@@ -277,7 +277,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $vals = [];
         $params = [];
 
-        // obrigatório: client_id + title
+        // obrigatÃ³rio: client_id + title
         $cols[] = $colClientId;
         $vals[] = ":client_id";
         $params[':client_id'] = $clientId;
@@ -354,11 +354,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $stmt->execute($params);
     }
 
-    redirect('/dashboards/client_goals.php');
+    redirect('/dashboards/user/client_goals.php');
 }
 
 // ===============================
-// CARREGA GOALS DO CLIENTE (com alias padrão)
+// CARREGA GOALS DO CLIENTE (com alias padrÃ£o)
 // ===============================
 $selectParts = [];
 $selectParts[] = "{$colGoalId} AS id";
@@ -389,7 +389,7 @@ $stmtGoals->execute([':client_id' => $clientId]);
 $allGoals = $stmtGoals->fetchAll(PDO::FETCH_ASSOC);
 
 // ===============================
-// HISTÓRICO RECENTE
+// HISTÃ“RICO RECENTE
 // ===============================
 $sqlHistory = "
     SELECT gp.*, g.title
@@ -404,7 +404,7 @@ $stmtHistory->execute([':client_id' => $clientId]);
 $recentHistory = $stmtHistory->fetchAll(PDO::FETCH_ASSOC);
 
 // ===============================
-// HISTÓRICO COMPLETO
+// HISTÃ“RICO COMPLETO
 // ===============================
 $sqlHistoryFull = "
     SELECT gp.*, g.title
@@ -452,7 +452,7 @@ if ($activeCount > 0) {
   <link rel="stylesheet" href="/assets/css/header.css">
   <link rel="stylesheet" href="/assets/css/footer.css">
 
-  <!-- CSS específico -->
+  <!-- CSS especÃ­fico -->
   <link rel="stylesheet" href="/assets/css/client_goal_update.css">
 </head>
 
@@ -466,12 +466,12 @@ if ($activeCount > 0) {
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php" class="rbf1-link rbf1-link-active">Goals</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php" class="rbf1-link rbf1-link-active">Goals</a></li>
 
         <li>
-          <a href="/dashboards/messages.php">
+          <a href="/dashboards/shared/messages.php">
             Messages
             <?php if ($unread_inbox_count > 0): ?>
               <span class="msg-nav-badge"><?= (int)$unread_inbox_count ?></span>
@@ -479,8 +479,8 @@ if ($activeCount > 0) {
           </a>
         </li>
 
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <li class="mobile-only">
@@ -493,7 +493,7 @@ if ($activeCount > 0) {
       <a href="/login.php" class="rbf1-login">Logout</a>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">â˜°</button>
   </div>
 </header>
 
@@ -667,7 +667,7 @@ if ($activeCount > 0) {
       <button type="button" class="goal-modal-close" data-close>&times;</button>
     </div>
 
-    <form class="goal-form" action="/dashboards/client_goal_update.php" method="POST">
+    <form class="goal-form" action="/dashboards/user/client_goal_update.php" method="POST">
       <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string)$_SESSION['csrf_token']); ?>">
       <input type="hidden" name="goal_id" id="goal-form-goal-id" value="">
 
@@ -676,7 +676,7 @@ if ($activeCount > 0) {
         <div class="goal-form-group">
           <label class="form-label" for="goal-type">Category</label>
           <select name="type" id="goal-type" required>
-            <option value="">Select…</option>
+            <option value="">Selectâ€¦</option>
             <option value="weight">Weight / Body composition</option>
             <option value="body_comp">Body fat / Lean mass</option>
             <option value="measure">Body measurements</option>
@@ -760,13 +760,13 @@ if ($activeCount > 0) {
       <button type="button" class="goal-modal-close" data-close>&times;</button>
     </div>
 
-    <form class="goal-form" action="/dashboards/client_goal_progress_add.php" method="POST">
+    <form class="goal-form" action="/dashboards/user/client_goal_progress_add.php" method="POST">
       <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string)$_SESSION['csrf_token']); ?>">
 
       <div class="goal-form-group goal-form-group--full">
         <label class="form-label" for="progress-goal-select">Select goal</label>
         <select name="goal_id" id="progress-goal-select" required>
-          <option value="">Choose a goal…</option>
+          <option value="">Choose a goalâ€¦</option>
           <?php foreach ($activeGoals as $g): ?>
             <option value="<?php echo (int)$g['id']; ?>">
               <?php echo htmlspecialchars((string)$g['title']); ?>
@@ -838,7 +838,7 @@ if ($activeCount > 0) {
   </div>
 
   <div class="goal-form-actions" style="justify-content:flex-end;">
-    <a href="/dashboards/goal_history.php" class="btn btn-primary" style="margin-left:auto;">View more</a>
+    <a href="/dashboards/user/goal_history.php" class="btn btn-primary" style="margin-left:auto;">View more</a>
   </div>
 </section>
 
@@ -894,12 +894,12 @@ document.querySelectorAll('[data-close]').forEach(btn => {
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -916,7 +916,7 @@ document.querySelectorAll('[data-close]').forEach(btn => {
       <h3 class="footer-heading">Contact</h3>
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your training strategy together.
+          Prefer a direct line to your coach? Reach out and letâ€™s design your training strategy together.
         </p>
         <ul class="footer-contact-list">
           <li>
@@ -925,7 +925,7 @@ document.querySelectorAll('[data-close]').forEach(btn => {
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -947,9 +947,10 @@ document.querySelectorAll('[data-close]').forEach(btn => {
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
 </body>
 </html>
+

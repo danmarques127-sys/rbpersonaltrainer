@@ -1,135 +1,200 @@
 <?php
+// /register_client.php
 declare(strict_types=1);
 
-// Página PÚBLICA (reset via email) -> NÃO exige login
 require_once __DIR__ . '/core/bootstrap.php';
 
 $pdo = getPDO();
 
-$errors   = [];
-$showForm = false;
+/**
+ * CSRF
+ */
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf_token = (string)$_SESSION['csrf_token'];
 
-// token pela URL
-$token = isset($_GET['token']) ? trim((string)$_GET['token']) : '';
+$token   = (string)($_GET['token'] ?? '');
+$error   = '';
+$success = '';
+$invite  = null;
 
-// ===============================
-// 1) GET — usuário clicou no email
-// ===============================
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+// Se for POST, também pega o token do hidden
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = (string)($_POST['token'] ?? $token);
+}
 
-    if ($token === '' || strlen($token) < 10) {
-        $errors[] = 'Invalid reset link. Please request a new one.';
+function e(string $v): string {
+    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * 1) Carrega o convite, se tiver token
+ */
+if ($token !== '') {
+    $stmt = $pdo->prepare("
+        SELECT id, email, role, coach_id, token, expires_at, used_at
+        FROM invites
+        WHERE token = :token
+          AND role = 'client'
+        LIMIT 1
+    ");
+    $stmt->execute([':token' => $token]);
+    $invite = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$invite) {
+        $error = "This invite link is invalid or does not exist.";
     } else {
-        $stmt = $pdo->prepare("
-            SELECT 
-                pr.id      AS reset_id,
-                pr.user_id AS user_id,
-                pr.expires_at,
-                pr.used_at
-            FROM password_resets pr
-            WHERE pr.token = ?
-              AND pr.used_at IS NULL
-              AND pr.expires_at > NOW()
-            LIMIT 1
-        ");
-        $stmt->execute([$token]);
-        $resetRow = $stmt->fetch(PDO::FETCH_ASSOC);
+        $now = date('Y-m-d H:i:s');
 
-        if ($resetRow) {
-            $showForm = true;
-        } else {
-            $errors[] = 'This reset link has expired. Please request a new one.';
+        if (!empty($invite['expires_at']) && (string)$invite['expires_at'] < $now) {
+            $error = "This invite link has expired. Please ask your coach for a new link.";
+        } elseif (!empty($invite['used_at'])) {
+            $error = "This invite link has already been used. Please login or ask your coach for a new invite.";
         }
     }
 }
 
-// ===============================
-// 2) POST — envio da nova senha
-// ===============================
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-
-    $token = trim((string)($_POST['token'] ?? ($_GET['token'] ?? '')));
-
-    $newPassword     = trim((string)($_POST['new_password'] ?? ''));
-    $confirmPassword = trim((string)($_POST['confirm_password'] ?? ''));
-
-    // validações
-    if ($newPassword === '' || $confirmPassword === '') {
-        $errors[] = 'Please fill in all password fields.';
-    } elseif (strlen($newPassword) < 8) {
-        $errors[] = 'New password must be at least 8 characters long.';
-    } elseif ($newPassword !== $confirmPassword) {
-        $errors[] = 'New password and confirmation do not match.';
+/**
+ * 2) Processa o cadastro
+ */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // CSRF validate
+    $posted_csrf = (string)($_POST['csrf_token'] ?? '');
+    if ($posted_csrf === '' || !hash_equals($csrf_token, $posted_csrf)) {
+        $error = "Security validation failed. Please refresh the page and try again.";
     }
 
-    if ($token === '' || strlen($token) < 10) {
-        $errors[] = 'Invalid reset link. Please request a new one.';
+    $name         = trim((string)($_POST['name'] ?? ''));
+    $username     = trim((string)($_POST['username'] ?? ''));
+    $email        = trim((string)($_POST['email'] ?? ''));
+    $phone        = trim((string)($_POST['phone'] ?? ''));
+    $birthday_raw = trim((string)($_POST['birthday'] ?? ''));
+    $password     = (string)($_POST['password'] ?? '');
+    $confirm      = (string)($_POST['password_confirm'] ?? '');
+
+    // Se veio de convite, força o email ser o do convite
+    if ($invite && !empty($invite['email'])) {
+        $email = (string)$invite['email'];
     }
 
-    if (empty($errors)) {
-
-        // revalida token
-        $stmt = $pdo->prepare("
-            SELECT 
-                pr.id      AS reset_id,
-                pr.user_id AS user_id
-            FROM password_resets pr
-            WHERE pr.token = ?
-              AND pr.used_at IS NULL
-              AND pr.expires_at > NOW()
-            LIMIT 1
-        ");
-        $stmt->execute([$token]);
-        $resetRow = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$resetRow) {
-            $errors[] = 'This reset link has expired. Please request a new one.';
-            $showForm = false;
+    // normalizar birthday (input type="date" => YYYY-MM-DD)
+    $birthday = null;
+    if ($error === '' && $birthday_raw !== '') {
+        $dt = DateTime::createFromFormat('Y-m-d', $birthday_raw);
+        if ($dt && $dt->format('Y-m-d') === $birthday_raw) {
+            $birthday = $dt->format('Y-m-d');
         } else {
-            $resetId = (int)$resetRow['reset_id'];
-            $userId  = (int)$resetRow['user_id'];
+            $error = "Please enter a valid birth date.";
+        }
+    }
 
-            $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
+    // Se o link de convite é inválido/expirado, bloqueia o cadastro por esse link
+    if ($error === '' && $token !== '' && !$invite) {
+        $error = "This invite link is not valid.";
+    }
 
-            try {
-                $pdo->beginTransaction();
+    // validações básicas
+    if ($error === '') {
+        if ($name === '' || $username === '' || $email === '' || $password === '' || $confirm === '') {
+            $error = "Please fill in all required fields.";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = "Please enter a valid email address.";
+        } elseif (mb_strlen($username) < 3) {
+            $error = "Username must have at least 3 characters.";
+        } elseif ($password !== $confirm) {
+            $error = "Passwords do not match.";
+        }
+    }
 
-                // Atualiza senha do user
-                $updUser = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
-                $updUser->execute([$newHash, $userId]);
+    if ($error === '') {
+        try {
+            // Verificar se já existe email ou username
+            $check = $pdo->prepare("
+                SELECT id
+                FROM users
+                WHERE email = ? OR username = ?
+                LIMIT 1
+            ");
+            $check->execute([$email, $username]);
 
-                // Marca token como usado
-                $updReset = $pdo->prepare("UPDATE password_resets SET used_at = NOW() WHERE id = ?");
-                $updReset->execute([$resetId]);
+            if ($check->fetch()) {
+                $error = "An account with this email or username already exists. Please login.";
+            } else {
+                // Hash da senha
+                $hash = password_hash($password, PASSWORD_DEFAULT);
 
-                $pdo->commit();
+                // Inserir na tabela users como 'user' (cliente)
+                $insert = $pdo->prepare("
+                    INSERT INTO users
+                        (name, username, email, password_hash, role, status, phone, birthday, created_at, email_verified, phone_verified)
+                    VALUES
+                        (?,    ?,        ?,     ?,            'user', 'active', ?,    ?,        NOW(),       0,             0)
+                ");
+                $insert->execute([
+                    $name,
+                    $username,
+                    $email,
+                    $hash,
+                    $phone,
+                    $birthday
+                ]);
 
-                // encerra sessão atual (se existir)
-                if (session_status() === PHP_SESSION_ACTIVE) {
-                    session_unset();
-                    session_destroy();
+                $userId = (int)$pdo->lastInsertId();
+
+                // Se veio de convite com coach_id, cria o vínculo coach ↔ client e marca convite como usado
+                if ($invite && !empty($invite['coach_id'])) {
+                    $coachId = (int)$invite['coach_id'];
+
+                    $linkStmt = $pdo->prepare("
+                        INSERT IGNORE INTO coach_clients (coach_id, client_id)
+                        VALUES (:coach_id, :client_id)
+                    ");
+                    $linkStmt->execute([
+                        ':coach_id'  => $coachId,
+                        ':client_id' => $userId,
+                    ]);
+
+                    $usedStmt = $pdo->prepare("
+                        UPDATE invites
+                        SET used_at = NOW()
+                        WHERE id = :id
+                    ");
+                    $usedStmt->execute([':id' => (int)$invite['id']]);
                 }
 
-                // volta pro login (no seu padrão)
-                redirect('/dashboards/login.php?password_reset=1');
+                // Login automático após registro
+                session_regenerate_id(true);
+                $_SESSION['user_id']   = $userId;
+                $_SESSION['user_name'] = $name;
+                $_SESSION['role']      = 'user';
 
-            } catch (Throwable $e) {
-                if ($pdo->inTransaction()) $pdo->rollBack();
-                $errors[] = 'An error occurred while updating your password. Please try again.';
-                $showForm = true;
+                // Rotação CSRF após ação sensível
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+                header("Location: /dashboards/dashboard_client.php?welcome=1");
+                exit();
             }
+        } catch (Throwable $e) {
+            $error = "Error creating account. Please try again.";
         }
-    } else {
-        $showForm = true;
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Create New Password | RB Personal Trainer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <title>Online Personal Trainer | RB Personal Trainer | RB Coaching</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO BASICS -->
+  <meta name="description" content="Online personal training and coaching with RB Team (RB Personal Trainer), a Boston-based personal trainer helping clients all over the United States transform their body, health and lifestyle with customized workout and nutrition guidance." />
+  <meta name="author" content="RB Team" />
+  <meta name="theme-color" content="#FF7A00" />
+
+  <!-- CANONICAL -->
+  <link rel="canonical" href="https://www.rbpersonaltrainer.com/" />
 
   <!-- FAVICONS -->
   <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
@@ -140,143 +205,235 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   <link rel="manifest" href="/assets/images/site.webmanifest">
   <meta name="msapplication-TileColor" content="#FF7A00">
   <meta name="msapplication-TileImage" content="/assets/images/mstile-150x150.png">
-  
-<style>
-  :root {
-    --rb-orange: #f9a826;
-    --rb-orange-dark: #d87c00;
-    --rb-bg-dark: #050506;
-    --rb-card-bg: rgba(0,0,0,0.9);
-    --rb-text: #f5f5f5;
-    --rb-muted: #9ca3af;
-    --rb-error: #f87171;
-  }
-  body {
-    background: #000;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:40px 16px;
-    min-height:100vh;
-    font-family: system-ui, sans-serif;
-    color: var(--rb-text);
-  }
-  .cp-wrapper {
-    width:100%;
-    max-width:440px;
-    background: var(--rb-card-bg);
-    padding:32px 28px;
-    border-radius:20px;
-    border:1px solid rgba(255,255,255,0.06);
-  }
-  .cp-title {
-    text-align:center;
-    font-size:20px;
-    margin-bottom:8px;
-    color: var(--rb-orange-dark);
-    font-weight:700;
-  }
-  .cp-subtitle {
-    text-align:center;
-    font-size:14px;
-    color: var(--rb-muted);
-    margin-bottom:20px;
-  }
-  .cp-errors {
-    border:1px solid var(--rb-error);
-    padding:10px 12px;
-    margin-bottom:16px;
-    border-radius:8px;
-    color:var(--rb-error);
-    background:rgba(255,0,0,0.06);
-    font-size:13px;
-  }
-  .cp-label {
-    display:block;
-    margin-bottom:6px;
-    font-size:13px;
-    color: var(--rb-orange-dark);
-  }
-  .cp-input {
-    width:100%;
-    border-radius:8px;
-    background:#000;
-    padding:10px 14px;
-    color:var(--rb-text);
-    border:1px solid var(--rb-orange-dark);
-    outline:none;
-  }
-  .cp-input:focus { box-shadow:0 0 0 1px var(--rb-orange-dark); }
-  .cp-button {
-    margin-top:14px;
-    width:100%;
-    padding:11px 18px;
-    background:none;
-    border:2px solid var(--rb-orange-dark);
-    border-radius:8px;
-    color: var(--rb-orange-dark);
-    font-weight:700;
-    font-size:15px;
-    cursor:pointer;
-    transition:0.2s;
-    text-transform:uppercase;
-  }
-  .cp-button:hover { background: rgba(216,124,0,0.08); }
-  .cp-link {
-    color: var(--rb-orange-dark);
-    text-decoration:none;
-    border-bottom:1px solid var(--rb-orange-dark);
-    padding-bottom:1px;
-  }
-  .cp-link:hover { opacity:0.8; }
-  .cp-help {
-    font-size:12px;
-    text-align:center;
-    margin-top:14px;
-    color: var(--rb-muted);
-  }
-</style>
+
+  <!-- OPEN GRAPH / FACEBOOK -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RB Personal Trainer | Online Coaching with RB Team" />
+  <meta property="og:description" content="Transform your body and your lifestyle with RB Personal Trainer. Online coaching, custom workout plans and ongoing support, based in the Boston area and serving clients across the United States." />
+  <meta property="og:url" content="https://www.rbpersonaltrainer.com/" />
+  <meta property="og:site_name" content="RB Personal Trainer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.rbpersonaltrainer.com/images/og-rb-personal-trainer.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- TWITTER CARDS -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RB Personal Trainer | Online Personal Training with RB Team" />
+  <meta name="twitter:description" content="Online coaching, customized training plans and ongoing support with RB Personal Trainer. Boston-based, serving high-end clients online across the United States." />
+  <meta name="twitter:image" content="https://www.rbpersonaltrainer.com/images/og-rb-personal-trainer.jpg" />
+  <meta name="twitter:creator" content="@rbpersonaltrainer" />
+
+  <!-- GEO / LOCAL -->
+  <meta name="geo.region" content="US-MA" />
+  <meta name="geo.placename" content="Boston" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/global.css" />
+  <link rel="stylesheet" href="/assets/css/register.css" />
+  <link rel="stylesheet" href="/assets/css/footer.css" />
+  <link rel="stylesheet" href="/assets/css/header.css" />
 </head>
 <body>
+<header id="rb-static-header" class="rbf1-header">
+  <div class="rbf1-topbar">
+    <a href="/" class="rbf1-logo">
+      <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+    </a>
 
-<div class="cp-wrapper">
-  <h1 class="cp-title">Create your new password</h1>
-  <p class="cp-subtitle">Choose a strong password to secure your account.</p>
-
-  <?php if (!empty($errors)): ?>
-    <div class="cp-errors">
+    <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <?php foreach ($errors as $err): ?>
-          <li><?php echo htmlspecialchars((string)$err); ?></li>
-        <?php endforeach; ?>
+        <li><a href="/index.php" class="rbf1-link rbf1-link-active">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/testimonials.html">Testimonials</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li class="mobile-only">
+          <a href="login.php" class="rb-mobile-logout">Login</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="rbf1-right">
+      <a href="login.php" class="rbf1-login">Login</a>
+    </div>
+
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+  </div>
+</header>
+
+<main class="register-main">
+  <div class="register-wrapper">
+    <div class="register-card">
+      <p class="register-eyebrow">Client Registration</p>
+      <h1 class="register-title">Create your client account</h1>
+      <p class="register-subtitle">
+        This page is only for clients who received an invite link from their coach.
+      </p>
+
+      <?php if ($error !== ''): ?>
+        <div class="register-message" style="display:block; color:#ff6b6b; margin-bottom:10px;">
+          <?php echo e($error); ?>
+        </div>
+      <?php endif; ?>
+
+      <form method="post" action="register_client.php<?php echo $token !== '' ? ('?token=' . rawurlencode($token)) : ''; ?>">
+        <input type="hidden" name="csrf_token" value="<?php echo e($csrf_token); ?>">
+        <input type="hidden" name="token" value="<?php echo e($token); ?>">
+
+        <label class="register-label" for="name">Full name</label>
+        <input class="register-input" type="text" id="name" name="name" required>
+
+        <label class="register-label" for="username">Username</label>
+        <input class="register-input" type="text" id="username" name="username" required>
+
+        <label class="register-label" for="email">Email</label>
+        <input
+          class="register-input"
+          type="email"
+          id="email"
+          name="email"
+          required
+          value="<?php echo e((string)($invite['email'] ?? '')); ?>"
+          <?php echo ($invite && !empty($invite['email'])) ? 'readonly' : ''; ?>
+        >
+
+        <label class="register-label" for="phone">Phone number</label>
+        <input class="register-input" type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+
+        <label class="register-label" for="birthday">Date of birth</label>
+        <input class="register-input" type="date" id="birthday" name="birthday">
+
+        <label class="register-label" for="password">Password</label>
+        <input class="register-input" type="password" id="password" name="password" required>
+
+        <label class="register-label" for="password_confirm">Confirm password</label>
+        <input class="register-input" type="password" id="password_confirm" name="password_confirm" required>
+
+        <button class="register-button" type="submit">
+          Create account
+        </button>
+
+        <p class="register-login-hint">
+          Already have an account?
+          <a href="login.php">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="footer-cta-inner">
+      <p class="footer-cta-eyebrow">Online Personal Training</p>
+      <h2 class="footer-cta-title">
+        Ready to go full throttle in your transformation?
+      </h2>
+      <a href="/contact.html" class="footer-cta-button">
+        Contact Us
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-col footer-brand">
+      <a href="/" class="footer-logo">
+        <img src="/assets/images/logo.svg" alt="RB Personal Trainer Logo">
+      </a>
+      <p class="footer-text">
+        RB Personal Trainer offers complete online coaching with customized
+        workout plans, fat-loss programs, muscle-building strategies and
+        habit coaching. Train with a certified personal trainer and get
+        real results at home, in the gym or wherever you are.
+      </p>
+    </div>
+
+    <div class="footer-col footer-nav">
+      <h3 class="footer-heading">Navigate</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/testimonials.html">Testimonials</a></li>
+        <li><a href="/contact.html">Contact</a></li>
       </ul>
     </div>
-  <?php endif; ?>
 
-  <?php if ($showForm): ?>
-    <form method="post" action="/client_change_password.php?token=<?php echo urlencode($token); ?>">
-      <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
+    <div class="footer-col footer-legal">
+      <h3 class="footer-heading">Legal</h3>
+      <ul class="footer-legal-list">
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
+        <li><a href="/cookies.html">Cookie Policy</a></li>
+      </ul>
+    </div>
 
-      <label class="cp-label" for="new_password">New password</label>
-      <input type="password" name="new_password" id="new_password" class="cp-input" required>
+    <div class="footer-col footer-contact">
+      <h3 class="footer-heading">Contact</h3>
 
-      <label class="cp-label" for="confirm_password">Confirm password</label>
-      <input type="password" name="confirm_password" id="confirm_password" class="cp-input" required>
+      <div class="footer-contact-block">
+        <p class="footer-text footer-contact-text">
+          Prefer a direct line to your coach? Reach out and let’s design your
+          training strategy together.
+        </p>
 
-      <button class="cp-button" type="submit">Set new password</button>
+        <ul class="footer-contact-list">
+          <li>
+            <span class="footer-contact-label">Email:</span>
+            <a href="mailto:rbpersonaltrainer@gmail.com" class="footer-email-link">
+              rbpersonaltrainer@gmail.com
+            </a>
+          </li>
+          <li>
+            <span class="footer-contact-label">Location:</span>
+            Boston, MA · Online clients across the US
+          </li>
+          <li class="footer-social-row">
+            <span class="footer-contact-label">Social:</span>
+            <div class="footer-social-icons">
+              <a class="social-icon" href="https://www.instagram.com/rbpersonaltrainer" target="_blank" rel="noopener">
+                <img src="/assets/images/instagram.png" alt="Instagram Logo">
+              </a>
+              <a class="social-icon" href="https://www.facebook.com/rbpersonaltrainer" target="_blank" rel="noopener">
+                <img src="/assets/images/facebook.png" alt="Facebook Logo">
+              </a>
+              <a class="social-icon" href="https://www.linkedin.com" target="_blank" rel="noopener">
+                <img src="/assets/images/linkedin.png" alt="LinkedIn Logo">
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-      <p class="cp-help">
-        Remembered your password?
-        <a href="/dashboards/login.php" class="cp-link">Back to login</a>
-      </p>
-    </form>
-  <?php else: ?>
-    <p class="cp-help">
-      This reset link is invalid or expired.
-      <br><a href="/forgot_password.php" class="cp-link">Request a new reset link</a>
+  <div class="footer-bottom">
+    <p class="footer-bottom-text">
+      © 2025 RB Personal Trainer. All rights reserved.
     </p>
-  <?php endif; ?>
-</div>
+  </div>
+</footer>
 
+<!-- JS EXTERNO GERAL DO SITE -->
+<script src="script.js"></script>
+
+<!-- JS do menu mobile -->
+<script>
+  (function () {
+    const toggle = document.getElementById('rbf1-toggle');
+    const nav = document.getElementById('rbf1-nav');
+
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        nav.classList.toggle('rbf1-open');
+      });
+    }
+  })();
+</script>
 </body>
 </html>

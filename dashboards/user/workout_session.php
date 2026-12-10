@@ -1,16 +1,16 @@
-<?php
+﻿<?php
 // workout_session.php
 declare(strict_types=1);
 
 require_once __DIR__ . '/../core/bootstrap.php';
 
 require_login();
-require_role(['user', 'pro', 'admin']); // ajuste se quiser restringir só "user"
+require_role(['user', 'pro', 'admin']); // ajuste se quiser restringir sÃ³ "user"
 $pdo = getPDO();
 
 $current_user_id = (int)($_SESSION['user_id'] ?? 0);
 
-// 1) Carrega usuário
+// 1) Carrega usuÃ¡rio
 $stmt = $pdo->prepare("
     SELECT id, name, role, avatar_url
     FROM users
@@ -29,7 +29,7 @@ if (!$current_user) {
 $current_user_name = (string)($current_user['name'] ?? '');
 $avatar_url        = (string)($current_user['avatar_url'] ?? '');
 
-// 2) CSRF (há POST neste arquivo)
+// 2) CSRF (hÃ¡ POST neste arquivo)
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -42,7 +42,7 @@ if ($session_id <= 0) {
     exit;
 }
 
-// 4) Carrega sessão + plano garantindo que pertence ao cliente
+// 4) Carrega sessÃ£o + plano garantindo que pertence ao cliente
 $sql = "
     SELECT
         ws.id,
@@ -71,7 +71,7 @@ if (!$session) {
     exit;
 }
 
-// 5) Carrega exercícios da sessão
+// 5) Carrega exercÃ­cios da sessÃ£o
 $sql = "
     SELECT
         id,
@@ -89,7 +89,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$session_id]);
 $exercises = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
 
-// 6) Presets de exercícios (descrição + vídeo)
+// 6) Presets de exercÃ­cios (descriÃ§Ã£o + vÃ­deo)
 $exercisePresets = [];
 $presetsFile = __DIR__ . '/exercise_presets.php';
 if (file_exists($presetsFile)) {
@@ -167,12 +167,12 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
     <nav class="rbf1-nav" id="rbf1-nav">
       <ul>
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php" class="rbf1-link rbf1-link-active">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
         <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
         <!-- Logout mobile (mantido) -->
@@ -186,13 +186,13 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
       <a href="/login.php" class="rbf1-login">Logout</a>
     </div>
 
-    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">â˜°</button>
   </div>
 </header>
 
 <div class="wk-container">
 
-    <!-- Cabeçalho usuário -->
+    <!-- CabeÃ§alho usuÃ¡rio -->
     <div class="wk-user-header">
         <img src="<?php echo e($avatar_src); ?>" alt="<?php echo e($avatar_alt); ?>">
         <div class="wk-user-info">
@@ -201,7 +201,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         </div>
     </div>
 
-    <!-- Cabeçalho sessão -->
+    <!-- CabeÃ§alho sessÃ£o -->
     <div class="wk-session-header">
         <div>
             <div class="wk-plan-detail-title">
@@ -221,7 +221,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         <div class="wk-plan-detail-actions">
             <a href="workout_plan_detail.php?plan_id=<?php echo (int)$plan_id; ?>"
                class="wk-btn-secondary">
-                ← Back to plan
+                â† Back to plan
             </a>
         </div>
     </div>
@@ -232,10 +232,10 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         </div>
     <?php endif; ?>
 
-    <!-- Lista de exercícios -->
+    <!-- Lista de exercÃ­cios -->
     <div class="wk-exercise-list">
         <?php if (empty($exercises)): ?>
-            <p class="wk-empty">Your coach hasn’t added exercises to this session yet.</p>
+            <p class="wk-empty">Your coach hasnâ€™t added exercises to this session yet.</p>
         <?php else: ?>
             <?php foreach ($exercises as $ex): ?>
                 <?php
@@ -262,7 +262,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
                         $metaParts[] = 'Rest ' . (int)$ex['rest_seconds'] . 's';
                     }
 
-                    $metaText = implode(' · ', $metaParts);
+                    $metaText = implode(' Â· ', $metaParts);
                 ?>
                 <div class="wk-exercise-row">
                     <div class="wk-exercise-main">
@@ -298,13 +298,13 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
             </div>
 
             <div class="wk-field">
-                <label for="difficulty" class="wk-label">Difficulty (1–10)</label>
+                <label for="difficulty" class="wk-label">Difficulty (1â€“10)</label>
                 <input type="number" id="difficulty" name="difficulty"
                        min="1" max="10" class="wk-input" placeholder="7">
             </div>
 
             <div class="wk-field">
-                <label for="mood" class="wk-label">Mood (1–5)</label>
+                <label for="mood" class="wk-label">Mood (1â€“5)</label>
                 <input type="number" id="mood" name="mood"
                        min="1" max="5" class="wk-input" placeholder="4">
             </div>
@@ -329,12 +329,12 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
 </div>
 
-<!-- MODAL DE DETALHES DO EXERCÍCIO -->
+<!-- MODAL DE DETALHES DO EXERCÃCIO -->
 <div class="wk-ex-modal-backdrop" id="ex-modal-backdrop">
     <div class="wk-ex-modal" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
         <div class="wk-ex-modal-header">
             <div class="wk-ex-modal-title" id="ex-modal-title">Exercise details</div>
-            <button type="button" class="wk-ex-modal-close" id="ex-modal-close" aria-label="Close">✕</button>
+            <button type="button" class="wk-ex-modal-close" id="ex-modal-close" aria-label="Close">âœ•</button>
         </div>
         <div class="wk-ex-modal-body">
             <div class="wk-ex-tagline" id="ex-modal-tagline"></div>
@@ -347,7 +347,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 </div>
 
 <script>
-  // Mobile menu toggle (mantém IDs exigidos: rbf1-toggle, rbf1-nav)
+  // Mobile menu toggle (mantÃ©m IDs exigidos: rbf1-toggle, rbf1-nav)
   (function () {
     const btn = document.getElementById('rbf1-toggle');
     const nav = document.getElementById('rbf1-nav');
@@ -405,8 +405,8 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
         if (iframe) iframe.src = '';
       } else {
         const bodyPart = preset.body_part || 'Body part: N/A';
-        const category = preset.category ? ' • ' + preset.category : '';
-        const muscles  = preset.primary_muscles ? ' • Muscles: ' + preset.primary_muscles : '';
+        const category = preset.category ? ' â€¢ ' + preset.category : '';
+        const muscles  = preset.primary_muscles ? ' â€¢ Muscles: ' + preset.primary_muscles : '';
         tagline.textContent = bodyPart + category + muscles;
 
         descEl.textContent  = preset.description || 'Basic preset entry with default description.';
@@ -443,7 +443,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
       });
     }
 
-    // Delegação de clique: qualquer .js-ex-info abre o modal
+    // DelegaÃ§Ã£o de clique: qualquer .js-ex-info abre o modal
     document.addEventListener('click', function (e) {
       const btn = e.target.closest('.js-ex-info');
       if (!btn) return;
@@ -474,12 +474,12 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
     <div class="footer-col footer-nav">
       <h3 class="footer-heading">Navigate</h3>
       <ul class="footer-links">
-        <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-        <li><a href="/dashboards/client_profile.php">Profile</a></li>
-        <li><a href="/dashboards/client_goals.php">Goals</a></li>
-        <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-        <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-        <li><a href="/dashboards/messages.php">Messages</a></li>
+        <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+        <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+        <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+        <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+        <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+        <li><a href="/dashboards/shared/messages.php">Messages</a></li>
       </ul>
     </div>
 
@@ -496,7 +496,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
       <h3 class="footer-heading">Contact</h3>
       <div class="footer-contact-block">
         <p class="footer-text footer-contact-text">
-          Prefer a direct line to your coach? Reach out and let’s design your
+          Prefer a direct line to your coach? Reach out and letâ€™s design your
           training strategy together.
         </p>
 
@@ -509,7 +509,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
           </li>
           <li>
             <span class="footer-contact-label">Location:</span>
-            Boston, MA · Online clients across the US
+            Boston, MA Â· Online clients across the US
           </li>
           <li class="footer-social-row">
             <span class="footer-contact-label">Social:</span>
@@ -531,7 +531,7 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
   </div>
 
   <div class="footer-bottom">
-    <p class="footer-bottom-text">© 2025 RB Personal Trainer. All rights reserved.</p>
+    <p class="footer-bottom-text">Â© 2025 RB Personal Trainer. All rights reserved.</p>
   </div>
 </footer>
 
@@ -551,4 +551,5 @@ $avatar_alt = $current_user_name !== '' ? ('Profile photo of ' . $current_user_n
 
 </body>
 </html>
+
 

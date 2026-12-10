@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Season Shield Insulation | Expert Insulation Services in MA | Stay Warm, Save Energy</title>
+    <meta name="description" content="4 Season Shield Insulation - Professional insulation services in Massachusetts. Spray foam, fiberglass, mineral wool, and blow-in insulation. Reduce energy costs and stay comfortable year-round.">
+    <meta name="keywords" content="insulation MA, spray foam insulation, fiberglass insulation, mineral wool, blow-in insulation, energy savings Massachusetts">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #7dc444;
+            --secondary: #e6efba;
+            --dark: #626769;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        .gradient-green {
+            background: linear-gradient(135deg, #7dc444 0%, #5fa030 100%);
+        }
+        
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(125, 196, 68, 0.95) 0%, rgba(95, 160, 48, 0.90) 100%);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7dc444 0%, #5fa030 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 25px rgba(125, 196, 68, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 45px rgba(125, 196, 68, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 3px solid #7dc444;
+            color: #7dc444;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-secondary:hover {
+            background: #7dc444;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(125, 196, 68, 0.5);
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(125, 196, 68, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(125, 196, 68, 0.15) 0%, transparent 50%);
+        }
+        
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: #7dc444;
+            box-shadow: 0 30px 80px rgba(125, 196, 68, 0.25);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(125, 196, 68, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 4px;
+            background: #7dc444;
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 25px rgba(125, 196, 68, 0.6); }
+            50% { box-shadow: 0 0 60px rgba(125, 196, 68, 1); }
+        }
+        
+        .pulse-green {
+            animation: pulse-green 2.5s ease-in-out infinite;
+        }
+        
+        .section-divider {
+            height: 5px;
+            background: linear-gradient(90deg, transparent 0%, #7dc444 50%, transparent 100%);
+            border-radius: 3px;
+        }
+        
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #7dc444 0%, #5fa030 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s;
+        }
+        
+        .card-hover:hover .service-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(125, 196, 68, 0.3);
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e6efba;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .faq-item:hover {
+            border-color: #7dc444;
+            box-shadow: 0 10px 30px rgba(125, 196, 68, 0.15);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 1rem;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 80px;
+        }
+        
+        .team-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s;
+        }
+        
+        .team-img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 30px 80px rgba(125, 196, 68, 0.3);
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-up {
+            animation: slideInUp 0.8s ease-out;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+            
+            .card-hover:hover {
+                transform: translateY(-10px) scale(1.01);
+            }
+            
+            .wave-divider svg {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased bg-white">
+    
+    <!-- Top Contact Bar -->
+    <div class="gradient-green text-white py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between text-sm space-y-2 md:space-y-0">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-8">
+                    <a href="tel:+15088030417" class="flex items-center space-x-2 hover:text-[#e6efba] transition-colors font-bold">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>(508) 803-0417</span>
+                    </a>
+                    <a href="mailto:contact@4seasonshield.com" class="flex items-center space-x-2 hover:text-[#e6efba] transition-colors font-semibold">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>contact@4seasonshield.com</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-xs md:text-sm font-bold">🏠 Serving All Massachusetts</span>
+                    <div class="flex space-x-2">
+                        <a href="https://www.facebook.com/profile.php?id=61568195422003" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.instagram.com/4seasonshield/" target="_blank" rel="noopener noreferrer" class="hover:scale-110 transition-transform">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="fixed w-full top-12 z-50 glass-card shadow-2xl">
+        <nav class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+                <a href="#home" class="flex items-center group">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/671ba00c3791884ab9a3f523.svg" alt="4 Season Shield Insulation Logo" class="h-14 lg:h-20 transition-transform duration-300 group-hover:scale-105">
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-[#626769] hover:text-[#7dc444] font-bold text-lg">HOME</a>
+                    <a href="#about" class="nav-link text-[#626769] hover:text-[#7dc444] font-bold text-lg">ABOUT</a>
+                    <a href="#services" class="nav-link text-[#626769] hover:text-[#7dc444] font-bold text-lg">SERVICES</a>
+                    <a href="#reviews" class="nav-link text-[#626769] hover:text-[#7dc444] font-bold text-lg">REVIEWS</a>
+                    <a href="#faq" class="nav-link text-[#626769] hover:text-[#7dc444] font-bold text-lg">FAQ</a>
+                    <a href="#contact" class="nav-link text-[#626769] hover:text-[#7dc444] font-bold text-lg">CONTACT</a>
+                    <a href="tel:+15088030417" class="btn-primary text-white px-8 py-3 rounded-full font-black flex items-center space-x-2">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        <span>CALL NOW</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-[#7dc444] p-2">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-6 space-y-4">
+                <a href="#home" class="block text-[#626769] hover:text-[#7dc444] font-bold py-2">HOME</a>
+                <a href="#about" class="block text-[#626769] hover:text-[#7dc444] font-bold py-2">ABOUT</a>
+                <a href="#services" class="block text-[#626769] hover:text-[#7dc444] font-bold py-2">SERVICES</a>
+                <a href="#reviews" class="block text-[#626769] hover:text-[#7dc444] font-bold py-2">REVIEWS</a>
+                <a href="#faq" class="block text-[#626769] hover:text-[#7dc444] font-bold py-2">FAQ</a>
+                <a href="#contact" class="block text-[#626769] hover:text-[#7dc444] font-bold py-2">CONTACT</a>
+                <a href="tel:+15088030417" class="btn-primary text-white px-6 py-3 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    <span>CALL NOW</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-44 pb-20 lg:pt-52 lg:pb-32 hero-pattern bg-[#e6efba]">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8" data-aos="fade-right">
+                    <div class="inline-block gradient-green px-8 py-3 rounded-full shadow-xl">
+                        <p class="text-sm font-black text-white">⭐ TRUSTED INSULATION EXPERTS IN MA</p>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-tight text-[#626769]">
+                        STAY WARM.<br/>
+                        <span class="text-[#7dc444]">SAVE MORE.</span>
+                    </h1>
+                    
+                    <p class="text-xl lg:text-2xl text-[#626769] leading-relaxed font-bold">
+                        Expert Insulation Services in Massachusetts
+                    </p>
+                    
+                    <p class="text-lg lg:text-xl text-[#626769] leading-relaxed font-medium">
+                        From extreme winters to hot summers, our professional insulation solutions help reduce energy costs up to 40% and keep your home perfectly comfortable all year round. Trusted by Massachusetts homeowners for quality, reliability, and exceptional service.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:+15088030417" class="btn-primary text-white px-10 py-5 rounded-full font-black text-xl flex items-center justify-center space-x-3 group pulse-green">
+                            <i data-lucide="phone-call" class="w-7 h-7 group-hover:animate-bounce"></i>
+                            <span>GET FREE ESTIMATE</span>
+                        </a>
+                        <a href="#services" class="btn-secondary px-10 py-5 rounded-full font-black text-xl flex items-center justify-center space-x-3">
+                            <span>VIEW SERVICES</span>
+                            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-4 pt-8">
+                        <div class="stats-card">
+                            <p class="text-4xl lg:text-5xl font-black text-[#7dc444]">15+</p>
+                            <p class="text-sm lg:text-base text-[#626769] mt-2 font-bold">Years Experience</p>
+                        </div>
+                        <div class="stats-card">
+                            <p class="text-4xl lg:text-5xl font-black text-[#7dc444]">5000+</p>
+                            <p class="text-sm lg:text-base text-[#626769] mt-2 font-bold">Happy Customers</p>
+                        </div>
+                        <div class="stats-card">
+                            <p class="text-4xl lg:text-5xl font-black text-[#7dc444]">40%</p>
+                            <p class="text-sm lg:text-base text-[#626769] mt-2 font-bold">Energy Savings</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Image -->
+                <div class="relative" data-aos="fade-left">
+                    <div class="absolute inset-0 gradient-green opacity-20 rounded-3xl blur-3xl"></div>
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/687e5d600b60d2b8c87d0203.jpeg" alt="4 Season Shield Insulation Truck" class="relative rounded-3xl shadow-2xl hover:scale-105 transition-transform duration-500 w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Banner -->
+    <section class="gradient-green py-8 lg:py-12">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 text-center lg:text-left" data-aos="fade-up">
+                <div class="text-white">
+                    <h3 class="text-3xl lg:text-4xl font-black mb-2">🏆 LICENSED & INSURED PROFESSIONALS</h3>
+                    <p class="text-lg lg:text-xl font-bold">Your trusted partner for year-round comfort and energy savings!</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="tel:+15088030417" class="bg-white text-[#7dc444] px-10 py-5 rounded-full font-black text-xl hover:bg-[#e6efba] transition-all duration-300 flex items-center justify-center space-x-3 whitespace-nowrap shadow-xl">
+                        <i data-lucide="phone-call" class="w-7 h-7"></i>
+                        <span>(508) 803-0417</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-32 bg-white relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block gradient-green text-white px-8 py-3 rounded-full font-black text-sm mb-4">ABOUT 4 SEASON SHIELD</span>
+                <h2 class="text-4xl lg:text-6xl font-black text-[#626769] mb-6">
+                    YOUR TRUSTED <span class="text-[#7dc444]">INSULATION EXPERTS</span>
+                </h2>
+                <div class="section-divider w-32 mx-auto mb-8"></div>
+                <p class="text-xl lg:text-2xl text-[#626769] max-w-3xl mx-auto font-bold">
+                    Providing high-quality insulation services across Massachusetts for over 15 years
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">
+                <div class="space-y-6" data-aos="fade-right">
+                    <h3 class="text-3xl lg:text-4xl font-black text-[#626769]">COMFORT & SAVINGS ALL YEAR ROUND</h3>
+                    
+                    <p class="text-lg lg:text-xl text-[#626769] leading-relaxed font-medium">
+                        At 4 Season Shield Insulation, we understand that quality insulation is the foundation of a comfortable, energy-efficient home. Our team of certified professionals brings years of expertise to every project, ensuring your home stays at the ideal temperature regardless of the season.
+                    </p>
+                    
+                    <p class="text-lg lg:text-xl text-[#626769] leading-relaxed font-medium">
+                        From brutal New England winters to sweltering summer heat, our advanced insulation solutions create a protective barrier that keeps your family comfortable while dramatically reducing your energy bills. We serve homeowners and businesses throughout Massachusetts with customized solutions tailored to your specific needs.
+                    </p>
+                    
+                    <p class="text-lg lg:text-xl text-[#626769] leading-relaxed font-medium">
+                        Whether you're building new construction or upgrading existing insulation, our experienced team delivers lasting results and guaranteed customer satisfaction. We use only premium materials and cutting-edge installation techniques to ensure maximum performance and longevity.
+                    </p>
+                    
+                    <div class="bg-[#e6efba] border-l-8 border-[#7dc444] p-8 rounded-r-2xl shadow-xl">
+                        <p class="text-2xl font-black text-[#626769] mb-4">WHY CHOOSE 4 SEASON SHIELD:</p>
+                        <ul class="space-y-4 text-[#626769] font-bold text-lg">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="shield-check" class="w-7 h-7 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span>Licensed, bonded & fully insured professionals</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="award" class="w-7 h-7 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span>Premium materials with manufacturer warranties</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="users" class="w-7 h-7 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span>Experienced installation teams you can trust</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="piggy-bank" class="w-7 h-7 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span>Reduce energy costs by up to 40% annually</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle-2" class="w-7 h-7 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span>100% satisfaction guarantee on all work</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:+15088030417" class="btn-primary text-white px-10 py-5 rounded-full font-black text-lg flex items-center justify-center space-x-2">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                            <span>CALL TODAY</span>
+                        </a>
+                        <a href="#contact" class="btn-secondary px-10 py-5 rounded-full font-black text-lg flex items-center justify-center space-x-2">
+                            <span>GET FREE QUOTE</span>
+                            <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="space-y-6" data-aos="fade-left">
+                    <div class="team-img">
+                        <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/674646414f31862f03809085.svg" alt="4 Season Shield Team" class="w-full h-auto">
+                    </div>
+                    <div class="team-img">
+                        <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/674e403da11034de41ed4c0e.png" alt="4 Season Shield Professional Service" class="w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 lg:py-32 bg-gradient-to-br from-[#e6efba] to-white relative">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block gradient-green text-white px-8 py-3 rounded-full font-black text-sm mb-4">OUR SOLUTIONS</span>
+                <h2 class="text-4xl lg:text-6xl font-black text-[#626769] mb-6">
+                    PREMIUM <span class="text-[#7dc444]">INSULATION SERVICES</span>
+                </h2>
+                <div class="section-divider w-32 mx-auto mb-8"></div>
+                <p class="text-xl lg:text-2xl text-[#626769] max-w-3xl mx-auto font-bold">
+                    Expert installation of spray foam, fiberglass, mineral wool, and blow-in insulation
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Spray Foam -->
+                <div class="card-hover glass-card rounded-3xl p-8 lg:p-10 shadow-2xl" data-aos="fade-up">
+                    <div class="service-icon mx-auto mb-6">
+                        <i data-lucide="droplet" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="text-3xl lg:text-4xl font-black text-[#626769] mb-4 text-center">SPRAY FOAM INSULATION</h3>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        Spray foam insulation is the ultimate solution for extreme temperature control and energy efficiency. Our professional-grade spray foam expands to fill every gap, creating an airtight seal that provides unmatched thermal performance.
+                    </p>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        This innovative insulation adapts to any space, whether residential or commercial, providing a stable and comfortable environment year-round. Perfect for attics, walls, crawl spaces, and hard-to-reach areas.
+                    </p>
+                    
+                    <div class="bg-white border-4 border-[#7dc444] p-6 rounded-2xl mb-6">
+                        <h4 class="font-black text-[#626769] mb-4 text-xl">SPRAY FOAM BENEFITS:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Highest R-value per inch (R-6 to R-7)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Creates complete air barrier</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Reduces energy bills up to 50%</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Prevents moisture and mold growth</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Adds structural strength to building</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Excellent sound dampening properties</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="gradient-green p-6 rounded-2xl text-center mb-6">
+                        <p class="text-2xl font-black text-white mb-2">
+                            💰 SAVE UP TO $1,200 ANNUALLY ON ENERGY!
+                        </p>
+                        <p class="text-white font-bold">
+                            Professional spray foam installation pays for itself
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:+15088030417" class="btn-primary text-white px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <span>GET ESTIMATE</span>
+                        </a>
+                        <a href="#contact" class="btn-secondary px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <span>LEARN MORE</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Fiberglass -->
+                <div class="card-hover glass-card rounded-3xl p-8 lg:p-10 shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon mx-auto mb-6">
+                        <i data-lucide="layers" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="text-3xl lg:text-4xl font-black text-[#626769] mb-4 text-center">FIBERGLASS INSULATION</h3>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        Keep your home perfectly comfortable year-round with our premium fiberglass insulation. This proven solution offers superior thermal protection while being one of the most cost-effective insulation options available.
+                    </p>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        Our high-quality fiberglass batts and rolls are designed for optimal performance, keeping your home warm in winter and cool in summer while minimizing energy consumption. Ideal for walls, attics, floors, and basements.
+                    </p>
+                    
+                    <div class="bg-white border-4 border-[#7dc444] p-6 rounded-2xl mb-6">
+                        <h4 class="font-black text-[#626769] mb-4 text-xl">FIBERGLASS ADVANTAGES:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Excellent thermal performance (R-11 to R-38)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Cost-effective solution</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Fire-resistant properties</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Moisture-resistant design</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Easy to install and replace</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Long-lasting durability (50+ years)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="gradient-green p-6 rounded-2xl text-center mb-6">
+                        <p class="text-2xl font-black text-white mb-2">
+                            🏠 AMERICA'S #1 INSULATION CHOICE!
+                        </p>
+                        <p class="text-white font-bold">
+                            Trusted by millions of homeowners nationwide
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:+15088030417" class="btn-primary text-white px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <span>GET ESTIMATE</span>
+                        </a>
+                        <a href="#contact" class="btn-secondary px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <span>LEARN MORE</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mineral Wool -->
+                <div class="card-hover glass-card rounded-3xl p-8 lg:p-10 shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon mx-auto mb-6">
+                        <i data-lucide="flame" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="text-3xl lg:text-4xl font-black text-[#626769] mb-4 text-center">MINERAL WOOL INSULATION</h3>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        Experience superior thermal performance with our premium Mineral Wool insulation. This eco-friendly solution provides exceptional year-round protection, keeping your home cool in summer and warm in winter while dramatically reducing energy costs.
+                    </p>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        Made from natural stone and recycled materials, Mineral Wool offers outstanding fire resistance and sound dampening properties. It's the perfect choice for homeowners who want maximum safety, comfort, and sustainability.
+                    </p>
+                    
+                    <div class="bg-white border-4 border-[#7dc444] p-6 rounded-2xl mb-6">
+                        <h4 class="font-black text-[#626769] mb-4 text-xl">MINERAL WOOL FEATURES:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Superior fire resistance (up to 2,000°F)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Excellent soundproofing (NRC 0.95)</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Made from natural, sustainable materials</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Water-repellent properties</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Won't sag or settle over time</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Resistant to mold and pests</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="gradient-green p-6 rounded-2xl text-center mb-6">
+                        <p class="text-2xl font-black text-white mb-2">
+                            🌿 ECO-FRIENDLY & FIRE-SAFE CHOICE!
+                        </p>
+                        <p class="text-white font-bold">
+                            Sustainable insulation with maximum protection
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:+15088030417" class="btn-primary text-white px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <span>GET ESTIMATE</span>
+                        </a>
+                        <a href="#contact" class="btn-secondary px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <span>LEARN MORE</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Blow-In -->
+                <div class="card-hover glass-card rounded-3xl p-8 lg:p-10 shadow-2xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon mx-auto mb-6">
+                        <i data-lucide="wind" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="text-3xl lg:text-4xl font-black text-[#626769] mb-4 text-center">BLOW-IN INSULATION</h3>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        Blow-In Insulation from 4 Season Shield is the perfect solution for filling hard-to-reach spaces and enhancing your home's overall energy efficiency. Our expert team uses advanced equipment to ensure thorough, even coverage throughout your attic, walls, or crawl spaces.
+                    </p>
+                    <p class="text-lg text-[#626769] leading-relaxed mb-6 font-medium">
+                        This versatile insulation method creates a seamless protective barrier against temperature fluctuations, dramatically reducing your energy bills while improving comfort. Ideal for retrofitting existing homes or new construction projects.
+                    </p>
+                    
+                    <div class="bg-white border-4 border-[#7dc444] p-6 rounded-2xl mb-6">
+                        <h4 class="font-black text-[#626769] mb-4 text-xl">BLOW-IN BENEFITS:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Fills every gap and crevice</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Fast, efficient installation</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Perfect for retrofit applications</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Seamless, uniform coverage</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Minimal disruption to your home</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-[#7dc444] mt-1 flex-shrink-0"></i>
+                                <span class="text-[#626769] font-bold">Excellent R-value performance</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="gradient-green p-6 rounded-2xl text-center mb-6">
+                        <p class="text-2xl font-black text-white mb-2">
+                            ⚡ FAST INSTALLATION, INSTANT RESULTS!
+                        </p>
+                        <p class="text-white font-bold">
+                            Most projects completed in just one day
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="tel:+15088030417" class="btn-primary text-white px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <span>GET ESTIMATE</span>
+                        </a>
+                        <a href="#contact" class="btn-secondary px-8 py-4 rounded-full font-black flex items-center justify-center space-x-2 w-full">
+                            <span>LEARN MORE</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16" data-aos="fade-up">
+                <div class="gradient-green p-10 lg:p-14 rounded-3xl shadow-2xl max-w-4xl mx-auto">
+                    <h3 class="text-3xl lg:text-4xl font-black text-white mb-4">READY TO START SAVING ON ENERGY?</h3>
+                    <p class="text-xl lg:text-2xl text-white mb-8 font-bold">
+                        Contact 4 Season Shield today for a FREE consultation and detailed estimate!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="tel:+15088030417" class="bg-white text-[#7dc444] px-12 py-6 rounded-full font-black text-2xl inline-flex items-center justify-center space-x-3 hover:scale-105 transition-transform shadow-xl">
+                            <i data-lucide="phone-call" class="w-8 h-8"></i>
+                            <span>(508) 803-0417</span>
+                        </a>
+                        <a href="#contact" class="bg-white text-[#7dc444] px-12 py-6 rounded-full font-black text-2xl inline-flex items-center justify-center space-x-3 hover:scale-105 transition-transform shadow-xl">
+                            <span>GET FREE QUOTE</span>
+                            <i data-lucide="arrow-right" class="w-8 h-8"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block gradient-green text-white px-8 py-3 rounded-full font-black text-sm mb-4">OUR WORK</span>
+                <h2 class="text-4xl lg:text-6xl font-black text-[#626769] mb-6">
+                    QUALITY <span class="text-[#7dc444]">CRAFTSMANSHIP</span>
+                </h2>
+                <div class="section-divider w-32 mx-auto mb-8"></div>
+                <p class="text-xl lg:text-2xl text-[#626769] max-w-2xl mx-auto font-bold">
+                    See our expert insulation installations across Massachusetts
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6" data-aos="fade-up">
+                <div class="overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 aspect-square cursor-pointer hover:scale-105">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/68840e6bb6ead26b995b1753.jpeg" alt="Insulation Project 1" class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 aspect-square cursor-pointer hover:scale-105">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/671baa50610f4fe0017a5af1.jpeg" alt="Insulation Project 2" class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 aspect-square cursor-pointer hover:scale-105">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/6928a8ddb42be7e69673e90f.jpeg" alt="Insulation Project 3" class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 aspect-square cursor-pointer hover:scale-105">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/6928a8dd9637edf25e324dd4.jpeg" alt="Insulation Project 4" class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 aspect-square cursor-pointer hover:scale-105">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/6928a8ddbdcb5146813ed013.jpg" alt="Insulation Project 5" class="w-full h-full object-cover">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 aspect-square cursor-pointer hover:scale-105">
+                    <img src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/687e5d600b60d2b8c87d0203.jpeg" alt="4 Season Shield Truck" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <p class="text-xl lg:text-2xl text-[#626769] mb-6 font-bold">Transform your home with expert insulation!</p>
+                <a href="#contact" class="btn-primary text-white px-12 py-6 rounded-full font-black text-xl inline-flex items-center space-x-3 shadow-xl">
+                    <span>GET YOUR FREE ESTIMATE</span>
+                    <i data-lucide="arrow-right" class="w-7 h-7"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 lg:py-32 bg-gradient-to-br from-[#e6efba] to-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block gradient-green text-white px-8 py-3 rounded-full font-black text-sm mb-4">TESTIMONIALS</span>
+                <h2 class="text-4xl lg:text-6xl font-black text-[#626769] mb-6">
+                    WHAT OUR <span class="text-[#7dc444]">CLIENTS SAY</span>
+                </h2>
+                <div class="section-divider w-32 mx-auto mb-8"></div>
+                <p class="text-xl lg:text-2xl text-[#626769] max-w-2xl mx-auto font-bold">
+                    Real reviews from satisfied homeowners across Massachusetts
+                </p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto mb-12" data-aos="fade-up">
+                <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
+                <iframe class='lc_reviews_widget' src='https://reputationhub.site/reputation/widgets/review_widget/4yFi6CylYbcCAfjwKiG0' frameborder='0' scrolling='no' style='min-width: 100%; width: 100%; min-height: 600px;'></iframe>
+            </div>
+            
+            <div class="text-center mt-12 space-y-6" data-aos="fade-up">
+                <p class="text-xl lg:text-2xl text-[#626769] font-black">Love our work? Share your experience!</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://g.page/r/CSddlfMEvhpNEBM/review" target="_blank" rel="noopener noreferrer" class="btn-primary text-white px-10 py-5 rounded-full font-black text-xl inline-flex items-center justify-center space-x-3 shadow-xl">
+                        <i data-lucide="star" class="w-7 h-7"></i>
+                        <span>LEAVE A GOOGLE REVIEW</span>
+                    </a>
+                    <a href="tel:+15088030417" class="btn-secondary px-10 py-5 rounded-full font-black text-xl inline-flex items-center justify-center space-x-3">
+                        <i data-lucide="phone" class="w-7 h-7"></i>
+                        <span>BOOK YOUR PROJECT</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block gradient-green text-white px-8 py-3 rounded-full font-black text-sm mb-4">COMMON QUESTIONS</span>
+                <h2 class="text-4xl lg:text-6xl font-black text-[#626769] mb-6">
+                    YOUR INSULATION <span class="text-[#7dc444]">QUESTIONS ANSWERED</span>
+                </h2>
+                <div class="section-divider w-32 mx-auto mb-8"></div>
+                <p class="text-xl lg:text-2xl text-[#626769] max-w-3xl mx-auto font-bold">
+                    Quick, clear, and convenient answers to help you make the best decision
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-4" data-aos="fade-up">
+                <div class="faq-item">
+                    <div class="flex items-start justify-between cursor-pointer" onclick="toggleFaq(this)">
+                        <div class="flex-1">
+                            <h3 class="text-xl lg:text-2xl font-black text-[#626769] mb-2">What type of insulation materials do you use?</h3>
+                            <div class="faq-answer text-lg text-[#626769] font-medium">
+                                <p>We utilize a variety of top-quality insulation materials including spray foam, fiberglass, mineral wool, and cellulose (blow-in). Each material is selected based on the best fit for your specific project needs, budget, and local Massachusetts climate conditions. Our expert team will assess your home and recommend the ideal solution for maximum energy efficiency and comfort.</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-[#7dc444] ml-4 flex-shrink-0 faq-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="flex items-start justify-between cursor-pointer" onclick="toggleFaq(this)">
+                        <div class="flex-1">
+                            <h3 class="text-xl lg:text-2xl font-black text-[#626769] mb-2">How does insulation help reduce energy costs?</h3>
+                            <div class="faq-answer text-lg text-[#626769] font-medium">
+                                <p>Insulation acts as a powerful barrier to heat flow and is essential for keeping your home warm in the harsh New England winters and cool during hot summers. By maintaining your desired temperature more consistently, your HVAC system works significantly less to heat or cool your home. This reduced workload directly translates to lower energy consumption and can cut your utility bills by up to 40% annually. Many Massachusetts homeowners see a return on investment within just 2-3 years!</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-[#7dc444] ml-4 flex-shrink-0 faq-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="flex items-start justify-between cursor-pointer" onclick="toggleFaq(this)">
+                        <div class="flex-1">
+                            <h3 class="text-xl lg:text-2xl font-black text-[#626769] mb-2">Are your insulation materials environmentally friendly?</h3>
+                            <div class="faq-answer text-lg text-[#626769] font-medium">
+                                <p>Yes! We prioritize the use of insulation materials that are sustainable and environmentally friendly. Many of our options are made from recycled materials, and all are specifically designed to reduce your overall energy usage, which is one of the most impactful ways to lower your carbon footprint. Our mineral wool insulation, for example, contains up to 85% recycled content, and by reducing your energy consumption, you're helping protect the environment while saving money.</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-[#7dc444] ml-4 flex-shrink-0 faq-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="flex items-start justify-between cursor-pointer" onclick="toggleFaq(this)">
+                        <div class="flex-1">
+                            <h3 class="text-xl lg:text-2xl font-black text-[#626769] mb-2">How long does a typical insulation project take to complete?</h3>
+                            <div class="faq-answer text-lg text-[#626769] font-medium">
+                                <p>Most residential insulation projects are completed in just 1-3 days, depending on the size of your home and the type of insulation being installed. Attic insulation projects often take just one day, while whole-home spray foam installations may require 2-3 days. Our efficient, professional team works quickly without compromising quality, and we'll provide you with a detailed timeline during your free consultation. We understand your time is valuable and work diligently to minimize any disruption to your daily routine.</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-[#7dc444] ml-4 flex-shrink-0 faq-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="flex items-start justify-between cursor-pointer" onclick="toggleFaq(this)">
+                        <div class="flex-1">
+                            <h3 class="text-xl lg:text-2xl font-black text-[#626769] mb-2">Do I need to prepare anything before the insulation installation begins?</h3>
+                            <div class="faq-answer text-lg text-[#626769] font-medium">
+                                <p>We recommend clearing the area where insulation is to be installed of any personal items, furniture, or stored belongings. For attic and crawl space installations, please ensure there is clear, safe access to these areas. Don't worry about major preparations – our professional team will handle all significant prep work and will carefully cover and protect areas of your home during installation. We'll provide you with a detailed preparation checklist when we schedule your installation to make the process as smooth as possible.</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-[#7dc444] ml-4 flex-shrink-0 faq-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="flex items-start justify-between cursor-pointer" onclick="toggleFaq(this)">
+                        <div class="flex-1">
+                            <h3 class="text-xl lg:text-2xl font-black text-[#626769] mb-2">Is insulation maintenance required?</h3>
+                            <div class="faq-answer text-lg text-[#626769] font-medium">
+                                <p>Generally, modern insulation materials require minimal to no maintenance when properly installed. However, it's good practice to visually inspect your insulation periodically (we recommend annually), especially after extreme weather events, to ensure it hasn't been compromised, compressed, or damaged. If you notice any sagging, settling, moisture, damp areas, or pest activity, contact us immediately for a professional assessment. Properly installed and maintained insulation can last 50+ years in most cases. We offer free inspection services for all our past customers!</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-[#7dc444] ml-4 flex-shrink-0 faq-icon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16" data-aos="fade-up">
+                <div class="gradient-green p-10 lg:p-12 rounded-3xl shadow-2xl max-w-3xl mx-auto">
+                    <h3 class="text-3xl lg:text-4xl font-black text-white mb-4">STILL HAVE QUESTIONS?</h3>
+                    <p class="text-xl lg:text-2xl text-white mb-8 font-bold">
+                        Our insulation experts are here to help! Call us for personalized answers and a free consultation.
+                    </p>
+                    <a href="tel:+15088030417" class="bg-white text-[#7dc444] px-12 py-6 rounded-full font-black text-2xl inline-flex items-center space-x-3 hover:scale-105 transition-transform shadow-xl">
+                        <i data-lucide="phone-call" class="w-8 h-8"></i>
+                        <span>CALL (508) 803-0417</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 bg-gradient-to-br from-[#e6efba] to-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block gradient-green text-white px-8 py-3 rounded-full font-black text-sm mb-4">GET IN TOUCH</span>
+                <h2 class="text-4xl lg:text-6xl font-black text-[#626769] mb-6">
+                    READY TO START <span class="text-[#7dc444]">SAVING ENERGY?</span>
+                </h2>
+                <div class="section-divider w-32 mx-auto mb-8"></div>
+                <p class="text-xl lg:text-2xl text-[#626769] max-w-3xl mx-auto font-bold">
+                    Contact 4 Season Shield today for a free consultation and detailed estimate!
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-start max-w-7xl mx-auto">
+                <!-- Contact Info -->
+                <div class="space-y-6" data-aos="fade-right">
+                    <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-16 h-16 gradient-green rounded-xl flex items-center justify-center flex-shrink-0 pulse-green">
+                                <i data-lucide="phone" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-[#626769] mb-2 text-lg">CALL US NOW</p>
+                                <a href="tel:+15088030417" class="text-3xl font-black text-[#7dc444] hover:text-[#5fa030] transition-colors">(508) 803-0417</a>
+                                <p class="text-base text-[#626769] mt-2 font-bold">Available Monday - Saturday</p>
+                                <p class="text-base text-[#626769] font-bold">8:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-16 h-16 gradient-green rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-black text-[#626769] mb-2 text-lg">EMAIL US</p>
+                                <a href="mailto:contact@4seasonshield.com" class="text-xl text-[#7dc444] hover:text-[#5fa030] transition-colors font-bold break-all">contact@4seasonshield.com</a>
+                                <p class="text-base text-[#626769] mt-2 font-bold">We respond within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-16 h-16 gradient-green rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-black text-[#626769] mb-2 text-lg">SERVICE AREA</p>
+                                <p class="text-2xl text-[#626769] font-black">Serving All Massachusetts</p>
+                                <p class="text-base text-[#626769] mt-2 font-bold">Including:</p>
+                                <p class="text-sm text-[#626769] mt-1 font-semibold">Maynard • Chelmsford • Boxborough • Holden • Lincoln • Natick • Brookline • Bolton • Lexington • Wellesley • And surrounding areas</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-8 shadow-2xl">
+                        <p class="font-black text-[#626769] mb-4 text-lg">CONNECT WITH US</p>
+                        <div class="flex space-x-4">
+                            <a href="https://www.facebook.com/profile.php?id=61568195422003" target="_blank" rel="noopener noreferrer" class="w-14 h-14 gradient-green rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <i data-lucide="facebook" class="w-7 h-7 text-white"></i>
+                            </a>
+                            <a href="https://www.instagram.com/4seasonshield/" target="_blank" rel="noopener noreferrer" class="w-14 h-14 gradient-green rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <i data-lucide="instagram" class="w-7 h-7 text-white"></i>
+                            </a>
+                            <a href="https://g.page/r/CSddlfMEvhpNEBM/review" target="_blank" rel="noopener noreferrer" class="w-14 h-14 gradient-green rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <i data-lucide="star" class="w-7 h-7 text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="glass-card rounded-3xl p-8 shadow-2xl" data-aos="fade-left">
+                    <div class="mb-6">
+                        <h3 class="text-3xl font-black text-[#626769] mb-3">GET YOUR FREE ESTIMATE</h3>
+                        <p class="text-base text-[#626769] font-bold">Fill out the form below and we'll contact you within 24 hours with a detailed, no-obligation quote for your insulation project.</p>
+                    </div>
+                    <iframe
+                        src="https://api.leadconnectorhq.com/widget/form/SD6oIrT0koOWtKUtepO7"
+                        style="width:100%;height:640px;border:none;border-radius:12px"
+                        id="contact-form"
+                        data-layout="{'id':'INLINE'}"
+                        data-trigger-type="alwaysShow"
+                        data-trigger-value=""
+                        data-activation-type="alwaysActivated"
+                        data-activation-value=""
+                        data-deactivation-type="neverDeactivate"
+                        data-deactivation-value=""
+                        data-form-name="Form Website"
+                        data-height="638"
+                        data-form-id="SD6oIrT0koOWtKUtepO7"
+                        title="Form Website"
+                    ></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#626769] text-white py-16 w-full">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+                <!-- Company -->
+                <div class="lg:col-span-2">
+  <a href="https://4seasonshield.com/" class="flex items-center group">
+    <img 
+      src="https://storage.googleapis.com/msgsndr/4yFi6CylYbcCAfjwKiG0/media/6928bbf152d98fd88bca204a.png" 
+      alt="4 Season Shield" 
+      class="h-20 mb-6 brightness-0 invert">
+                    <p class="text-base text-gray-300 mb-6 leading-relaxed font-medium">
+                        Your trusted insulation partner in Massachusetts. Providing quality insulation services that keep homes comfortable and energy-efficient all year round.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="https://www.facebook.com/profile.php?id=61568195422003" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-[#7dc444] rounded-full flex items-center justify-center hover:bg-[#5fa030] transition-all">
+                            <i data-lucide="facebook" class="w-6 h-6"></i>
+                        </a>
+                        <a href="https://www.instagram.com/4seasonshield/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-[#7dc444] rounded-full flex items-center justify-center hover:bg-[#5fa030] transition-all">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-xl font-black mb-4 text-[#7dc444]">SERVICES</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Spray Foam</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Fiberglass</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Mineral Wool</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Blow-In</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-black mb-4 text-[#7dc444]">QUICK LINKS</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Home</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">About Us</a></li>
+                        <li><a href="#reviews" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Reviews</a></li>
+                        <li><a href="#faq" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">FAQ</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-[#7dc444] transition-colors font-semibold">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-xl font-black mb-4 text-[#7dc444]">CONTACT</h3>
+                    <div class="space-y-3">
+                        <a href="tel:+15088030417" class="flex items-center space-x-2 text-gray-300 hover:text-[#7dc444] transition-colors font-bold">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <span>(508) 803-0417</span>
+                        </a>
+                        <a href="mailto:contact@4seasonshield.com" class="flex items-start space-x-2 text-gray-300 hover:text-[#7dc444] transition-colors font-semibold break-all">
+                            <i data-lucide="mail" class="w-5 h-5 mt-0.5 flex-shrink-0"></i>
+                            <span>contact@4seasonshield.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Areas -->
+            <div class="border-t border-gray-600 pt-8 mb-8">
+                <h3 class="text-xl font-black mb-6 text-[#7dc444] text-center">SERVICE AREAS IN MASSACHUSETTS</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                    <div>
+                        <h4 class="font-black text-white mb-2">Spray Foam</h4>
+                        <ul class="space-y-1 text-sm">
+                            <li><a href="https://4seasonshield.com/spray-foam-chelmsford-ma" class="text-gray-300 hover:text-[#7dc444]">Chelmsford</a></li>
+                            <li><a href="https://4seasonshield.com/spray-foam-maynard-ma" class="text-gray-300 hover:text-[#7dc444]">Maynard</a></li>
+                            <li><a href="https://4seasonshield.com/spray-foam-holden-ma" class="text-gray-300 hover:text-[#7dc444]">Holden</a></li>
+                            <li><a href="https://4seasonshield.com/spray-foam-natick-ma" class="text-gray-300 hover:text-[#7dc444]">Natick</a></li>
+                            <li><a href="https://4seasonshield.com/spray-foam-wellesley-ma" class="text-gray-300 hover:text-[#7dc444]">Wellesley</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-white mb-2">Fiberglass</h4>
+                        <ul class="space-y-1 text-sm">
+                            <li><a href="https://4seasonshield.com/fiberglass-maynard-ma" class="text-gray-300 hover:text-[#7dc444]">Maynard</a></li>
+                            <li><a href="https://4seasonshield.com/fiberglass-chelmsford-ma" class="text-gray-300 hover:text-[#7dc444]">Chelmsford</a></li>
+                            <li><a href="https://4seasonshield.com/fiberglass-lincoln-ma" class="text-gray-300 hover:text-[#7dc444]">Lincoln</a></li>
+                            <li><a href="https://4seasonshield.com/fiberglass-brookline-ma" class="text-gray-300 hover:text-[#7dc444]">Brookline</a></li>
+                            <li><a href="https://4seasonshield.com/fiberglass-natick-ma" class="text-gray-300 hover:text-[#7dc444]">Natick</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-white mb-2">Mineral Wool</h4>
+                        <ul class="space-y-1 text-sm">
+                            <li><a href="https://4seasonshield.com/mineral-wool-maynard-ma" class="text-gray-300 hover:text-[#7dc444]">Maynard</a></li>
+                            <li><a href="https://4seasonshield.com/mineral-wool-boxborough-ma" class="text-gray-300 hover:text-[#7dc444]">Boxborough</a></li>
+                            <li><a href="https://4seasonshield.com/mineral-wool-holden-ma" class="text-gray-300 hover:text-[#7dc444]">Holden</a></li>
+                            <li><a href="https://4seasonshield.com/mineral-wool-bolton-ma" class="text-gray-300 hover:text-[#7dc444]">Bolton</a></li>
+                            <li><a href="https://4seasonshield.com/mineral-wool-wellesley-ma" class="text-gray-300 hover:text-[#7dc444]">Wellesley</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-white mb-2">Blow-In</h4>
+                        <ul class="space-y-1 text-sm">
+                            <li><a href="https://4seasonshield.com/blow-in-insulation-maynard-ma" class="text-gray-300 hover:text-[#7dc444]">Maynard</a></li>
+                            <li><a href="https://4seasonshield.com/blow-in-insulation-chelmsford-ma" class="text-gray-300 hover:text-[#7dc444]">Chelmsford</a></li>
+                            <li><a href="https://4seasonshield.com/blow-in-insulation-boxborough-ma" class="text-gray-300 hover:text-[#7dc444]">Boxborough</a></li>
+                            <li><a href="https://4seasonshield.com/blow-in-insulation-lexington-ma" class="text-gray-300 hover:text-[#7dc444]">Lexington</a></li>
+                            <li><a href="https://4seasonshield.com/blow-in-insulation-natick-ma" class="text-gray-300 hover:text-[#7dc444]">Natick</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-600 pt-8 text-center">
+                <p class="text-sm text-gray-400 font-semibold">© 2025 4 Season Shield Insulation. All rights reserved. Licensed & Insured.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="tel:+15088030417" class="fixed bottom-8 right-8 btn-primary text-white p-6 rounded-full shadow-2xl z-50 hover:scale-110 transition-transform duration-300 pulse-green" title="Call Now">
+        <i data-lucide="phone-call" class="w-8 h-8"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+            lucide.createIcons();
+        });
+        
+        // Close mobile menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 120;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header background on scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 8px 30px rgba(125, 196, 68, 0.2)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.closest('.faq-item');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+            
+            // Re-initialize icons
+            lucide.createIcons();
+        }
+    </script>
+</body>
+  <script 
+  src="https://widgets.leadconnectorhq.com/loader.js"  
+  data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" 
+ data-widget-id="672132d594a790782fa2a2b2"   > 
+ </script>
+</html>

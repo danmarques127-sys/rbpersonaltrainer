@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
 require_once __DIR__ . '/../core/bootstrap.php';
@@ -15,7 +15,7 @@ $welcome = isset($_GET['welcome']);
 
 //
 // ===============================
-// DADOS DO USUÁRIO
+// DADOS DO USUÃRIO
 // ===============================
 $stmt = $pdo->prepare("
     SELECT
@@ -56,7 +56,7 @@ $mainGoal    = (string)($userRow['main_goal'] ?? '');
 
 //
 // ===============================
-// ÚLTIMO GOAL DO CLIENTE
+// ÃšLTIMO GOAL DO CLIENTE
 // ===============================
 $lastGoal = null;
 try {
@@ -78,7 +78,7 @@ try {
 
 //
 // ===============================
-// ÚLTIMA FOTO DE PROGRESSO
+// ÃšLTIMA FOTO DE PROGRESSO
 // ===============================
 $lastPhoto = null;
 try {
@@ -127,10 +127,10 @@ try {
 
 //
 // ===============================
-// ÚLTIMA MENSAGEM RECEBIDA
+// ÃšLTIMA MENSAGEM RECEBIDA
 // ===============================
-// ⚠️ Ajuste aqui se sua tabela/colunas forem diferentes.
-// Padrão comum: messages(to_user_id, from_user_id, subject, body, created_at, is_read)
+// âš ï¸ Ajuste aqui se sua tabela/colunas forem diferentes.
+// PadrÃ£o comum: messages(to_user_id, from_user_id, subject, body, created_at, is_read)
 $lastMessage = null;
 
 try {
@@ -150,10 +150,10 @@ try {
 
 //
 // ===============================
-// ÚLTIMO CHECK-IN DO CLIENTE
+// ÃšLTIMO CHECK-IN DO CLIENTE
 // ===============================
-// ⚠️ Ajuste aqui conforme seu schema.
-// Padrão comum: client_checkins(user_id, weight_kg, notes, created_at)
+// âš ï¸ Ajuste aqui conforme seu schema.
+// PadrÃ£o comum: client_checkins(user_id, weight_kg, notes, created_at)
 $lastCheckin = null;
 
 try {
@@ -173,10 +173,10 @@ try {
 
 //
 // ===============================
-// ÚLTIMA ATUALIZAÇÃO DE TREINO / PLANO
+// ÃšLTIMA ATUALIZAÃ‡ÃƒO DE TREINO / PLANO
 // ===============================
-// ⚠️ Ajuste conforme suas tabelas.
-// Padrão comum: workout_plans(client_id, title, updated_at)
+// âš ï¸ Ajuste conforme suas tabelas.
+// PadrÃ£o comum: workout_plans(client_id, title, updated_at)
 // ou workout_sessions(client_id, started_at/created_at)
 $lastWorkoutUpdate = null;
 
@@ -384,12 +384,12 @@ try {
 
       <nav class="rbf1-nav" id="rbf1-nav">
         <ul>
-          <li><a href="/dashboards/dashboard_client.php" class="rbf1-link rbf1-link-active">Dashboard</a></li>
-          <li><a href="/dashboards/client_profile.php">Profile</a></li>
-          <li><a href="/dashboards/client_goals.php">Goals</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
-          <li><a href="/dashboards/client_workouts.php">Workout</a></li>
-          <li><a href="/dashboards/client_nutrition.php">Nutritionist</a></li>
+          <li><a href="/dashboards/user/dashboard_client.php" class="rbf1-link rbf1-link-active">Dashboard</a></li>
+          <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+          <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
+          <li><a href="/dashboards/user/client_workouts.php">Workout</a></li>
+          <li><a href="/dashboards/user/client_nutrition.php">Nutritionist</a></li>
           <li><a href="/dashboards/progress_gallery.php">Photos Gallery</a></li>
 
           <li class="mobile-only">
@@ -403,7 +403,7 @@ try {
       </div>
 
       <button id="rbf1-toggle" class="rbf1-mobile-toggle" aria-label="Toggle navigation">
-        ☰
+        â˜°
       </button>
     </div>
   </header>
@@ -460,7 +460,7 @@ try {
       </div>
     </section>
 
-    <!-- PAINÉIS PRINCIPAIS -->
+    <!-- PAINÃ‰IS PRINCIPAIS -->
     <section class="client-main-grid">
 
       <!-- PAINEL 1: HOJE E TREINOS (somente texto) -->
@@ -470,7 +470,7 @@ try {
             <p class="client-panel-eyebrow">Today & Training</p>
             <h2 class="client-panel-title">Your plan</h2>
           </div>
-          <a href="/dashboards/client_workouts.php" class="client-panel-link">Go to workouts →</a>
+          <a href="/dashboards/user/client_workouts.php" class="client-panel-link">Go to workouts â†’</a>
         </header>
 
         <div class="client-panel-body">
@@ -484,7 +484,7 @@ try {
         </div>
       </article>
 
-      <!-- PAINEL 2: VISÃO GERAL / MÉTRICAS DA SEMANA -->
+      <!-- PAINEL 2: VISÃƒO GERAL / MÃ‰TRICAS DA SEMANA -->
       <article class="client-panel client-panel--overview">
         <header class="client-panel-header">
           <div>
@@ -497,19 +497,19 @@ try {
           <div class="client-mini-grid">
             <div class="client-mini-box">
               <p class="client-mini-label">Workouts this week</p>
-              <p class="client-mini-value">—</p>
+              <p class="client-mini-value">â€”</p>
             </div>
             <div class="client-mini-box">
               <p class="client-mini-label">Last check-in</p>
-              <p class="client-mini-value">—</p>
+              <p class="client-mini-value">â€”</p>
             </div>
             <div class="client-mini-box">
               <p class="client-mini-label">Next check-in</p>
-              <p class="client-mini-value">—</p>
+              <p class="client-mini-value">â€”</p>
             </div>
             <div class="client-mini-box">
               <p class="client-mini-label">Last photo upload</p>
-              <p class="client-mini-value">—</p>
+              <p class="client-mini-value">â€”</p>
             </div>
           </div>
         </div>
@@ -522,7 +522,7 @@ try {
             <p class="client-panel-eyebrow">Progress</p>
             <h2 class="client-panel-title">Goals & tracking</h2>
           </div>
-          <a href="/dashboards/client_goals.php" class="client-panel-link">Create or view goals →</a>
+          <a href="/dashboards/user/client_goals.php" class="client-panel-link">Create or view goals â†’</a>
         </header>
 
         <div class="client-panel-body">
@@ -530,7 +530,7 @@ try {
           <?php if (!$lastGoal): ?>
 
             <p class="client-panel-text">
-              You don’t have any goals registered yet.
+              You donâ€™t have any goals registered yet.
             </p>
 
           <?php else: ?>
@@ -541,8 +541,8 @@ try {
               <?= htmlspecialchars($lastGoal, ENT_QUOTES, 'UTF-8'); ?>
             </h3>
 
-            <a href="/dashboards/client_goals.php" class="dashboard-view-more">
-              View more →
+            <a href="/dashboards/user/client_goals.php" class="dashboard-view-more">
+              View more â†’
             </a>
 
             <br><br>
@@ -579,7 +579,7 @@ try {
         </div>
 
         <footer class="client-panel-footer">
-          <a href="/dashboards/progress_gallery.php" class="client-panel-link subtle">Open progress photos →</a>
+          <a href="/dashboards/progress_gallery.php" class="client-panel-link subtle">Open progress photos â†’</a>
         </footer>
       </article>
 
@@ -590,12 +590,12 @@ try {
             <p class="client-panel-eyebrow">Communication</p>
             <h2 class="client-panel-title">Messages & check-ins</h2>
           </div>
-          <a href="/dashboards/messages.php" class="client-panel-link">Open messages →</a>
+          <a href="/dashboards/shared/messages.php" class="client-panel-link">Open messages â†’</a>
         </header>
 
         <div class="client-panel-body">
           <p class="client-panel-text">
-            You don’t have any messages yet.
+            You donâ€™t have any messages yet.
           </p>
           <p class="client-panel-text">
             When your coach or nutritionist sends you a message, it will appear here so you can keep all your communication in one place.
@@ -606,8 +606,8 @@ try {
               <p class="client-mini-label">Weekly check-in</p>
               <p class="client-mini-value">Not submitted yet</p>
             </div>
-            <a href="/dashboards/client_checkin.php" class="client-panel-link subtle">
-              Do this week’s check-in →
+            <a href="/dashboards/user/client_checkin.php" class="client-panel-link subtle">
+              Do this weekâ€™s check-in â†’
             </a>
           </div>
         </div>
@@ -638,12 +638,12 @@ try {
       <div class="footer-col footer-nav">
         <h3 class="footer-heading">Navigate</h3>
         <ul class="footer-links">
-          <li><a href="/dashboards/dashboard_client.php">Dashboard</a></li>
-          <li><a href="/dashboards/client_profile.php">Profile</a></li>
-          <li><a href="/dashboards/client_goals.php">Goals</a></li>
-          <li><a href="/dashboards/client_workouts.php">Workouts</a></li>
-          <li><a href="/dashboards/client_nutrition.php">Nutrition</a></li>
-          <li><a href="/dashboards/messages.php">Messages</a></li>
+          <li><a href="/dashboards/user/dashboard_client.php">Dashboard</a></li>
+          <li><a href="/dashboards/user/client_profile.php">Profile</a></li>
+          <li><a href="/dashboards/user/client_goals.php">Goals</a></li>
+          <li><a href="/dashboards/user/client_workouts.php">Workouts</a></li>
+          <li><a href="/dashboards/user/client_nutrition.php">Nutrition</a></li>
+          <li><a href="/dashboards/shared/messages.php">Messages</a></li>
         </ul>
       </div>
 
@@ -661,7 +661,7 @@ try {
 
         <div class="footer-contact-block">
           <p class="footer-text footer-contact-text">
-            Prefer a direct line to your coach? Reach out and let’s design your
+            Prefer a direct line to your coach? Reach out and letâ€™s design your
             training strategy together.
           </p>
 
@@ -674,7 +674,7 @@ try {
             </li>
             <li>
               <span class="footer-contact-label">Location:</span>
-              Boston, MA · Online clients across the US
+              Boston, MA Â· Online clients across the US
             </li>
             <li class="footer-social-row">
               <span class="footer-contact-label">Social:</span>
@@ -697,7 +697,7 @@ try {
 
     <div class="footer-bottom">
       <p class="footer-bottom-text">
-        © 2025 RB Personal Trainer. All rights reserved.
+        Â© 2025 RB Personal Trainer. All rights reserved.
       </p>
     </div>
   </footer>
@@ -718,3 +718,4 @@ try {
 
 </body>
 </html>
+
